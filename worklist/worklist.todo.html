@@ -1,0 +1,1103 @@
+<!-- eslint-disable -->
+<!-- prettier-ignore-start -->
+<!DOCTYPE html>
+<html lang="ko" class="no-js localstorage">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+	<meta http-equiv="Cache-Control" content="no-cache; no-store; no-save" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title></title>
+	<link rel="stylesheet" href="../worklist/resources/worklist.min.css" />
+	<!-- <script type="text/javascript" src="../worklist/resources/worklist.min.js"></script> -->
+
+	<script type="text/javascript" src="../worklist/resources/worklist.min.js"></script>
+	<script type="text/javascript" src="../worklist/resources/plugins/jquery-1.12.0.min.js"></script>
+	<script type="text/javascript" src="../worklist/resources/plugins/jquery.quicksearch.js"></script>
+	<script type="text/javascript" src="../worklist/resources/plugins/jquery.colorbox.js"></script>
+	<script type="text/javascript" src="../worklist/resources/worklist.js"></script>
+
+	<script type="text/javascript" src="../worklist/resources/worklist.include.js"></script>
+	<style>
+		.btn_report {
+			display: none;
+		}
+	</style>
+	<script>
+		$(document).ready(function () {
+			// document.title = ""
+
+			$('.tobe_section .pc').find('.btn_todo').eq(0).addClass('active');
+
+			//초기 모든 details 의 open 속성 제거
+			// $('details').each(function() {
+			// 	$(this).prop('open', false);
+			// 	$('.btn_detail').find('span').text(' ▼');
+			// });
+
+			//.btn_detail 클릭 시 모든 details 의 open 속성 toggle
+			$('.btn_detail').on('click', function () {
+				$('details').each(function () {
+					$(this).prop('open', !$(this).prop('open'));
+					if ($(this).prop('open')) {
+						$('.btn_detail').find('span').text(' ▶');
+					} else {
+						$('.btn_detail').find('span').text(' ▼');
+					}
+				});
+				return false;
+			});
+
+			// 도메인 체크 및 <td class="path"> 내 a href 변경
+			// dev: 8282
+			// dev storybook: 6006
+			// build preview: 8888
+			if (location.hostname === 'netive.synology.me' || location.port === '8888' || location.port === '5500') {
+				document.querySelectorAll('.tab_contents_wrap a').forEach((a) => {
+					if (a.getAttribute('href').startsWith('/uiux/')) {
+						a.setAttribute(
+							'href',
+							a.getAttribute('href').replace(/^\/uiux\//, '/#/uiux/')
+						)
+					}
+				})
+			}
+		});
+	</script>
+</head>
+<body data-page="todo">
+	<div id="wrap">
+		<h1>라이나원 TMR 리쿠르팅<small>: Web</small></h1>
+		<!-- header -->
+		<div class="header">
+			<div class="tab_nav">
+				<h2>IA</h2>
+				<ul>
+					<li><a href="javascript:void(0);"><span>A.Before</span></a></li>
+					<li><a href="javascript:void(0);"><span>U.UI/UX</span></a></li>
+					<li><a href="javascript:void(0);"><span>View All</span></a></li>
+				</ul>
+			</div>
+			<div class="info_section">
+				<div class="box info_box">
+					<h2>Info</h2>
+					<div class="box_wrap">
+						<table>
+							<caption>Encoding, Cross Browsing, Log Infomation</caption>
+							<colgroup>
+								<col width="100px" />
+								<col width="100px" />
+								<col width="100px" />
+								<col width="100px" />
+							</colgroup>
+							<tbody>
+								<!-- <tr>
+									<th scope="row">Basic</th>
+									<td colspan=3>
+										<div data-ui="more" data-title="Basic">
+											<dl><dt></dt><dd></dd></dl>
+										</div>
+									</td>
+								</tr> -->
+								<tr>
+									<th scope="row">Log</th>
+									<td colspan="3">
+										<div data-ui="more" data-title="Log">
+											<dl>
+												<dt>02/11</dt>
+												<dd>Hello World~!!</dd>
+											</dl>
+										</div>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</div>
+				<div class="box link_box">
+					<h2>Link</h2>
+					<div class="box_wrap">
+						<script>incLinkInfo();</script>
+					</div>
+				</div>
+			</div>
+		</div>
+		<!-- //header -->
+
+		<!--
+			⭐️ 🔹 🔸 🚩 📌 📝 📖 ✅ 🟡 🔥 ➖ ➡️ 🧩
+
+			✅ ❌ 📌 ❓ ❗️ ❤️ ⭐️ 📣 🔒 🔓 💡 👍 👉 👀 👂 🐛
+
+			✅ 퍼블 완료
+			❌ 해당사항 아님
+			📌 추후 수정 예정`
+			➡️ 기획/디자인 확인 필요
+		-->
+
+<!-- **************************************************
+* Start of Content
+************************************************** -->
+		<div id="content" class="content">
+
+			<!-- -------------------------------------------
+			// [A.착수전]
+			-------------------------------------------- -->
+			<div class="tab_contents_wrap">
+				<h3>Pub</h3>
+				<table>
+					<script>incThead();</script>
+					<tbody>
+						<tr>
+							<td class="id">AD004</td>
+							<td class="depth2">⭐️Build</td>
+							<td class="depth3">
+								<details open>
+									<summary>Scripts</summary>
+									<pre class="guideWrap">
+										
+									</pre>
+								</details>
+							</td>
+							<td class="path">N/A</td>
+							<td class="request"></td>
+							<td class="corder"></td>
+							<td class="ddate">02/24</td>
+							<td class="rdate">02/24</td>
+							<td class="tag"></td>
+							<td class="log">
+								<dl><dt></dt><dd></dd></dl>
+							</td>
+						</tr>
+						<tr>
+							<td class="id">AD003</td>
+							<td class="depth2">storybook</td>
+							<td class="depth3">
+								<details>
+									<summary>storybook.Checkbox</summary>
+									<pre class="guideWrap">
+										1. checkbox storybook 생성
+									</pre>
+								</details>
+							</td>
+							<td class="path">
+								<a href="/storybook-static/index.html?path=/docs/components-checkbox--docs" target="_blank">Checkbox</a>
+							</td>
+							<td class="request">박청미</td>
+							<td class="corder">박청미</td>
+							<td class="ddate">02/24</td>
+							<td class="rdate">02/24</td>
+							<td class="tag"></td>
+							<td class="log">
+								<dl><dt></dt><dd></dd></dl>
+							</td>
+						</tr>
+						<tr>
+							<td class="id">AD002</td>
+							<td class="depth2">storybook</td>
+							<td class="depth3">
+								<details>
+									<summary>storybook.Input</summary>
+									<pre class="guideWrap">
+										1. input storybook 생성
+										- 카테고리별 묶기
+									</pre>
+								</details>
+							</td>
+							<td class="path">
+								<a href="/storybook-static/index.html?path=/docs/components-input--docs" target="_blank">Input</a>
+							</td>
+							<td class="request">박청미</td>
+							<td class="corder">박청미</td>
+							<td class="ddate">02/19</td>
+							<td class="rdate">02/19</td>
+							<td class="tag"></td>
+							<td class="log">
+								<dl><dt></dt><dd></dd></dl>
+							</td>
+						</tr>
+						<tr>
+							<td class="id">AD001</td>
+							<td class="depth2">Hello World~!!</td>
+							<td class="depth3">
+								<details>
+									<summary>Hello World~!!</summary>
+									<pre class="guideWrap">
+										단락
+										⭐️ 🔹 🔸 🚩 📌 📝 📖 ✅ 🟡 🔥 ➖ ➡️ 🧩
+										✅ ❌ 📌 ❓ ❗️ ❤️ ⭐️ 📣 🔒 🔓 💡 👍 👉 👀 👂 🐛
+
+										기본 이모지
+										😀 😃 😄 😁 😆 😅 😂 🤣 😊 😇 🙂 🙃 😉 😌 😍 🥰 😘 😗 😙 😚
+										😋 😜 😝 😛 🤑 🤗 🤭 🤫 🤔 🤐 🤨 😐 😑 😶 🙄 😏 😣 😥 😮‍💨
+										😮 😯 😲 😳 🥺 😦 😧 😨 😰 😱 😢 😥 🤤 😭 😓 😩 😫 🥱 😤
+										😡 😠 🤬 😈 👿
+
+										손/제스처
+										👍 👎 👊 ✊ 🤛 🤜 🤞 ✌️ 🤟 🤘 🤙 🖕 🖐️ ✋ 🤚 👋 🤲 🙌 👐
+										👏 🤝 🙏
+
+										동물
+										🐶 🐱 🐭 🐹 🐰 🦊 🐻 🐼 🐨 🐯 🦁 🐮 🐷 🐸 🐵 🙈 🙉 🙊
+
+										음식
+										🍏 🍎 🍐 🍊 🍋 🍌 🍉 🍇 🍓 🫐 🍈 🍒 🍑 🥭 🍍 🥥 🥝 🍅 🍆
+										🥑 🥦 🥬 🥒 🌶️ 🫑 🌽 🥕 🥔 🍠 🧄 🧅
+
+										기타
+										❤️ 🧡 💛 💚 💙 💜 🖤 🤍 🤎 💔 ❣️ 💕 💞 💓 💗 💖 💘 💝 💟
+										⭐ 🌟 ✨ ⚡ 💥 🔥 🌈 ☀️ 🌤️ ⛅ ☁️ 🌧️ ⛈️ 🌩️ 🌨️ ❄️
+									</pre>
+								</details>
+							</td>
+							<td class="path">N/A</td>
+							<td class="request">고재광</td>
+							<td class="corder">고재광</td>
+							<td class="ddate">02/11</td>
+							<td class="rdate">02/11</td>
+							<td class="tag"></td>
+							<td class="log">
+								<dl><dt></dt><dd></dd></dl>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+			<!-- -------------------------------------------
+			// [U.UIUX]
+			-------------------------------------------- -->
+			<div class="tab_contents_wrap">
+				<h3>Pub</h3>
+				<table>
+					<script>incThead();</script>
+					<tbody>
+						<tr>
+							<td class="id">UD015</td>
+							<td class="depth2">V. 기본패턴</td>
+							<td class="depth3">
+								<details>
+									<summary>01. 개인 식별 정보 입력</summary>
+									<pre class="guideWrap">
+										이름을 입력해 주세요
+										생년월일 8자리를 입력해주세요.
+										- 생년월일의 입력에 날짜 선택기를 사용하지 않는다
+										성별: 남성, 여성, 선택 안
+										- 특정 성별을 기본값으로 지정하지 않는다
+										휴대전화 번호 11자리를 입력해주세요.
+										- 전화번호: 국가 코드 입력에 콤보박스를 사용한다
+									</pre>
+								</details>
+
+								<br />02. 도움
+								<br />03. 동의
+								<br />04. 목록탐색
+								<br />05. 사용자 피드백
+							</td>
+							<td class="path"></td>
+							<td class="request">고재광</td>
+							<td class="corder">고재광</td>
+							<td class="ddate">N/A</td>
+							<td class="rdate">N/A</td>
+							<td class="tag"></td>
+							<td class="log">
+								<dl><dt></dt><dd></dd></dl>
+							</td>
+						</tr>
+						<tr>
+							<td class="id">UD014</td>
+							<td class="depth2">08. 입력</td>
+							<td class="depth3">
+								<details>
+									<summary>01. 날짜 입력 필드</summary>
+									<pre class="guideWrap">
+										- 부적합일 경우: 특정 날짜로부터 '5일 이내', '1일 후'와 같은 상대적인 날짜의 입력이 필요한 경우에는 짧은 텍스트 입력 컴포넌트를 사용하여 사용자가 직접 값을 입력하도록 하거나 셀렉트 컴포넌트로 선택 가능한 날짜 옵션을 제시해야 한다.
+
+										- 플레이스홀더에는 'YYYY-MM-DD'와 같은 형식에 대한 자리 표시자를 제공하고 도움말 텍스트에는 입력 자릿수에 대한 안내 문구와 작성 예시
+									</pre>
+								</details>
+
+								<details>
+									<summary>02. 텍스트 영역(Textarea)</summary>
+									<pre class="guideWrap">
+										입력된 글자 수: 입력 가능한 글자 수와 입력된 글자 수를 안내하는 텍스트
+									</pre>
+								</details>
+
+								<details>
+									<summary>03. 텍스트 입력 필드(Text input)</summary>
+									<pre class="guideWrap">
+										- 사용자가 입력해야 하는 정보가 명확하고 텍스트의 길이가 고정된 경우에는 텍스트 입력 필드를 사용하는 것이 적합하다
+										- 이름, 전화번호, 생년월일, 최소/최대 입력값이 정해진 숫
+										- 사용자가 자주, 반복적으로 입력하는 값은 자동 완성될 수 있도록 구현한다
+										- autocomplete 속성
+										- 모든 텍스트 입력 필드에는 레이블을 제공한다
+									</pre>
+								</details>
+
+								<details>
+									<summary>04. 파일 업로드</summary>
+									<pre class="guideWrap">
+										업로드된 파일 목록이 수직으로 쌓이기 때문에 여러 파일을 업로드할 때는 모달 레이아웃을 사용하지 않는다.
+										- 파일 유형, 파일 크기, 파일 개수 제한에 대해 안내한다
+										- 업로드된 파일 이름 텍스트를 두 줄로 제공하지 않는다
+										- 파일선택 버튼은 주조색 금지: 하위 위계 수준의 버튼 강조 표현을 사용하여 핵심 작업과 파일 업로드 작업이 충돌하지 않도록 한다
+										- 파일 항목과 항목 삭제 버튼을 하나의 그룹으로 제공한다
+										- 단일 파일 업로드 형식에서는 항목을 p 태그
+										- 다중 파일 업로드 형식에서는 ul. li,  파일 항목 텍스트와 항목 삭제 버튼을 aria-describedby 속성으로 연결
+										- &lt;input type="file"&gt;에 적절한 숨김 스타일을 사용
+									</pre>
+								</details>
+							</td>
+							<td class="path"></td>
+							<td class="request">고재광</td>
+							<td class="corder">고재광</td>
+							<td class="ddate">N/A</td>
+							<td class="rdate">N/A</td>
+							<td class="tag"></td>
+							<td class="log">
+								<dl><dt></dt><dd></dd></dl>
+							</td>
+						</tr>
+						<tr>
+							<td class="id">UD013</td>
+							<td class="depth2">07. 도움</td>
+							<td class="depth3">
+								<details>
+									<summary>01. 도움패널</summary>
+									<pre class="guideWrap">
+										- 화면이 로딩되었을 때 도움 패널은 열린 상태로 제공한다
+									</pre>
+								</details>
+
+								<details>
+									<summary>02. 따라하기 패널</summary>
+									<pre class="guideWrap">
+
+									</pre>
+								</details>
+
+								<details>
+									<summary>03. 맥락적 도움말</summary>
+									<pre class="guideWrap">
+										- 컴포넌트 주변에 배치되어 해당 컴포넌트의 상태나 관련된 상세 정보를 제공하는 컴포넌트이다. 맥락적 도움말은 정보 아이콘이나 도움 아이콘 버튼을 통해 사용자가 요청하는 경우에만 화면에 표시된다
+										- 툴팁: 텍스트 레이블 없는 아이콘 단독 컨트롤 요소에 레이블을 표시하고자 하는 경우에는 툴팁을 사용
+									</pre>
+								</details>
+
+								<details>
+									<summary>04. 코치마크</summary>
+									<pre class="guideWrap">
+										코치마크는 사용자가 입력한 값이 올바른지 확인하는 데 도움을 주는 컴포넌트이다. 코치마크는 사용자가 입력한 값이 올바른지 확인하는 데 도움을 주는 컴포넌트이다.
+									</pre>
+								</details>
+							</td>
+							<td class="path"></td>
+							<td class="request">고재광</td>
+							<td class="corder">고재광</td>
+							<td class="ddate">N/A</td>
+							<td class="rdate">N/A</td>
+							<td class="tag"></td>
+							<td class="log">
+								<dl><dt></dt><dd></dd></dl>
+							</td>
+						</tr>
+						<tr>
+							<td class="id">UD012</td>
+							<td class="depth2">06.피드백</td>
+							<td class="depth3">
+								<details>
+									<summary>01. 단계 표시기</summary>
+									<pre class="guideWrap">
+										- 단계 레이블 옆에 표시되는 작은 텍스트로 각 단계의 번호를 나타냄. 작은 디스플레이에서는 현재 단계, 전체 단계 수를 제외한 정보는 생략할 수 있음(예 - 4단계 중 1단계)
+										- 현재 단계 식별자: 진행 중인 단계를 다른 단계와 구분하는 식별
+										- 완료된 단계 식별자: 완료된 단계를 다른 단계와 구분하는 식별자
+										- 연결선: 단계와 단계 사이를 연결하는 선으로 프로세스의 선형성을 보여
+										- 단계의 수는 최소 3개에서 최대 7개로 제공한다.
+										- 레이블 자체는 텍스트가 잘리거나 줄 바꿈이 발생하지 않도록 짧은 단어, 문구로 구성
+										- 순서 있는 목록을 사용한다: ol, li
+
+										현재 단계를 스크린 리더로 확인:  레이블에 '현재', '현재 단계', aria-current="true"
+									</pre>
+								</details>
+
+								<details>
+									<summary>02. 스피너</summary>
+									<pre class="guideWrap">
+										처리 상태를 시각적으로 표시한 것으로 화면 전체나 일부 요소에 접근하기 위해 일정 시간 동안 대기해야 함을 사용자에게 안내
+										- 스피너가 제공되기 시작했을 때와 로딩이 완료되었을 때의 상태 정보를 제공
+										- 화면의 핵심 정보에 대한 음성 안내 방해를 최소화하도록 aria-live 속성값은 assertive가 아닌 polite를 사용해야 한다.
+									</pre>
+								</details>
+							</td>
+							<td class="path"></td>
+							<td class="request">고재광</td>
+							<td class="corder">고재광</td>
+							<td class="ddate">N/A</td>
+							<td class="rdate">N/A</td>
+							<td class="tag"></td>
+							<td class="log">
+								<dl><dt></dt><dd></dd></dl>
+							</td>
+						</tr>
+						<tr>
+							<td class="id">UD011</td>
+							<td class="depth2">05.선택</td>
+							<td class="depth3">
+								<details>
+									<summary>01. 라디오 버튼</summary>
+									<pre class="guideWrap">
+										- 옵션의 개수가 7개를 초과하며 사용자가 옵션 목록에 친숙한 경우에 라디오 버튼이 아니라 셀렉트
+										- 모바일: 스크롤 하는 것보다 셀렉트나 콤보박스의 사용을 우선적으로 고려
+										- 기본적으로 라디오 버튼의 옵션은 가나다순으로 정렬한다
+										- 라디오 버튼은 수직으로, 라디오 버튼의 레이블은 양식의 오른쪽에 배치한다.
+										- 라디오 버튼을 수평으로 배치하는 경우 버튼 간 간격을 충분히 제공한다
+										- '해당 없음', '잘 모름' 옵션 제공을 고려한다
+										- 사용자가 정확한 값을 입력하는 것이 중요한 경우 라디오 버튼의 특정 옵션을 기본 선택값으로 제공하지 않아야 한다
+										- 남/녀
+										- label, title, aria-label, aria labelledby 중 1가지 방식을 이용하여 레이블을 제공
+										- 가능하면 label을 이용하여 사용자가 레이블을 클릭하였을 때에도 값을 선택할 수 있도록
+									</pre>
+								</details>
+
+								<details>
+									<summary>02. 셀렉트</summary>
+									<pre class="guideWrap">
+										- 사용자에게 제공할 옵션 목록이 7개 이상, 20개 이하인 경우
+										- 입력폼에 별도의 제출 버튼을 제공하여 사용자가 입력폼의 제출을 확정하는 경우에만 데이터가 전송되어야 한다
+									</pre>
+								</details>
+
+								<details>
+									<summary>03. 체크박스</summary>
+									<pre class="guideWrap">
+										- 옵션을 선택하자마자 적용되는 경우
+										- 토글 스위치를 사용을 고려한다. 체크박스는 적용, 제출과 같은 별도의 확정 행위가 필요한 하나의 큰 과업 플로(Flow) 내에서 부분적으로 옵션을 선택하는 경우에 사용하기 적합하다
+									</pre>
+								</details>
+
+								<details>
+									<summary>04. 태그</summary>
+									<pre class="guideWrap">
+										- 태그는 키워드 또는 레이블을 사용하여 콘텐츠를 분류하는 수단이다.
+										- 필터링·정렬 패턴에서 설정된 옵션을 표시
+										- 상호작용 없이 데이터의 특성 분류, 속성을 강조하여 표현하고자 할때는 배지를 사용
+										- 대화형 태그에 기능 또는 상태 정보를 명확하게 제공한다
+										- 필터링·조회 패턴의 일부로서 실행 시 해당 태그를 가진 요소에 대한 필터링 동작이 발생하는 경우: aria-pressed="true", aria-pressed="false" 속성을 활용하여 선택 상태에 대한 정보를 제공
+										- 필터링·조회 패턴의 일부로서 실행 시 해당 태그에 대한 필터링 옵션이 해제되는 경우: aria-label="[태그 레이블] 옵션 삭제
+										- 관련된 항목 주변에 배치되어 실행 시 해당 태그에 대한 필터링 옵션이 설정되는 경우: aria-label="[태그 레이블] 필터 옵션 추가
+									</pre>
+								</details>
+							</td>
+							</td>
+							<td class="path"></td>
+							<td class="request">고재광</td>
+							<td class="corder">고재광</td>
+							<td class="ddate">N/A</td>
+							<td class="rdate">N/A</td>
+							<td class="tag"></td>
+							<td class="log">
+								<dl><dt></dt><dd></dd></dl>
+							</td>
+						</tr>
+						<tr>
+							<td class="id">UD010</td>
+							<td class="depth2">04.액션</td>
+							<td class="depth3">
+								<details>
+									<summary>01. 링크</summary>
+									<pre class="guideWrap">
+										링크: 다른 서비스/애플리케이션, 한 서비스 내의 다른 화면, 한 화면 내의 다른 섹션 등으로 이동이 필요한 경우
+										- 버튼: 입력폼 제출, 대화창 실행, 기능 취소 등 중요한 상호작용
+										링크를 색상만으로 구분하지 않는다: - 밑줄 같은 인디케이터 제
+										이메일 주소, 전화번호 정보를 링크로 제공한다: 'mailto:', 'tel:'
+										외부 서비스로 이동하는 링크를 분명하게 구분하고 일관된 방식으로 표현한다
+										- 별도의 아이콘이나 텍스트(예 - '외부')를 제공하여 링크를 실행
+										a 대신 불가피하게 다른 태그를 사용해야 하는 경우 role="link"를 사용
+									</pre>
+								</details>
+
+								<details>
+									<summary>02. 버튼</summary>
+									<pre class="guideWrap">
+										- 버튼이 그룹으로 제공될 때 모든 버튼의 크기를 동일하게 제공한다
+										- 중요도에 따라 버튼 간 위계를 명확하게 구분
+										- 한 화면에 최상위 수준의 강조 버튼은 한 번만 사용한다
+										- 일반적으로 주조색(Main color)을 배경색으로 채운 버튼은 강조 버튼으로 사용자로부터 중요한 행동을 유도하고자 할 때 사용
+										- 한 화면에 최상위 수준의 강조 버튼은 한 번만 사용한다
+									</pre>
+								</details>
+							</td>
+							<td class="path"></td>
+							<td class="request">고재광</td>
+							<td class="corder">고재광</td>
+							<td class="ddate">N/A</td>
+							<td class="rdate">N/A</td>
+							<td class="tag"></td>
+							<td class="log">
+								<dl><dt></dt><dd></dd></dl>
+							</td>
+						</tr>
+						<tr>
+							<td class="id">UD009</td>
+							<td class="depth2">03.레이아웃.표현</td>
+							<td class="depth3">
+								<details>
+									<summary>01. 구조화목록</summary>
+								</details>
+
+								<details>
+									<summary>02. 긴급 공지</summary>
+									<pre class="guideWrap">
+										공지 유형을 구분하는 텍스트로 긴급한 정도는 다음 세 가지 상태(긴급, 안정, 안내)
+										긴급 공지 섹션에 role="banner"를 사용하여 배너 역할을 부여함으로써 스크린 리더 사용자가 섹션의 용도를 직관적이고 빠르게 탐색할 수 있도록 해야 한다
+										긴급 공지에는 아이콘 외에 레이블이 항상 표시되므로 스크린 리더 사용자에게 중복된 정보가 전달되지 않도록 아이콘 이미지에 대체 텍스트를 제공해서는 안 된다
+										'자세히 보기'라는 링크 레이블만으로는 링크에 연결된 목적지 정보를 예측하기 어려우므로 목적지의 웹 문서 제목을 부가적인 설명으로 제공하는 것이 좋다
+									</pre>
+								</details>
+
+								<details>
+									<summary>03. 달력(Calendar)</summary>
+								</details>
+
+								<details>
+									<summary>04. 디스클로저(Disclosure)</summary>
+									<pre class="guideWrap">
+										디스클로저는 특정한 정보, 컨트롤, 섹션에 관련된 부가적인 정보를 표시하거나 숨기는 데 사용되는 요소
+										기본적으로 축소된 상태로 제공한다.
+										디스클로저를 통해 제공하고자 하는 부가 정보와 관련된 정보/컨트롤/섹션 아래에 배치한다
+										가능한 한 하나의 섹션에 하나의 디스클로저만 사용한다
+										디스클로저를 실행하였을 때 특정 섹션이나 화면으로 이동하는 것이 아니므로 button을 사용하거나 role="button"을 사용하여 스크린 리더에서 버튼 역할임을 인지할 수 있도록 한다.
+										aria-expanded 속성이나 title 속성을 활용하여 디스클로저 섹션의 활성화 상태 정보가 스크린 리더에 탐지될 수 있도록 해야 한다.
+									</pre>
+								</details>
+
+								<details>
+									<summary>05. 모달(Modal)</summary>
+									<pre class="guideWrap">
+										콘텐츠 영역에 스크롤이 필요한 경우 사용자가 스크롤 영역을 인지할 수 있도록 표현하고 푸터가 항상 표시되도록 한다
+										모달 내 상호작용을 최소화한다.
+										모달은 사용자의 행동을 통해 실행한다
+										- 다만, 사용자에게 인증 세션 만료를 안내하거나 서비스의 메인 화면에서 사용자에게 긴급한 정보를 안내해야 하는 경우에는 자동으로 실행되는 모달을 사용할 수 있다.
+										모달과 내부 요소의 초점 이동 순서를 논리적으로 제공한다.
+										- 열기 버튼을 실행하여 창이 활성화되었을 때, 키보드 초점은 모달 자체 또는 모달 내에서 상호작용이 가능한 첫 번째 요소로 이동해야 하며, 모달을 닫거나 취소했을 때 초점은 모달 열기 버튼으로 이동해야 한다.
+										모달의 닫기 버튼은 모달의 가장 마지막 요소로 마크업한다
+									</pre>
+								</details>
+
+								<details>
+									<summary>06. 배지(Badge)</summary>
+									<pre class="guideWrap">
+										배지를 대화형 요소로 사용하지 않는다.
+										- 배지를 대화형 요소로 마크업(a, button 등) 또는 역할(role="link", role="button" 등)을 부여하거나 부적절한 속성(0 이상의 속성값을 가진 tabindex 속성)을 적용하여 키보드 사용자, 스크린 리더 사용자가 배지의 용도와 목적을 혼동하지 않도록 해야 한다
+										배지의 배경색으로 주조색을 사용하지 않는다
+										배지는 접근성과 명확한 이해를 위해 항상 텍스트 레이블을 제공해야 한다.
+									</pre>
+								</details>
+
+								<details>
+									<summary>07. 아코디언(Accordion)</summary>
+									<pre class="guideWrap">
+										사용금지: 하위 또는 상위 요소로 이미 아코디언 컴포넌트가 사용되었거나 탭 패턴이 사용된 경우
+										헤더 전체를 클릭 가능하도록 만든다
+										- button을 사용하거나 role="button"을 사용
+										패널 영역에 스크롤이 발생하지 않도록 한다.
+										아코디언이 접혀 있는 경우 사용자가 확장 가능한 영역이 있음을 알 수 있도록 'v' 또는 '+' 아이콘이, 펼쳐진 경우에는 ' v ', '-' 아이콘이 제공되어야 한다.
+										아코디언 헤더 내부의 제목은 화면의 다른 콘텐츠의 구조에 맞추어 h1~h6 태그로 마크업한다
+										아코디언의 확장 상태에 대한 정보를 텍스트 정보로 제공(펼치기/접기, 축소됨/확장됨)
+									</pre>
+								</details>
+
+								<details>
+									<summary>08. 이미지(Image)</summary>
+									<pre class="guideWrap">
+										이미지에 대체 텍스트 또는 설명을 제공한다.
+										- 포함X
+										-- 사진가 또는 이미지를 만든 사람의 정보
+										-- 이미지와 인접한 텍스트 설명과 동일한 설명
+										-- 이미지에 없는 추가적인 정보
+										이미지 자체는 대화형 콘텐츠가 아니므로 키보드 초점이 접근하지 않아야 하며, 마우스 클릭에 반응하지 않아야 한다
+									</pre>
+								</details>
+
+								<details>
+									<summary>09. 캐러셀(Carousel)</summary>
+									<pre class="guideWrap">
+										자동 회전: 자동 회전을 정지할 수 있는 컨트롤을 제공
+										- 자동 재생 캐러셀에서 정지 버튼이 상호작용 가능한 첫 요소로 제공되어야 한다.
+										슬라이드 수를 5개 이내로 사용한다.
+										캐러셀 항목의 텍스트 콘텐츠는 1~2줄로 작성한다.
+										캐러셀 항목의 콘텐츠의 윤곽이 명확하게 드러나도록 표현한다.
+										캐러셀 관련 컨트롤, 항목 탐색 식별자가 캐러셀 항목과 중첩되지 않도록 한다.
+										캐러셀 관련 컨트롤과 항목 탐색 식별자를 일관된 위치에 표시한다
+										전체 슬라이드 수와 사용자의 탐색 위치를 표시한다
+										표시할 캐러셀 항목 수가 1개인 경우 캐러셀과 관련된 단서를 숨긴다
+										캐러셀 관련 컨트롤 요소를 쉽게 조작할 수 있도록 충분히 크게 표현한다.
+										- 마우스 상호작용에 대해서는 17px × 17px, 터치 상호작용에 대해서는 44px × 44px
+										드래그 앤 드롭/스와이프로 슬라이드를 전환할 수 있도록 한다.
+									</pre>
+								</details>
+
+								<details>
+									<summary>10. 탭(Tab)</summary>
+									<pre class="guideWrap">
+										사용자가 탭과 탭 패널 간 관계를 명확하게 인지할 수 있도록 표현한다.
+										- 탭과 탭 패널의 배경색을 동일하게 지정
+										탭에 사용 불가 상태를 사용하지 않는다.
+										탭의 항목 수가 많아 일렬로 배치하기 어려운 경우 별도의 탐색 컨트롤을 제공한다.
+										- 2열 안됨
+										탭의 선택 상태를 색상으로만 구분하지 않는다
+										- 밑줄 제공, 1px 이상의 테두리 차이, 식별자 제공 등의 방법으로 크기나 형태 차원에서 정보를 구분
+										- 탭 버튼에 role="tab"로 역할을 부여하고 선택된 탭에 aria-selected="true"로 상태 정보를 전달하거나 title="현재 탭", title="선택됨"으로 선택 상태에 대한 정보를 제공
+										role="tablist", 탭 버튼은 role="tab", 탭 패널은 role="tabpanel"로 역할을 부여한다.
+										- 탭 버튼에는 aria-controls="[상응하는 탭 패널 id 속성값]", aria-labelledby="[상응하는 탭 버튼 id 속성값]"을 설정하여 탭과 패널 간 연결
+									</pre>
+								</details>
+
+								<details>
+									<summary>11. 표(Table)</summary>
+									<pre class="guideWrap">
+										1. 열 구분선의 사용을 지양한다.
+										2. 양적 데이터를 전달하기 위한 숫자는 오른쪽으로 정렬한다
+										3. 텍스트 데이터, 명목 데이터는 왼쪽으로 정렬한다
+										-  명목 데이터(예 - 날짜, 우편번호, 핸드폰 번호, IP주소 등)
+										4. 데이터값이 존재하지 않는 경우 셀을 비워두지 않고 대시(-)를 제공한다.
+										5. X:  데이터 확인을 위해 가로 스크롤을 사용해야 하는 영역에는 표를 사용하지 않아야 한다. 필요한 경우, 각각의 열이 아래로 떨어지도록 배치한다.
+										- 화면 너비가 충분하지 않은 경우 표 영역에 가로 스크롤을 사용하는 방안을 고려한다.
+										6. 사용자가 원하는 대로 데이터를 정렬할 수 있는 기능을 제공한다.
+										- 열 헤더에 정렬 버튼이 제공되는 경우, 기본 상태는 가장 첫 번째 열을 기준으로 데이터가 정렬된
+										- 표 섹션이 스크롤되는 영역임을 인지할 수 있도록 가로 스크롤을 표시하고 버튼을 클릭하거나 탭하는 단순한 동작만으로도 스크롤 위치를 조정할 수 있도록 한다.
+										7.가로 스크롤이 필요한 경우 단순한 동작으로 스크롤 위치를 조정할 수 있도록 한다.
+									</pre>
+								</details>
+							</td>
+							<td class="path"></td>
+							<td class="request">고재광</td>
+							<td class="corder">고재광</td>
+							<td class="ddate">N/A</td>
+							<td class="rdate">N/A</td>
+							<td class="tag"></td>
+							<td class="log">
+								<dl><dt></dt><dd></dd></dl>
+							</td>
+						</tr>
+						<tr>
+							<td class="id">UD008</td>
+							<td class="depth2">컴포넌트</td>
+							<td class="depth3">
+								02.탐색 <br />
+
+								<details>
+									<summary>01.건너뛰기</summary>
+									<pre class="guideWrap">
+										건너뛰기 링크의 개수는 3개 이내로 제공한다.
+										건너뛰기 링크의 목적지에 반복되는 콘텐츠 영역이 포함되지 않도록 유의한다. 건너뛰기 링크의 핵심인 본문 바로가기 링크에는 목적지 섹션에 사이드 메뉴, 브레드크럼, 화면 유틸리티 버튼/링크가 포함되어 있어서는 안 된다
+										모바일 애플리케이션에서는 건너뛰기 링크를 제공하지 않을 수 있다.
+										건너뛰기 링크의 초점이 명확: 건너뛰기 링크의 outline-offset 속성을 음수 값으로 지정하면 컨테이너 영역 안쪽으로 포커스링이 생성되어 변별이 쉬워진다.
+									</pre>
+								</details>
+
+								<details>
+									<summary>02. 메인메뉴</summary>
+									<pre class="guideWrap">
+										Mobile
+										- 상단 탭: 1~2수준의 메뉴로 구성된 경우에 사용한다
+										- 사이드 탭: 2수준 이상의 메뉴로 구성된 경우에 사용한다
+										마우스오버를 사용하여 드롭다운 목록을 확장하지 않는다.: 드롭다운은 클릭 또는 키보드 탐색을 통해 확장
+										메뉴의 전체 컨테이너는 &lt;nav&gt;로 감싸거나 WAI-ARIA 영역을 role="navigation"으로 지정하여 스크린 리더에서 내비게이션 요소임을 인지할 수 있도록 제공해야 한다
+										내비게이션 섹션에 aria-label="메인 메뉴"를 제공하면 스크린 리더 사용자는 메인 메뉴의 역할을 보다 명확하게 인지할 수 있다.
+										활성화된 메뉴 정보가 스크린 리더로 전달될 수 있도록 한다
+										- 드롭다운이 활성화된 상태에서는 aria-current="true"를, 현재 탐색 중인 화면에 대한 링크인 경우 aria-current="page" 속성을 추가한다.
+									</pre>
+								</details>
+
+								<details>
+									<summary>03. 브레드크럼(Breadcrumb)</summary>
+									<pre class="guideWrap">
+										메인 화면이나 랜딩 화면은 정보 구조의 최상위 수준이므로 브레드크럼을 사용하지 않는 것이 적절하다.
+										- 홈 아이콘: 브레드크럼 목록의 첫 번째 항목으로 메인 화면로 이동하는 링크로 작동
+										- 상위 구조: 탐색 중인 화면의 상위 수준의 정보 구조를 표시하는 텍스트로 연결 가능한 화면이 존재하는 경우 링크로 작동함
+										- 말줄임표: 화면 링크 표시 개수를 초과하는 경우 축약된 경로가 있음을 안내하기 위해 제공됨. 말줄임표는 항상 홈 아이콘 링크 다음 요소로 제공됨
+										브레드크럼 목록의 가장 마지막 항목으로 현재 화면의 상위 화면 링크를 제공한다
+										- 본문 상단에 명확한 본문 제목이 제공되고 있는 경우, 브레드크럼의 마지막 항목으로 현재 화면의 경로를 생략하고 상위 화면을 경로로 제공할 수 있다. 이때 브레드크럼과 본문 제목 사이에 다른 요소가 존재해서는 안 된다
+										브레드크럼은 항상 본문 제목의 왼쪽 상단에 표시한다.
+										브레드크럼 텍스트 경로가 링크임을 인지할 수 있는 시각적 단서를 제공한다.
+										- 밑줄을 제공하고 마우스오버(Mouseover) 효과를 적용하여 링크로 작동함을 사용자가 명확하게 인지
+										브레드크럼이 메인 메뉴나 사이드 메뉴를 대체해서는 안 된다
+										브레드크럼 목록을 &lt;nav&gt; 구획으로 감싸고 구획 태그에 aria-label="브레드크럼"으로 구획 제목을 제공함으로써 스크린 리더로 구획을 빠르게 탐색하고 정보 역할을 인지할 수 있도록 해야 한다
+										- ol,li 로 마크업
+										인접한 배경과 최소 3:1 이상의 명도 대비
+									</pre>
+								</details>
+
+								<details>
+									<summary>04. 사이드 메뉴(Side navigation)</summary>
+									<pre class="guideWrap">
+										메뉴의 계층 구조는 최대 2개
+										&lt;nav&gt;로 감싸거나 WAI-ARIA 영역을 role="navigation"
+										긴 계층 구조 시 드롭다운: 하위 수준 메뉴 표시에 확장 가능한 영역을 사용하는 방안을 고려한다
+										- 만약 모든 수준의 메뉴를 표시하였을 때 목록이 사이드 메뉴 영역을 벗어나지 않으며 간결하다면 기본으로 모든 메뉴가 보이도록 표현할 수 있다.
+									</pre>
+								</details>
+							</td>
+							<td class="path"></td>
+							<td class="request">고재광</td>
+							<td class="corder">고재광</td>
+							<td class="ddate">N/A</td>
+							<td class="rdate">N/A</td>
+							<td class="tag"></td>
+							<td class="log">
+								<dl><dt></dt><dd></dd></dl>
+							</td>
+						</tr>
+						<tr>
+							<td class="id">UD007</td>
+							<td class="depth2">컴포넌트</td>
+							<td class="depth3">
+								<details>
+									<summary>01.아이덴티니 - 02. 운영기관 식별자(Identifier)</summary>
+									<pre class="guideWrap">
+										공식 디지털 정부서비스가 아닌 사이트에서는 식별자를 사용하지 않아야 한다
+										- 식별자 영역은 구조적으로 푸터 내부에 포함되도록 제공한다.
+										- 푸터가 항상 문서의 마지막 요소로 제공되어야 하므로 식별자 영역은 &lt;section&gt;이나 &lt;article&gt;로 제공하고 푸터 내부의 가장 마지막 구획으로 포함시킨다
+									</pre>
+								</details>
+
+								<details>
+									<summary>03. 푸터(Footer)</summary>
+									<pre class="guideWrap">
+										이미지 로고를 사용하는 경우 스크린 리더를 위한 대체 텍스트를 제공해야 한다.
+										푸터는 화면의 마지막 요소이므로 본문 하단에 배치해야 한다. 본문의 높이가 뷰포트 높이보다 짧은 경우 푸터가 뷰포트 하단에 고정되어 있는지 확인한다
+										푸터의 모든 요소는 &lt;footer&gt; 내부에 배치하여
+									</pre>
+								</details>
+
+								<details>
+									<summary>04. 헤더(Header)</summary>
+									<pre class="guideWrap">
+										유틸리티 링크 그룹은 헤더 우측 상단에 제공한다
+										유틸리티 링크 그룹을 디바이더로 구분하여 표현한다.
+										유틸리티 링크가 5개 이상 필요한 경우 드롭다운 메뉴를 사용한다
+										언어 설정을 위한 드롭다운 메뉴에 국기를 사용하지 않는
+										화면을 스크롤 했을 때 헤더를 뷰포트 상단에 고정한다.
+										- 사용자가 스크롤을 내릴 때에는 헤더를 고정하지 않는다. 스크롤을 올릴 때에는 헤더를 화면 상단에 고정 할 수 있
+										아이콘 버튼/링크에 텍스트 레이블을 제공한다
+										- 검색, 로그인처럼 대부분의 사용자가 의미를 이해할 수 있고 아이콘이 간결한 경우에는 텍스트 레이블을 생략할
+										로고 이미지에 대체 텍스트를 제공한다.
+										-대체 텍스트에 '로고'라는 단어가 포함되지 않도록 유의
+									</pre>
+								</details>
+							</td>
+							<td class="path"></td>
+							<td class="request">고재광</td>
+							<td class="corder">고재광</td>
+							<td class="ddate">N/A</td>
+							<td class="rdate">N/A</td>
+							<td class="tag"></td>
+							<td class="log">
+								<dl><dt></dt><dd></dd></dl>
+							</td>
+						</tr>
+						<tr>
+							<td class="id">UD006</td>
+							<td class="depth2">04. 배치(Layout)</td>
+							<td class="depth3">
+								<details>
+									<summary>Grid</summary>
+									<pre class="guideWrap">
+										1. Screen margin: 값은 <strong style="color:blue">모바일 최소 16px, PC 최소 24px</strong> 이상 사용한다
+										2. Column
+										- Desktop은 12 Column을 기본으로 하며 16까지 적용할 수 있다
+										- Tablet은 8 Column을 기본으로 하며 12까지 적용할 수 있다
+										- Mobile은 4 Column을 기본으로 하며 6까지 적용할 수 있다
+										3. Guatter: 칼럼과 칼럼 사이의 간격이며, 디바이스별 최소 크기를 정의한다
+										- Desktop/Tablet: 최소 16px/ 최적 24px
+										- Mobile: 최소 16px/ 최적 16px
+									</pre>
+								</details>
+
+								<details>
+									<summary>⭐️ Breakpoint</summary>
+									<pre class="guideWrap">
+										1. PC/Desktop: 1025~1920,  대표화면 사이즈: <strong style="color:blue">1920(1440)</strong>
+										2. Tablet: 601~1024, 대표화면 사이즈: <strong style="color:blue">758</strong>
+										3. Mobile: 360~500, 대표화면 사이즈: <strong style="color:blue">390</strong>
+										>> 중앙기관 Max width값 필수 적용
+									</pre>
+								</details>
+
+								<details>
+									<summary>Unit</summary>
+									<pre class="guideWrap">
+										8px(8-Point grid)의 배수를 사용하며, 상황에 따라 4px의 배수 간격을 사용할 수 있다.
+										Spacing-0: 0px
+										Spacing-1: 2px
+										Spacing-2: 4px
+										Spacing-3: 8px
+										Spacing-4: 12px
+										Spacing-5: 16px
+										Spacing-6: 20px
+										Spacing-7: 24px
+										Spacing-8: 32px
+										Spacing-9: 40px
+										Spacing-10: 48px
+									</pre>
+								</details>
+
+								<br />[Layout]
+
+							</td>
+							<td class="path"></td>
+							<td class="request">고재광</td>
+							<td class="corder">고재광</td>
+							<td class="ddate">N/A</td>
+							<td class="rdate">N/A</td>
+							<td class="tag"></td>
+							<td class="log">
+								<dl><dt></dt><dd></dd></dl>
+							</td>
+						</tr>
+						<tr>
+							<td class="id">UD005</td>
+							<td class="depth2">03. 형태(Shape)</td>
+							<td class="depth3">
+								<details>
+									<summary>Corner radius</summary>
+									<pre class="guideWrap">
+										각 기관의 아이덴티티를 표현할 수 있는 Shape의 둥글기를 설정한다.
+										Radius 값을 최대 10가지 정도로 구성한 후 각 컴포넌트 크기에 따라 대응하여 사용한다
+										>> Radius0, 1(2px), 2(4px), 3(6px), 4(8px), 5(12px), 6(16px), 7(20px), 8,(24px), 9(40px)
+										>> Xsmall-small-medium-large-xlarge
+
+										정부상징 로고를 사용하는 기관은 Radius 값 적용시 Xlarge level 기준 최대 12px까지만 사용
+										▪ 정부상징 로고를 사용하는 기관은 전체적인 톤 앤 매너를 맞추기 위해 Radius 값을 제한한다.
+										▪ Xsmall level 최대 2px, Xlarge level 최대 12px까지 적용한다.
+									</pre>
+								</details>
+							</td>
+							<td class="path"></td>
+							<td class="request">고재광</td>
+							<td class="corder">고재광</td>
+							<td class="ddate">N/A</td>
+							<td class="rdate">N/A</td>
+							<td class="tag"></td>
+							<td class="log">
+								<dl><dt></dt><dd></dd></dl>
+							</td>
+						</tr>
+						<tr>
+							<td class="id">UD004</td>
+							<td class="depth2">02. 서체</td>
+							<td class="depth3">
+								<details>
+									<summary>Typeface</summary>
+									<pre class="guideWrap">
+										중앙행정기관 사이트에서는 기본 글꼴로 국문과 영문 모두 <strong style="color:blue">Pretendard GOV</strong>를 사용한다
+									</pre>
+								</details>
+								<details>
+									<summary>Type scale</summary>
+									<pre class="guideWrap">
+										반응형에 대응하기 위하여 폰트 규격은 개발 시 코드상에서는 <strong style="color:blue">rem</strong>값을 사용한다
+										rem 기본값은 개발의 용이함을 위해 HTML 루트 요소의 폰트 크기를 기준으로 10px 또는 62.5%를 기준점으로 px로 환산하여 사용한다.
+									</pre>
+								</details>
+								<details>
+									<summary>Type scale2</summary>
+									<pre class="guideWrap">
+										Display: Display는 화면에서 가장 큰 텍스트로 주로 마케팅 용도로 사용한다.
+										Heading: Heading은 페이지 단위 타이틀에 사용한다.
+										Title: 템플릿 단위, 모듈 단위의 역할 및 기능을 강조할 때 사용한다
+										Body: Body는 본문 텍스트로 사용한다
+										Detail: Detail은 추가 정보 또는 작은 항목 텍스트에 사용한다
+										Label: 구성 요소 내부의 텍스트로 사용한다. 예) Button, Label, Chips 등
+										Link: 문장 내의 몇 단어로 이루어진 텍스트 혹은 브레드크럼의 메뉴와 같이 독립적인 링크에 사용한다.
+									</pre>
+								</details>
+								<details>
+									<summary>Type scale3</summary>
+									<pre class="guideWrap">
+										XXlarge
+										Xlarge
+										Large
+										Medium
+										Small
+										Xsmall
+									</pre>
+								</details>
+
+								<details>
+									<summary>Font weight</summary>
+									<pre class="guideWrap">
+										텍스트의 두께는 <strong style="color:blue">Regular, Bold 2가지로 사용</strong>한다. Body, Detail, Label에서는 강조가 필요할 때 Bold를 사용한다.
+										Regular 400, Bold 700
+									</pre>
+								</details>
+
+								<details>
+									<summary>Line height</summary>
+									<pre class="guideWrap">
+										가독성을 위해 폰트 사이즈의 1.5배를 권장한다
+									</pre>
+								</details>
+							</td>
+							<td class="path">
+								<a href="https://github.com/orioncactus/pretendard/tree/main/packages/pretendard-gov"
+									target="_blank">pretendard-gov</a>
+							</td>
+							<td class="request">고재광</td>
+							<td class="corder">고재광</td>
+							<td class="ddate">N/A</td>
+							<td class="rdate">N/A</td>
+							<td class="tag"></td>
+							<td class="log">
+								<dl><dt></dt><dd></dd></dl>
+							</td>
+						</tr>
+						<tr>
+							<td class="id">UD003</td>
+							<td class="depth2">01. 색상</td>
+							<td class="depth3">
+								<details>
+									<summary>Key colors</summary>
+									<pre class="guideWrap">
+										- 웹 콘텐츠 접근성 지침(WCAG)의 AA 레벨을 충족하는 색상별 10단계(0, 100 제외)를 지원하며,
+										Grayscale 을 제외한 색상별 주요 색상은 50이다.
+										 👉 0, [5, 10, 20, 30, 40, <strong style="color:blue">50</strong>, 60, 70, 80, 90], 100
+										- Color palette는 가장 밝은 색상을 0, 가장 어두운 색상을 100으로 한다.
+										- Color는 명확한 커뮤니케이션을 위해 색상명을 사용한다.
+
+										Primary color
+										Secondary color
+										Grayscale
+										Alpha: 5단계 투명도
+
+										State: 상태표시 색상은 점진적으로 증가하거나 감소하도록 정의
+
+										Key colors proportion: 색의 비율을 균형감 있게 맞추기 위해 60%의 비율로 배경색, 30%는 보조색, 10%는 강조색으로 색 구성에 적용을 권장
+									</pre>
+								</details>
+								<br />
+								<details>
+									<summary>Text</summary>
+									<pre class="guideWrap">
+										텍스트 색상은 가독성을 고려하여 작은 텍스트(Regular 18 이하)는 배경 대비 4.5:1, <br />
+										큰 텍스트(Regular 18, Bold 14 이상)는 3:1의 비율을 권장한다
+									</pre>
+								</details>
+								<br />
+								<details>
+									<summary>[System color]</summary>
+									<pre class="guideWrap">
+										- Danger
+										- Warning
+										- Success
+										- Information
+									</pre>
+								</details>
+
+								<br />
+								<details>
+									<summary>[Accessibility]</summary>
+									<pre class="guideWrap">
+										색상의 명암비는 웹 콘텐츠 접근성 지침(WCAG)의 AA 레벨을 충족하는지 확인해야 한다.
+										텍스트와 배경색의 명암비는
+										큰 텍스트의 경우 일반 글꼴 두께(Regular 400) <strong style="color:blue">18px</strong> 이상,
+										굵은 두께(Medium 600, Bold 700) <strong style="color:blue">14px</strong> 이상에서
+
+										AAA 4.5:1, AA 3:1의 레벨을 충족해야 하며
+										작은 텍스트는 일반 글꼴 두께(Regular 400) <strong style="color:blue">17px</strong> 미만,
+										굵은 두께(Medium 600, Bold 700) <strong style="color:blue">13px</strong> 미만에서
+
+										AAA 7:1, AA 4.5:1의 레벨을 충족해야 한다.
+										Disabled 상태, 구성 요소의 모양과 같이 디자인이 사용자 에이전트에 의해 결정되고 작성자가 수정되지 않는 경우를 제외하고 사용자 인터페이스 구성 요소 및 상태를 식별하는 데 필요한 시각적 정보는 <strong>3:1</strong>의 대비를 충족해야 한다.
+									</pre>
+								</details>
+							</td>
+							<td class="path"></td>
+							<td class="request">고재광</td>
+							<td class="corder">고재광</td>
+							<td class="ddate">N/A</td>
+							<td class="rdate">N/A</td>
+							<td class="tag"></td>
+							<td class="log">
+								<dl><dt></dt><dd></dd></dl>
+							</td>
+						</tr>
+						<tr>
+							<td class="id">UD002</td>
+							<td class="depth2">정부 UI/UX 가이드</td>
+							<td class="depth3">
+								<details>
+									<summary>중앙행정기관/공공기관</summary>
+									<pre class="guideWrap">
+										나라사랑포털은 <strong>중앙행정기관</strong>인 병무청이 주관하고,
+										<strong>공공기관인</strong> 군인공제회가 관리·운영하는 웹사이트입니다.
+
+										✅ 중앙행정기관 (운영서비스·시스템) 적용 기준:
+										독자적 로고(브랜드)를 사용하는 중앙행정기관 소관의
+										서비스, 시스템, 포털 등의 웹사이트, 모바일 웹·앱
+
+										1) 디지털 정부서비스 아이덴티티 요소의 사용
+										- 헤더, 푸터의 배치
+										- 공식 배너 제공
+										- 운영기관 식별자 표시(선택)
+										2) 스타일 가이드 준수
+										- 색상, 서체, 형태, 배치, 아이콘 요소의 세부 가이드
+										3) 컴포넌트, 기본 패턴, 서비스 패턴의 세부 가이드 준수
+
+										✅ 공공기관 (대표·운영서비스·시스템) 적용 기준:
+										공공기관에서 운영하는 대표 웹사이트 및
+										서비스, 시스템, 포털 등의 웹사이트, 모바일 웹·앱
+
+										1) 디지털 정부서비스 아이덴티티 요소의 사용
+										- 헤더, 푸터의 배치
+										- 공식 배너 제공(선택)
+										- 운영기관 식별자 표시(선택)
+										2) 스타일 가이드 준수
+										- 색상, 서체, 형태, 배치, 아이콘 요소의 세부 가이드
+										3) 컴포넌트, 기본 패턴, 서비스 패턴의 세부 가이드 준수
+									</pre>
+								</details>
+							</td>
+							<td class="path"><a href="https://www.krds.go.kr/html/site/index.html" target="_blank">krds</a></td>
+							<td class="request">고재광</td>
+							<td class="corder">고재광</td>
+							<td class="ddate">N/A</td>
+							<td class="rdate">N/A</td>
+							<td class="tag"></td>
+							<td class="log">
+								<dl><dt></dt><dd></dd></dl>
+							</td>
+						</tr>
+						<tr>
+							<td class="id">UD001</td>
+							<td class="depth2">전자정부프레임워크</td>
+							<td class="depth3">
+								<ul>
+									<li>전자정부프레임워크 React 샘플</li>
+								</ul>
+							</td>
+							<td class="path"><a href="https://github.com/eGovFramework/egovframe-template-simple-react"
+									target="_blank">egovframe-template-simple-react</a></td>
+							<td class="request">고재광</td>
+							<td class="corder">고재광</td>
+							<td class="ddate">N/A</td>
+							<td class="rdate">N/A</td>
+							<td class="tag"></td>
+							<td class="log">
+								<dl><dt></dt><dd></dd></dl>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+		</div><!-- //content -->
+<!-- **************************************************
+* End of Content
+************************************************** -->
+	</div><!-- //wrap -->
+</body>
+</html>
+<!-- prettier-ignore-end -->

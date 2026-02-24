@@ -1,0 +1,298 @@
+<!-- eslint-disable -->
+<!-- prettier-ignore-start -->
+<!doctype html>
+<html lang="ko" class="no-js localstorage">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+	<meta http-equiv="Cache-Control" content="no-cache; no-store; no-save" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title></title>
+	<link rel="stylesheet" href="../worklist/resources/worklist.min.css" />
+	<!-- <script type="text/javascript" src="../worklist/resources/worklist.min.js"></script> -->
+
+	<script type="text/javascript" src="../worklist/resources/worklist.min.js"></script>
+	<script type="text/javascript" src="../worklist/resources/plugins/jquery-1.12.0.min.js"></script>
+	<script type="text/javascript" src="../worklist/resources/plugins/jquery.quicksearch.js"></script>
+	<script type="text/javascript" src="../worklist/resources/plugins/jquery.colorbox.js"></script>
+	<script type="text/javascript" src="../worklist/resources/worklist.js"></script>
+
+	<script type="text/javascript" src="../worklist/resources/worklist.include.js"></script>
+	<style>
+		.btn_report {display: none; }
+		/*.tab_contents_wrap .test {display: none; }*/
+		td.type2,
+		td.test{text-align: center;}
+		html.mobile #content .tab_contents_wrap th,
+		html.mobile #content .tab_contents_wrap td{
+			width: auto !important;
+			min-width: auto i !important
+		}
+		html.mobile .page{min-width: 100px !important;}
+		html.mobile .depth2{min-width: 120px !important;}
+		html.mobile .path{min-width: 100px!important;}
+		html.mobile .rdate{min-width:50px !important;}
+	</style>
+	<script>
+		document.addEventListener('DOMContentLoaded', () => {
+			document.querySelectorAll('.tobe_section .pc .btn_front')[0].classList.add('active')
+
+			// 도메인 체크 및 <td class="path"> 내 a href 변경
+			// dev: 8282
+			// dev storybook: 6006
+			// build preview: 8888
+			if (location.hostname === 'netive.synology.me' || location.port === '8888' || location.port === '5500') {
+				document.querySelectorAll('td.path a').forEach((a) => {
+					if (a.getAttribute('href').startsWith('/uiux/')) {
+						a.setAttribute(
+							'href',
+							a.getAttribute('href').replace(/^\/uiux\//, '/#/uiux/')
+						)
+					}
+				})
+			}
+		})
+	</script>
+</head>
+<body data-page="worklist">
+	<div id="wrap">
+		<h1>라이나원 TMR 리쿠르팅<small>: Web</small></h1>
+		<!-- header -->
+		<div class="header">
+			<div class="tab_nav">
+				<h2>IA</h2>
+				<ul>
+					<li><a href="javascript:void(0);"><span>WEB</span></a></li>
+					<li><a href="javascript:void(0);"><span>ADMIN</span></a></li>
+				</ul>
+			</div>
+			<div class="info_section">
+				<div class="box info_box">
+					<h2>Info</h2>
+					<div class="box_wrap">
+						<table>
+							<caption>
+								Encoding, Cross Browsing, Log Infomation
+							</caption>
+							<colgroup>
+								<col width="100px" />
+								<col width="100px" />
+								<col width="100px" />
+								<col width="100px" />
+							</colgroup>
+							<tbody>
+								<tr>
+									<th scope="row">Basic</th>
+									<td colspan="3">
+										<div data-ui="more" data-title="Basic">
+											<dl><dt>Browser</dt><dd>크롬 최신, Edge, 사파리, Whale</dd></dl>
+											<dl><dt>Encoding</dt><dd>UTF-8</dd></dl>
+											<dl><dt>Lang</dt><dd>KO</dd></dl>
+											<dl><dt>Device</dt><dd>Android, iOS 최신 기준</dd></dl>
+											<dl><dt>Screen</dt><dd>PC: OOO , MO: wOOO</dd></dl>
+											<dl><dt>WA</dt><dd>획득</dd></dl>
+										</div>
+									</td>
+								</tr>
+								<tr>
+									<th scope="row">IA</th>
+									<td colspan="3">
+										<div data-ui="more" data-title="IA">
+											<dl><dt></dt><dd></dd></dl>
+										</div>
+									</td>
+								</tr>
+								<tr>
+									<th scope="row">Log</th>
+									<td colspan="3">
+										<div data-ui="more" data-title="Log">
+											<dl><dt>02/11</dt><dd>Hello World~!!</dd></dl>
+										</div>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</div>
+				<div class="box link_box">
+					<h2>Link</h2>
+					<div class="box_wrap">
+						<script>
+							incLinkInfo()
+						</script>
+					</div>
+				</div>
+			</div>
+		</div>
+		<!-- //header -->
+
+<!-- **************************************************
+* Start of Content
+************************************************** -->
+		<div id="content" class="content">
+
+			<!-- -------------------------------------------
+			// [ 공통 ]
+			-------------------------------------------- -->
+			<div class="tab_contents_wrap">
+				<h3>web, mobile</h3>
+				<table>
+					<script>incThead();</script>
+					<tbody>
+						<tr>
+							<td class="depth2">메인</td>
+							<td class="depth3">전체메뉴</td>
+							<td class="depth4"></td>
+							<td class="page">메인</td>
+							<td class="type">M</td>
+							<td class="type2"></td>
+							<td class="path"><a href="/uiux/home" target="_blank">home</a></td>
+							<td class="plan">TBD</td>
+							<td class="design">TBD</td>
+							<td class="dev">TBD</td>
+							<td class="corder">박청미</td>
+							<td class="ddate">26/03/12</td>
+							<td class="rdate"></td>
+							<td class="test"></td>
+							<td class="pdate"></td>
+							<td class="tag"></td>
+							<td class="log">
+								<dl><dt></dt><dd></dd></dl>
+							</td>
+						</tr>
+						<tr>
+							<td class="depth2">메인</td>
+							<td class="depth3">센터 상세</td>
+							<td class="depth4">센터 소개</td>
+							<td class="page">Error</td>
+							<td class="type">W</td>
+							<td class="type2"></td>
+							<td class="path"><a href="/" target="_blank">RE_CT0100S</a></td>
+							<td class="plan">TBD</td>
+							<td class="design">TBD</td>
+							<td class="dev">TBD</td>
+							<td class="corder">박청미</td>
+							<td class="ddate">26/04/12</td>
+							<td class="rdate">27/02/12</td>
+							<td class="test"></td>
+							<td class="pdate"></td>
+							<td class="tag"></td>
+							<td class="log">
+								<dl><dt></dt><dd></dd></dl>
+							</td>
+						</tr>
+						<tr>
+							<td class="depth2">Test</td>
+							<td class="depth3"></td>
+							<td class="depth4"></td>
+							<td class="page">로그인</td>
+							<td class="type">P</td>
+							<td class="type2"></td>
+							<td class="path"><a href="/uiux/login" target="_blank">login</a></td>
+							<td class="plan">TBD</td>
+							<td class="design">TBD</td>
+							<td class="dev">TBD</td>
+							<td class="corder">박청미</td>
+							<td class="ddate">26/02/12</td>
+							<td class="rdate"></td>
+							<td class="test"></td>
+							<td class="pdate"></td>
+							<td class="tag"></td>
+							<td class="log">
+								<dl><dt></dt><dd></dd></dl>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+			<div class="tab_contents_wrap">
+				<h3></h3>
+				<table>
+					<script>incThead();</script>
+					<tbody>
+						<tr>
+							<td class="depth2">page</td>
+							<td class="depth3"></td>
+							<td class="depth4"></td>
+							<td class="page">메인</td>
+							<td class="type">M</td>
+							<td class="type2"></td>
+							<td class="path"><a href="/uiux/home" target="_blank">home</a></td>
+							<td class="plan">TBD</td>
+							<td class="design">TBD</td>
+							<td class="dev">TBD</td>
+							<td class="corder">박청미</td>
+							<td class="ddate">26/03/12</td>
+							<td class="rdate"></td>
+							<td class="test"></td>
+							<td class="pdate"></td>
+							<td class="tag"></td>
+							<td class="log">
+								<dl>
+									<dt></dt>
+									<dd></dd>
+								</dl>
+							</td>
+						</tr>
+						<tr>
+							<td class="depth2">Test</td>
+							<td class="depth3"></td>
+							<td class="depth4"></td>
+							<td class="page">Error</td>
+							<td class="type">W</td>
+							<td class="type2"></td>
+							<td class="path"><a href="/" target="_blank">Error404</a></td>
+							<td class="plan">TBD</td>
+							<td class="design">TBD</td>
+							<td class="dev">TBD</td>
+							<td class="corder">박청미</td>
+							<td class="ddate">26/04/12</td>
+							<td class="rdate">27/02/12</td>
+							<td class="test"></td>
+							<td class="pdate"></td>
+							<td class="tag"></td>
+							<td class="log">
+								<dl>
+									<dt></dt>
+									<dd></dd>
+								</dl>
+							</td>
+						</tr>
+						<tr>
+							<td class="depth2">Test</td>
+							<td class="depth3"></td>
+							<td class="depth4"></td>
+							<td class="page">로그인</td>
+							<td class="type">P</td>
+							<td class="type2"></td>
+							<td class="path"><a href="/uiux/login" target="_blank">login</a></td>
+							<td class="plan">TBD</td>
+							<td class="design">TBD</td>
+							<td class="dev">TBD</td>
+							<td class="corder">박청미</td>
+							<td class="ddate">26/02/12</td>
+							<td class="rdate"></td>
+							<td class="test"></td>
+							<td class="pdate"></td>
+							<td class="tag"></td>
+							<td class="log">
+								<dl>
+									<dt></dt>
+									<dd></dd>
+								</dl>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+
+		</div><!-- //#content -->
+<!-- **************************************************
+* End of Content
+************************************************** -->
+	</div><!-- //wrap -->
+</body>
+</html>
+<!-- prettier-ignore-end -->
