@@ -1,3 +1,265 @@
+/* =========================================================
+   RESET
+========================================================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  font-family:
+    "Noto Sans KR",
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  line-height: 1.5;
+  color: #111;
+}
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
 /* common styles */
 body{margin:0;font-family:Segoe UI,Roboto,Arial,sans-serif;color:#111}
-.container{max-width:1100px;margin:0 auto;padding:0 16px}
+
+
+/* assets/css/common.css */
+/* Breakpoints (공통 규칙)
+  - mobile first
+  - tablet: 768px ~
+  - desktop: 1024px ~
+  - wide: 1280px ~
+*/
+
+/* 디자인 토큰 */
+:root {
+  --bp-tablet: 768px;
+  --bp-desktop: 1024px;
+  --bp-wide: 1280px;
+
+  --container-max: 1200px;
+  --gutter: 16px;
+  /* 모바일 기본 좌우 여백 */
+  --radius: 12px;
+}
+
+/* common.css */
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+}
+
+/* 섹션 간격*/
+.section {
+  padding: 32px 0;
+}
+
+@media (min-width: 768px) {
+  .section {
+    padding: 48px 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .section {
+    padding: 64px 0;
+  }
+}
+
+/* 공통 그리드 (2~4 컬럼 대응) */
+.grid {
+  display: grid;
+  gap: 16px;
+}
+
+.grid--2 {
+  grid-template-columns: 1fr;
+}
+
+.grid--3 {
+  grid-template-columns: 1fr;
+}
+
+.grid--4 {
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+  .grid--2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .grid--3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid--4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+
+
+/* main components.css */
+.hero {
+  position: relative;
+}
+
+.hero__inner {
+  padding: 40px 0;
+}
+
+.hero__title {
+  font-size: 28px;
+  line-height: 1.2;
+}
+
+@media (min-width: 768px) {
+  .hero__inner {
+    padding: 64px 0;
+  }
+
+  .hero__title {
+    font-size: 40px;
+  }
+}
+
+/* single page components.css */
+.page-header {
+  padding: 24px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.page-header__title {
+  font-size: 22px;
+}
+
+@media (min-width: 768px) {
+  .page-header__title {
+    font-size: 28px;
+  }
+}
+
+.content p {
+  margin: 0 0 12px;
+}
+
+.content ul {
+  margin: 0 0 12px;
+  padding-left: 18px;
+}
+
+/* popup page components.css */
+.modal {
+  position: fixed;
+  inset: 0;
+  display: none;
+}
+
+.modal.is-open {
+  display: block;
+}
+
+.modal__dim {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, .5);
+}
+
+.modal__panel {
+  position: relative;
+  width: min(92vw, 520px);
+  margin: 10vh auto 0;
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 16px;
+}
+
+@media (min-width: 768px) {
+  .modal__panel {
+    padding: 24px;
+  }
+}
+
+/* tab page components.css */
+.tabs__list {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+}
+
+.tabs__btn {
+  white-space: nowrap;
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  border-radius: 999px;
+}
+
+.tabs__btn.is-active {
+  border-color: #000;
+}
+
+.tabs__panel {
+  display: none;
+  padding-top: 16px;
+}
+
+.tabs__panel.is-active {
+  display: block;
+}
+
+
+/* list page components.css */
+.filterbar {
+  display: grid;
+  gap: 12px;
+}
+
+@media (min-width: 768px) {
+  .filterbar {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+  }
+}
+
+.list {
+  display: grid;
+  gap: 12px;
+}
+
+.list-item {
+  border: 1px solid #eee;
+  border-radius: var(--radius);
+  padding: 14px;
+}
+
+
+
+/* list page components.css */

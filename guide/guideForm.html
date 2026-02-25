@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Form</title>
+  <link rel="stylesheet" href="/linaone-recruiting/guide/assets/css/guide.css">
+</head>
+<body>
+  <main>
+    <h1>Form controls and states</h1>
+    <section class="section">
+      <div class="container">
+        <h2>Form Controls</h2>
+    
+        <div class="form-row form-row--2 mt-4">
+          <div class="form-field">
+            <label class="form-label" for="name">이름</label>
+            <input class="form-control" id="name" type="text" placeholder="이름을 입력" />
+            <p class="form-help">예) 홍길동</p>
+          </div>
+    
+          <div class="form-field">
+            <label class="form-label" for="phone">휴대폰</label>
+            <input class="form-control" id="phone" type="tel" placeholder="010-0000-0000" />
+          </div>
+        </div>
+    
+        <div class="form-row form-row--2 mt-4">
+          <div class="form-field is-error">
+            <label class="form-label" for="email">이메일</label>
+            <input class="form-control" id="email" type="email" placeholder="name@example.com" />
+            <p class="form-error">이메일 형식을 확인해 주세요.</p>
+          </div>
+    
+          <div class="form-field is-success">
+            <label class="form-label" for="code">인증번호</label>
+            <input class="form-control" id="code" type="text" placeholder="6자리" />
+            <p class="form-help">인증 완료</p>
+          </div>
+        </div>
+    
+        <div class="form-row form-row--2 mt-4">
+          <div class="form-field">
+            <label class="form-label" for="job">직군</label>
+            <select class="form-control" id="job">
+              <option value="">선택</option>
+              <option>영업</option>
+              <option>상담</option>
+              <option>기타</option>
+            </select>
+          </div>
+    
+          <div class="form-field">
+            <label class="form-label" for="memo">메모</label>
+            <textarea class="form-control" id="memo" placeholder="내용 입력"></textarea>
+          </div>
+        </div>
+    
+        <div class="form-row mt-4">
+          <div class="form-field">
+            <label class="form-label" for="disabled">비활성</label>
+            <input class="form-control" id="disabled" type="text" disabled value="disabled" />
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
