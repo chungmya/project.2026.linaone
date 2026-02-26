@@ -79,7 +79,7 @@ var Worklist = (function(){
 		__projectDate = {
 			//최대 2년까지 설정 가능.
 			projectStartDate : '2026/02/12'
-			, projectEndDate : '2027/05/30'
+			, projectEndDate : '2026/05/30'
 		}
 		, __manmonth = {
 			//법정공휴일(양력)
@@ -122,43 +122,43 @@ var Worklist = (function(){
 			, corder:[
 				{
 					id:'corder01'
-					, name:'고재광'
-					, startDate: '2026/03/03'
-					, endDate: '2027/05/30'
+					, name:'박청미'
+					, startDate: '2026/02/12'
+					, endDate: '2026/05/30'
 					, vacation : [
-						// {date: '2026/07/23', label: '반차:부모님병원', day:0.5}
+						{date: '2026/02/15', label: '반차', day:0.5}
 					]
 				}
-				, {
-					id:'corder02'
-					, name:'유미선'
-					, startDate: '2026/03/03'
-					, endDate: '2027/05/30'
-					, vacation : [
-						// {date: '2025/08/18', label: '반차:코로나', day:0.5}
-					]
-				}
-				, {
-					id:'corder03'
-					, name:'장홍준'
-					, startDate: '2026/03/03'
-					, endDate: '2027/05/30'
-					, vacation : [
-						// {date: '2025/08/18', label: '반차:코로나', day:0.5}
-					]
-				}
-				, {
-					id:'corder04'
-					, name:'손진경'
-					, startDate: '2026/03/03'
-					, endDate: '2027/05/30'
-					, vacation : [
-						// {date: '2025/7/9', label: '연차:건강검진', day:1}
-						// , {date: '2025/09/11', label: '연차', day:1}
-						// , {date: '2025/10/10', label: '연차', day:1}
-						// , {date: '2025/11/14', label: '연차', day:1}
-					]
-				}
+				// , {
+				// 	id:'corder02'
+				// 	, name:'유미선'
+				// 	, startDate: '2026/03/03'
+				// 	, endDate: '2027/05/30'
+				// 	, vacation : [
+				// 		// {date: '2025/08/18', label: '반차:코로나', day:0.5}
+				// 	]
+				// }
+				// , {
+				// 	id:'corder03'
+				// 	, name:'장홍준'
+				// 	, startDate: '2026/03/03'
+				// 	, endDate: '2027/05/30'
+				// 	, vacation : [
+				// 		// {date: '2025/08/18', label: '반차:코로나', day:0.5}
+				// 	]
+				// }
+				// , {
+				// 	id:'corder04'
+				// 	, name:'손진경'
+				// 	, startDate: '2026/03/03'
+				// 	, endDate: '2027/05/30'
+				// 	, vacation : [
+				// 		// {date: '2025/7/9', label: '연차:건강검진', day:1}
+				// 		// , {date: '2025/09/11', label: '연차', day:1}
+				// 		// , {date: '2025/10/10', label: '연차', day:1}
+				// 		// , {date: '2025/11/14', label: '연차', day:1}
+				// 	]
+				// }
 			]
 		}
 		, rMap = {
