@@ -2,6 +2,7 @@
 <!-- prettier-ignore-start -->
 <!doctype html>
 <html lang="ko" class="no-js localstorage">
+
 <head>
 	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
 	<meta http-equiv="X-UA-Compatible" content="IE=edge" />
@@ -13,10 +14,10 @@
 	<script type="text/javascript" src="./resources/worklist.include.js"></script>
 	<script>
 		document.addEventListener("DOMContentLoaded", () => {
-			document.querySelectorAll(".tobe_section .pc .btn_guide")[0].classList.add("active")
+			document.querySelectorAll(".tobe_section .pc .btn_guide")[ 0 ].classList.add("active")
 
 			// 도메인 체크 및 <td class="path"> 내 a href 변경
-			if (location.hostname === 'netive.synology.me' || location.port === '8888' || location.port === '5500') {
+			if (location.hostname === 'netive.synology.me' || location.port === '8092' || location.port === '5173') {
 				document.querySelectorAll("td.path a").forEach((a) => {
 					if (a.getAttribute("href").startsWith("/uiux/")) {
 						a.setAttribute("href", a.getAttribute("href").replace(/^\/uiux\//, "/#/uiux/"))
@@ -26,6 +27,7 @@
 		})
 	</script>
 </head>
+
 <body data-page="guide">
 	<div id="wrap">
 		<h1>라이나원 TMR 리쿠르팅<small>: Web</small></h1>
@@ -81,7 +83,7 @@
 		</div>
 		<!-- //header -->
 
-<!-- **************************************************
+		<!-- **************************************************
 * Start of Content
 ************************************************** -->
 		<div id="content">
@@ -105,7 +107,10 @@
 							<td class="info"></td>
 							<td class="tag"></td>
 							<td class="log">
-								<dl><dt></dt><dd></dd></dl>
+								<dl>
+									<dt></dt>
+									<dd></dd>
+								</dl>
 							</td>
 						</tr>
 						<tr>
@@ -119,7 +124,10 @@
 							<td class="info"></td>
 							<td class="tag"></td>
 							<td class="log">
-								<dl><dt></dt><dd></dd></dl>
+								<dl>
+									<dt></dt>
+									<dd></dd>
+								</dl>
 							</td>
 						</tr>
 					</tbody>
@@ -139,7 +147,7 @@
 							<td class="depth3">Button</td>
 							<td class="depth4"></td>
 							<td class="depth5"></td>
-							<td class="path"><a href="/guide/guideButton.html" target="_blank">Button</a></td>
+							<td class="path"><a href="/html/_ui_guide/guideButton.html" target="_blank">Button</a></td>
 							<td class="corder"></td>
 							<td class="rdate"></td>
 							<td class="info"></td>
@@ -156,7 +164,7 @@
 							<td class="depth3">Accordion</td>
 							<td class="depth4"></td>
 							<td class="depth5"></td>
-							<td class="path"><a href="/guide/guideAccordion.html" target="_blank">Accordion</a></td>
+							<td class="path"><a href="/html/_ui_guide/guideAccordion.html" target="_blank">Accordion</a></td>
 							<td class="corder"></td>
 							<td class="rdate"></td>
 							<td class="info"></td>
@@ -173,7 +181,7 @@
 							<td class="depth3">dropbox</td>
 							<td class="depth4"></td>
 							<td class="depth5"></td>
-							<td class="path"><a href="/guide" target="_blank">dropbox</a></td>
+							<td class="path"><a href="" target="_blank">dropbox</a></td>
 							<td class="corder"></td>
 							<td class="rdate"></td>
 							<td class="info"></td>
@@ -190,7 +198,7 @@
 							<td class="depth3">input</td>
 							<td class="depth4"></td>
 							<td class="depth5"></td>
-							<td class="path"><a href="/guide/guideInput.html" target="_blank">input</a></td>
+							<td class="path"><a href="/html/_ui_guide/guideInput.html" target="_blank">input</a></td>
 							<td class="corder"></td>
 							<td class="rdate"></td>
 							<td class="info"></td>
@@ -207,7 +215,7 @@
 							<td class="depth3">Base</td>
 							<td class="depth4"></td>
 							<td class="depth5"></td>
-							<td class="path"><a href="/guide/templateModal.html" target="_blank">Modal</a></td>
+							<td class="path"><a href="/html/_ui_guide/templateModal.html" target="_blank">Modal</a></td>
 							<td class="corder"></td>
 							<td class="rdate"></td>
 							<td class="info"></td>
@@ -224,7 +232,7 @@
 							<td class="depth3">Base</td>
 							<td class="depth4"></td>
 							<td class="depth5"></td>
-							<td class="path"><a href="/guide/guideForm.html" target="_blank">Form</a></td>
+							<td class="path"><a href="/html/_ui_guide/guideForm.html" target="_blank">Form</a></td>
 							<td class="corder"></td>
 							<td class="rdate"></td>
 							<td class="info">
@@ -243,7 +251,7 @@
 							<td class="depth3">Base</td>
 							<td class="depth4"></td>
 							<td class="depth5"></td>
-							<td class="path"><a href="/guide/templateTab.html" target="_blank">tab</a></td>
+							<td class="path"><a href="/html/_ui_guide/templateTab.html" target="_blank">tab</a></td>
 							<td class="corder"></td>
 							<td class="rdate"></td>
 							<td class="info">
@@ -261,10 +269,11 @@
 			</div>
 
 		</div><!-- //content -->
-<!-- **************************************************
+		<!-- **************************************************
 * End of Content
 ************************************************** -->
 	</div><!-- //wrap -->
 </body>
+
 </html>
 <!-- prettier-ignore-end -->

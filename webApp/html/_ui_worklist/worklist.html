@@ -2,6 +2,7 @@
 <!-- prettier-ignore-start -->
 <!doctype html>
 <html lang="ko" class="no-js localstorage">
+
 <head>
 	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
 	<meta http-equiv="X-UA-Compatible" content="IE=edge" />
@@ -22,38 +23,54 @@
 		/* .btn_report {display: none; } */
 		/*.tab_contents_wrap .test {display: none; }*/
 		td.type2,
-		td.test{text-align: center;}
+		td.test {
+			text-align: center;
+		}
+
 		html.mobile #content .tab_contents_wrap th,
-		html.mobile #content .tab_contents_wrap td{
+		html.mobile #content .tab_contents_wrap td {
 			width: auto !important;
 			min-width: auto i !important
 		}
-		html.mobile .page{min-width: 100px !important;}
-		html.mobile .depth2{min-width: 120px !important;}
-		html.mobile .path{min-width: 100px!important;}
-		html.mobile .rdate{min-width:50px !important;}
+
+		html.mobile .page {
+			min-width: 100px !important;
+		}
+
+		html.mobile .depth2 {
+			min-width: 120px !important;
+		}
+
+		html.mobile .path {
+			min-width: 100px !important;
+		}
+
+		html.mobile .rdate {
+			min-width: 50px !important;
+		}
 	</style>
 	<script>
 		document.addEventListener('DOMContentLoaded', () => {
-			document.querySelectorAll('.tobe_section .pc .btn_front')[0].classList.add('active')
+			document.querySelectorAll('.tobe_section .pc .btn_front')[ 0 ].classList.add('active')
 
-			// 도메인 체크 및 <td class="path"> 내 a href 변경
-			// dev: 8282
-			// dev storybook: 6006
-			// build preview: 8888
-			if (location.hostname === 'netive.synology.me' || location.port === '8888' || location.port === '5500') {
-				document.querySelectorAll('td.path a').forEach((a) => {
-					if (a.getAttribute('href').startsWith('/uiux/')) {
-						a.setAttribute(
-							'href',
-							a.getAttribute('href').replace(/^\/uiux\//, '/#/uiux/')
-						)
-					}
-				})
-			}
-		})
+		// 도메인 체크 및 <td class="path"> 내 a href 변경
+		// dev: 8282
+		// dev storybook: 6006
+		// build preview: 8888
+		// 	if (location.hostname === 'netive.synology.me' || location.port === '8092' || location.port === '5173') {
+		// 		document.querySelectorAll('td.path a').forEach((a) => {
+		// 			if (a.getAttribute('href').startsWith('/uiux/')) {
+		// 				a.setAttribute(
+		// 					'href',
+		// 					a.getAttribute('href').replace(/^\/uiux\//, '/#/uiux/')
+		// 				)
+		// 			}
+		// 		})
+		// 	}
+		// })
 	</script>
 </head>
+
 <body data-page="worklist">
 	<div id="wrap">
 		<h1>라이나원 TMR 리쿠르팅<small>: Web</small></h1>
@@ -86,12 +103,30 @@
 									<th scope="row">Basic</th>
 									<td colspan="3">
 										<div data-ui="more" data-title="Basic">
-											<dl><dt>Browser</dt><dd>크롬 최신, Edge, 사파리, Whale</dd></dl>
-											<dl><dt>Encoding</dt><dd>UTF-8</dd></dl>
-											<dl><dt>Lang</dt><dd>KO</dd></dl>
-											<dl><dt>Device</dt><dd>Android, iOS 최신 기준</dd></dl>
-											<dl><dt>Screen</dt><dd>PC: OOO , MO: wOOO</dd></dl>
-											<dl><dt>WA</dt><dd>획득</dd></dl>
+											<dl>
+												<dt>Browser</dt>
+												<dd>크롬 최신, Edge, 사파리, Whale</dd>
+											</dl>
+											<dl>
+												<dt>Encoding</dt>
+												<dd>UTF-8</dd>
+											</dl>
+											<dl>
+												<dt>Lang</dt>
+												<dd>KO</dd>
+											</dl>
+											<dl>
+												<dt>Device</dt>
+												<dd>Android, iOS 최신 기준</dd>
+											</dl>
+											<dl>
+												<dt>Screen</dt>
+												<dd>PC: OOO , MO: wOOO</dd>
+											</dl>
+											<dl>
+												<dt>WA</dt>
+												<dd>획득</dd>
+											</dl>
 										</div>
 									</td>
 								</tr>
@@ -99,7 +134,10 @@
 									<th scope="row">IA</th>
 									<td colspan="3">
 										<div data-ui="more" data-title="IA">
-											<dl><dt></dt><dd></dd></dl>
+											<dl>
+												<dt></dt>
+												<dd></dd>
+											</dl>
 										</div>
 									</td>
 								</tr>
@@ -107,7 +145,10 @@
 									<th scope="row">Log</th>
 									<td colspan="3">
 										<div data-ui="more" data-title="Log">
-											<dl><dt>02/11</dt><dd>Hello World~!!</dd></dl>
+											<dl>
+												<dt>02/11</dt>
+												<dd>Hello World~!!</dd>
+											</dl>
 										</div>
 									</td>
 								</tr>
@@ -119,7 +160,7 @@
 					<h2>Link</h2>
 					<div class="box_wrap">
 						<script>
-							incLinkInfo()
+			incLinkInfo()
 						</script>
 					</div>
 				</div>
@@ -127,7 +168,7 @@
 		</div>
 		<!-- //header -->
 
-<!-- **************************************************
+		<!-- **************************************************
 * Start of Content
 ************************************************** -->
 		<div id="content" class="content">
@@ -158,7 +199,10 @@
 							<td class="pdate"></td>
 							<td class="tag"></td>
 							<td class="log">
-								<dl><dt></dt><dd></dd></dl>
+								<dl>
+									<dt></dt>
+									<dd></dd>
+								</dl>
 							</td>
 						</tr>
 						<tr>
@@ -665,10 +709,11 @@
 
 
 		</div><!-- //#content -->
-<!-- **************************************************
+		<!-- **************************************************
 * End of Content
 ************************************************** -->
 	</div><!-- //wrap -->
 </body>
+
 </html>
 <!-- prettier-ignore-end -->
