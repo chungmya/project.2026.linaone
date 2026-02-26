@@ -1,0 +1,15 @@
+{
+  "name": "linaone-recruiting",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "vite --config vite.config.js",
+    "build": "vite build --config vite.config.js",
+    "preview": "vite preview --config vite.config.js",
+    "lint": "eslint \"webApp/**/*.{js,html}\"",
+    "format": "prettier --write \"webApp/**/*.{js,css,html}\""
+  },
+  "devDependencies": {
+    "vite": "^7.3.1"
+  }
+}
