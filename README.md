@@ -22,11 +22,17 @@
 
 ### linaone-recruiting 프로젝트 구조
 
-2026.linaoneRecruiting
-└ webApp/  
- ├ assets/ # css/js/images/fonts 등 리소스
-├ includes/ # 공통 헤더/푸터/모달/head 등 include
-└ guide/ # 퍼블 가이드(컴포넌트 샘플/규칙)
+- `webApp/html/`  
+  실제 페이지 HTML 작업 영역 (워크리스트 포함)
+
+- `webApp/includes/`  
+  공통 헤더 / 푸터 / 모달 / head include
+
+- `webApp/guide/`  
+  퍼블 가이드 페이지 (컴포넌트, 타이포그래피 등)
+
+- `webApp/assets/`  
+  CSS / JS / Images / Fonts 등 정적 리소스
 
 - 버튼
 - 폼
