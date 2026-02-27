@@ -45,18 +45,19 @@ button {
   -webkit-box-sizing: border-box;
   box-sizing: border-box;
   white-space: nowrap;
+  display: inline-block;
 }
 
 .btn,
 .btn.primary {
-  background-color: #256ef4;
+  background-color: #01c1d6;
 }
 
 .btn:hover,
 .btn.hover,
 .btn.primary:hover,
 .btn.primary.hover {
-  background-color: #0b50d0;
+  background-color: #01c1d6;
 }
 
 .btn:active,
@@ -294,7 +295,7 @@ button {
   padding: 0 1.2rem;
 }
 
-.btn>span {
+.btn > span {
   display: inline-block;
 }
 
@@ -311,8 +312,82 @@ button {
   left: 1.6rem;
   -webkit-transform: translateY(-50%);
   transform: translateY(-50%);
-  content: "";
+  content: '';
   width: 1.6rem;
   height: 1.6rem;
-  background: url("") no-repeat left top/cover;
+  background: url('') no-repeat left top/cover;
+}
+
+/*
+ * table
+ * --------------------------------------
+ */
+
+/* =========================================================
+   TABLE
+========================================================= */
+
+.table {
+  width: 100%;
+  border-top: 2px solid #1e2124;
+  border-collapse: collapse;
+  font-size: 1.5rem;
+}
+
+.table thead th {
+  padding: 1.6rem 1.2rem;
+  background: #f4f5f6;
+  font-weight: 700;
+  text-align: center;
+  border-bottom: 1px solid #cdd1d5;
+}
+
+.table tbody td {
+  padding: 1.6rem 1.2rem;
+  border-bottom: 1px solid #e6e8ea;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.table tbody tr th[scope='row'] {
+  border-bottom: 1px solid #e6e8ea;
+  font-weight: 400;
+}
+
+.table tbody tr:hover {
+  background-color: #f9fafb;
+}
+
+.table .left {
+  text-align: left;
+}
+
+.table .right {
+  text-align: right;
+}
+
+.table-empty {
+  padding: 4rem 0;
+  text-align: center;
+  color: #6d7882;
+}
+
+.table.zebra tbody tr:nth-child(even) {
+  background-color: #fafafa;
+}
+
+.table.bordered th,
+.table.bordered td {
+  border: 1px solid #e6e8ea;
+}
+
+.table.sm th,
+.table.sm td {
+  padding: 1rem 0.8rem;
+  font-size: 1.4rem;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
 }
