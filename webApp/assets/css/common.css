@@ -1,7 +1,6 @@
 /* =========================================================
    RESET
 ========================================================= */
-
 *,
 *::before,
 *::after {
@@ -9,18 +8,15 @@
 }
 
 html {
-  font-size: 16px;
+  font-size: 62.5%;
 }
 
 body {
   margin: 0;
-  font-family:
-    "Noto Sans KR",
-    "Segoe UI",
-    Roboto,
-    sans-serif;
+  font-family: 'Noto Sans KR', 'Segoe UI', Roboto, sans-serif;
   line-height: 1.5;
   color: #111;
+  font-size: 1.6rem;
 }
 
 img,
@@ -39,10 +35,6 @@ button {
   font: inherit;
   cursor: pointer;
 }
-
-/* common styles */
-body{margin:0;font-family:Segoe UI,Roboto,Arial,sans-serif;color:#111}
-
 
 /* assets/css/common.css */
 /* Breakpoints (공통 규칙)
@@ -125,8 +117,6 @@ body{margin:0;font-family:Segoe UI,Roboto,Arial,sans-serif;color:#111}
   }
 }
 
-
-
 /* main components.css */
 .hero {
   position: relative;
@@ -190,7 +180,7 @@ body{margin:0;font-family:Segoe UI,Roboto,Arial,sans-serif;color:#111}
 .modal__dim {
   position: absolute;
   inset: 0;
-  background: rgba(0, 0, 0, .5);
+  background: rgba(0, 0, 0, 0.5);
 }
 
 .modal__panel {
@@ -235,7 +225,6 @@ body{margin:0;font-family:Segoe UI,Roboto,Arial,sans-serif;color:#111}
   display: block;
 }
 
-
 /* list page components.css */
 .filterbar {
   display: grid;
@@ -259,7 +248,5 @@ body{margin:0;font-family:Segoe UI,Roboto,Arial,sans-serif;color:#111}
   border-radius: var(--radius);
   padding: 14px;
 }
-
-
 
 /* list page components.css */

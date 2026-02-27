@@ -53,16 +53,16 @@
 			// dev: 8282
 			// dev storybook: 6006
 			// build preview: 8888
-			if (location.hostname === 'netive.synology.me' || location.port === '8092' || location.port === '5173') {
-				document.querySelectorAll('.tab_contents_wrap a').forEach((a) => {
-					if (a.getAttribute('href').startsWith('/uiux/')) {
-						a.setAttribute(
-							'href',
-							a.getAttribute('href').replace(/^\/uiux\//, '/#/uiux/')
-						)
-					}
-				})
-			}
+			// if (location.hostname === 'netive.synology.me' || location.port === '8092' || location.port === '5173') {
+			// 	document.querySelectorAll('.tab_contents_wrap a').forEach((a) => {
+			// 		if (a.getAttribute('href').startsWith('/uiux/')) {
+			// 			a.setAttribute(
+			// 				'href',
+			// 				a.getAttribute('href').replace(/^\/uiux\//, '/#/uiux/')
+			// 			)
+			// 		}
+			// 	})
+			// }
 		});
 	</script>
 </head>
@@ -171,7 +171,7 @@
 							<td class="corder"></td>
 							<td class="ddate">02/26</td>
 							<td class="rdate"></td>
-							<td class="tag"><i>회의</i></td>
+							<td class="tag"><span>회의</span></td>
 							<td class="log">
 								<dl>
 									<dt></dt>
@@ -181,10 +181,10 @@
 						</tr>
 						<tr>
 							<td class="id">AD001</td>
-							<td class="depth2">button</td>
+							<td class="depth2">guide</td>
 							<td class="depth3">
 								<details>
-									<summary></summary>
+									<summary>button</summary>
 									<pre class="guideWrap">
 									</pre>
 								</details>
@@ -196,7 +196,7 @@
 							<td class="corder">박청미</td>
 							<td class="ddate">02/27</td>
 							<td class="rdate"></td>
-							<td class="tag"><i>가이드</i></td>
+							<td class="tag"><span>가이드</span></td>
 							<td class="log">
 								<dl>
 									<dt></dt>
