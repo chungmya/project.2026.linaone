@@ -317,6 +317,20 @@ button {
   height: 1.6rem;
   background: url('') no-repeat left top/cover;
 }
+.txt-btn {
+  position: relative;
+}
+.txt-btn span::after {
+  content: '';
+  display: block;
+  position: absolute;
+  background: url(/assets/images/common/arrow-right.svg) no-repeat
+    center/contain;
+  width: 2rem;
+  height: 2rem;
+  bottom: 0;
+  right: -2rem;
+}
 
 /*
  * table
