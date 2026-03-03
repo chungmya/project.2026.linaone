@@ -387,11 +387,6 @@ a.txt-btn.underline.disabled {
  * table
  * --------------------------------------
  */
-
-/* =========================================================
-   TABLE
-========================================================= */
-
 .table {
   width: 100%;
   border-top: 2px solid #1e2124;
@@ -467,4 +462,165 @@ a.txt-btn.underline.disabled {
 .table-wrap {
   width: 100%;
   overflow-x: auto;
+}
+
+/*
+ * Form
+ * --------------------------------------
+ */
+
+/* ===================================
+ checkbox 
+ =====================================*/
+.chk {
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+}
+.chk input[type='checkbox'] {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  margin: 0;
+}
+.chk input[type='checkbox'] + label {
+  position: relative;
+  padding-left: 2.4rem;
+  cursor: pointer;
+  line-height: 1.6rem;
+}
+.chk label::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1.6rem;
+  height: 1.6rem;
+  background: url('/assets/images/common/icon_chk.svg') no-repeat left bottom /
+    contain;
+}
+.chk input[type='checkbox']:checked + label::before {
+  display: block;
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  content: '';
+  width: 1.6rem;
+  height: 1.6rem;
+  background: url('/assets/images/common/icon_chk_checked.svg') no-repeat left
+    bottom / contain;
+}
+
+.chk input[type='checkbox']:disabled + label::before {
+  display: block;
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  content: '';
+  width: 1.6rem;
+  height: 1.6rem;
+  background: url('/assets/images/common/icon_chk_disable.svg') no-repeat left
+    bottom / contain;
+}
+
+.chk input[type='checkbox']:disabled:checked + label::before {
+  display: block;
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  content: '';
+  width: 1.6rem;
+  height: 1.6rem;
+  background: url('/assets/images/common/icon_chk_disChecked.svg') no-repeat
+    left bottom / contain;
+}
+
+/* focus */
+.chk input[type='checkbox']:focus-visible + label::before {
+  outline: 2px solid #256ef4;
+  outline-offset: 2px;
+}
+
+/* ===================================
+ radio 
+ =====================================*/
+.rdo {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.rdo input[type='radio'] {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+.rdo label {
+  position: relative;
+  padding-left: 2.4rem;
+  cursor: pointer;
+  line-height: 1.6rem;
+  user-select: none;
+}
+
+.rdo label::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1.6rem;
+  height: 1.6rem;
+  border: 1px solid #cdd1d5;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.rdo label::after {
+  content: '';
+  position: absolute;
+  left: 0.4rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  background: #256ef4;
+  opacity: 0;
+}
+
+.rdo input[type='radio']:checked + label::before {
+  border-color: #256ef4;
+}
+
+.rdo input[type='radio']:checked + label::after {
+  opacity: 1;
+}
+
+/* focus */
+.rdo input[type='radio']:focus-visible + label::before {
+  outline: 2px solid #256ef4;
+  outline-offset: 2px;
+}
+
+/* disabled */
+.rdo input[type='radio']:disabled + label {
+  cursor: not-allowed;
+  color: #6d7882;
+}
+
+.rdo input[type='radio']:disabled + label::before {
+  background: #f4f5f6;
+  border-color: #e6e8ea;
+}
+
+.rdo input[type='radio']:disabled:checked + label::after {
+  background: #b1b8be;
+  opacity: 1;
 }

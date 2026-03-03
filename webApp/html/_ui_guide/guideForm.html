@@ -13,63 +13,238 @@
 
 <body>
   <main>
-    <h1>Form controls and states</h1>
-    <section class="section">
-      <div class="container">
-        <h2>Form Controls</h2>
-
-        <div class="form-row form-row--2 mt-4">
-          <div class="form-field">
-            <label class="form-label" for="name">이름</label>
-            <input class="form-control" id="name" type="text" placeholder="이름을 입력" />
-            <p class="form-help">예) 홍길동</p>
+    <div class="contents" id="contents">
+      <div class="content-wrap">
+        <h1>guideForm</h1>
+        <section class="section">
+          <div class="table-area">
+            <h3 class="h3">checkbox & radiobox</h3>
+            <div class="table-wrap">
+              <table class="table">
+                <colgroup>
+                  <col width="20%" />
+                  <col width="40%" />
+                  <col width="40%" />
+                </colgroup>
+                <thead>
+                  <tr>
+                    <th scope="col" class="border-right">구분</th>
+                    <th scope="col">checkbox</th>
+                    <th scope="col">radiobox</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row" class="border-right">Enabled</th>
+                    <td>
+                      <div class="chk">
+                        <input type="checkbox" id="chk1_1" name="chk1_1" />
+                        <label for="chk1_1"><span>Label</span></label>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="rdo">
+                        <input type="radio" id="radio1_1" name="radio1_1" />
+                        <label for="radio1_1"><span></span>Label</span></label>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row" class="border-right">Enabled Selected</th>
+                    <td>
+                      <div class="chk">
+                        <input type="checkbox" id="chk1_2" name="chk1_2" checked />
+                        <label for="chk1_2"><span>Label</span></label>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="rdo">
+                        <input type="radio" id="radio1_2" name="radio1_2" checked />
+                        <label for="radio1_2"><span>Label</span></label>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row" class="border-right">Disabled</th>
+                    <td>
+                      <div class="chk">
+                        <input type="checkbox" id="chk1_3" name="chk1_3" disabled />
+                        <label for="chk1_3"><span>Label</span></label>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="rdo">
+                        <input type="radio" id="radio1_3" name="radio1_3" disabled />
+                        <label for="radio1_3"><span>Label</span></label>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row" class="border-right">Disabled Selected</th>
+                    <td>
+                      <div class="chk">
+                        <input type="checkbox" id="chk1_4" name="chk1_4" checked disabled />
+                        <label for="chk1_4"><span>Label</span></label>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="rdo">
+                        <input type="radio" id="radio1_4" name="radio1_4" checked disabled />
+                        <label for="radio1_4"><span>Label</span></label>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
+        </section>
 
-          <div class="form-field">
-            <label class="form-label" for="phone">휴대폰</label>
-            <input class="form-control" id="phone" type="tel" placeholder="010-0000-0000" />
+        <section class="section">
+          <div class="table-area">
+            <h3 class="h3">input</h3>
+            <div class="table-wrap">
+              <table class="table">
+                <colgroup>
+                  <col width="20%" />
+                  <col width="40%" />
+                  <col width="40%" />
+                </colgroup>
+                <thead>
+                  <tr>
+                    <th scope="col" class="border-right">구분</th>
+                    <th scope="col">checkbox</th>
+                    <th scope="col">radiobox</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row" class="border-right">Enabled</th>
+                    <td>
+                      <div class="chk">
+                        <input type="checkbox" id="chk1_1" name="chk1_1" />
+                        <label for="chk1_1"><span>Label</span></label>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="rdo">
+                        <input type="radio" id="radio1_1" name="radio1_1" />
+                        <label for="radio1_1"><span></span>Label</span></label>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row" class="border-right">Enabled Selected</th>
+                    <td>
+                      <div class="chk">
+                        <input type="checkbox" id="chk1_2" name="chk1_2" checked />
+                        <label for="chk1_2"><span>Label</span></label>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="rdo">
+                        <input type="radio" id="radio1_2" name="radio1_2" checked />
+                        <label for="radio1_2"><span>Label</span></label>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row" class="border-right">Disabled</th>
+                    <td>
+                      <div class="chk">
+                        <input type="checkbox" id="chk1_3" name="chk1_3" disabled />
+                        <label for="chk1_3"><span>Label</span></label>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="rdo">
+                        <input type="radio" id="radio1_3" name="radio1_3" disabled />
+                        <label for="radio1_3"><span>Label</span></label>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row" class="border-right">Disabled Selected</th>
+                    <td>
+                      <div class="chk">
+                        <input type="checkbox" id="chk1_4" name="chk1_4" checked disabled />
+                        <label for="chk1_4"><span>Label</span></label>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="rdo">
+                        <input type="radio" id="radio1_4" name="radio1_4" checked disabled />
+                        <label for="radio1_4"><span>Label</span></label>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
-        </div>
+        </section>
 
-        <div class="form-row form-row--2 mt-4">
-          <div class="form-field is-error">
-            <label class="form-label" for="email">이메일</label>
-            <input class="form-control" id="email" type="email" placeholder="name@example.com" />
-            <p class="form-error">이메일 형식을 확인해 주세요.</p>
-          </div>
 
-          <div class="form-field is-success">
-            <label class="form-label" for="code">인증번호</label>
-            <input class="form-control" id="code" type="text" placeholder="6자리" />
-            <p class="form-help">인증 완료</p>
-          </div>
-        </div>
 
-        <div class="form-row form-row--2 mt-4">
-          <div class="form-field">
-            <label class="form-label" for="job">직군</label>
-            <select class="form-control" id="job">
-              <option value="">선택</option>
-              <option>영업</option>
-              <option>상담</option>
-              <option>기타</option>
-            </select>
-          </div>
+        <section class="section">
+          <div class="container">
+            <h3>Form Controls</h3>
 
-          <div class="form-field">
-            <label class="form-label" for="memo">메모</label>
-            <textarea class="form-control" id="memo" placeholder="내용 입력"></textarea>
-          </div>
-        </div>
+            <div class="form-row form-row--2 mt-4">
+              <div class="form-field">
+                <label class="form-label" for="name">이름</label>
+                <input class="form-control" id="name" type="text" placeholder="이름을 입력" />
+                <p class="form-help">예) 홍길동</p>
+              </div>
 
-        <div class="form-row mt-4">
-          <div class="form-field">
-            <label class="form-label" for="disabled">비활성</label>
-            <input class="form-control" id="disabled" type="text" disabled value="disabled" />
+              <div class="form-field">
+                <label class="form-label" for="phone">휴대폰</label>
+                <input class="form-control" id="phone" type="tel" placeholder="010-0000-0000" />
+              </div>
+            </div>
+
+            <div class="form-row form-row--2 mt-4">
+              <div class="form-field is-error">
+                <label class="form-label" for="email">이메일</label>
+                <input class="form-control" id="email" type="email" placeholder="name@example.com" />
+                <p class="form-error">이메일 형식을 확인해 주세요.</p>
+              </div>
+
+              <div class="form-field is-success">
+                <label class="form-label" for="code">인증번호</label>
+                <input class="form-control" id="code" type="text" placeholder="6자리" />
+                <p class="form-help">인증 완료</p>
+              </div>
+            </div>
+
+            <div class="form-row form-row--2 mt-4">
+              <div class="form-field">
+                <label class="form-label" for="job">직군</label>
+                <select class="form-control" id="job">
+                  <option value="">선택</option>
+                  <option>영업</option>
+                  <option>상담</option>
+                  <option>기타</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="memo">메모</label>
+                <textarea class="form-control" id="memo" placeholder="내용 입력"></textarea>
+              </div>
+            </div>
+
+            <div class="form-row mt-4">
+              <div class="form-field">
+                <label class="form-label" for="disabled">비활성</label>
+                <input class="form-control" id="disabled" type="text" disabled value="disabled" />
+              </div>
+            </div>
           </div>
-        </div>
+        </section>
+
       </div>
-    </section>
+    </div>
   </main>
 </body>
 
