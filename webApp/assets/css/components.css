@@ -92,8 +92,8 @@ button {
 
 .btn.secondary {
   background-color: #ecf2fe;
-  color: #0b50d0;
-  border: 1px solid #256ef4;
+  color: #01c1d6;
+  border: 1px solid #01c1d6;
 }
 
 .btn.secondary:hover,
@@ -140,7 +140,7 @@ button {
 
 .btn.outline:active,
 .btn.outline.active {
-  background-color: #cdd1d5;
+  background-color: #cdd5d2;
 }
 
 .btn.outline:disabled {
@@ -295,6 +295,14 @@ button {
   padding: 0 1.2rem;
 }
 
+.btn.full {
+  width: 100%;
+  height: 5.5rem;
+  font-size: 1.6rem;
+  font-weight: 400;
+  padding: 0 3rem;
+}
+
 .btn > span {
   display: inline-block;
 }
@@ -317,19 +325,62 @@ button {
   height: 1.6rem;
   background: url('') no-repeat left top/cover;
 }
-.txt-btn {
+
+a.txt-btn {
   position: relative;
+  display: inline-block;
+  color: #212122;
+  padding-right: 1.5rem;
+  font-weight: 500;
 }
-.txt-btn span::after {
+
+a.txt-btn::after {
   content: '';
-  display: block;
   position: absolute;
-  background: url(/assets/images/common/arrow-right.svg) no-repeat
-    center/contain;
-  width: 2rem;
-  height: 2rem;
-  bottom: 0;
-  right: -2rem;
+
+  width: 1.2rem;
+  height: 1.2rem;
+
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+
+  background-color: currentColor;
+
+  -webkit-mask: url("data:image/svg+xml,%3Csvg viewBox='0 0 42 42' xmlns='http://www.w3.org/2000/svg'%3E%3Cpolygon points='11,38.32 28.609,21 11,3.68 13.72,1 34,21.01 13.72,41'%3E%3C/polygon%3E%3C/svg%3E")
+    no-repeat center / contain;
+  mask: url("data:image/svg+xml,%3Csvg viewBox='0 0 42 42' xmlns='http://www.w3.org/2000/svg'%3E%3Cpolygon points='11,38.32 28.609,21 11,3.68 13.72,1 34,21.01 13.72,41'%3E%3C/polygon%3E%3C/svg%3E")
+    no-repeat center / contain;
+}
+
+a.txt-btn.primary {
+  color: #01c1d6;
+}
+
+a.txt-btn.primary:active,
+a.txt-btn.primary.active,
+a.txt-btn.primary:hover,
+a.txt-btn.primary.hover {
+  color: #0193a3;
+}
+
+a.txt-btn:disabled,
+a.txt-btn.disabled {
+  color: #6d7882;
+}
+
+a.txt-btn.underline {
+  text-decoration: underline;
+}
+a.txt-btn.underline:active,
+a.txt-btn.underline.active,
+a.txt-btn.underline:hover,
+a.txt-btn.underline.hover {
+  color: #063a74;
+}
+a.txt-btn.underline:disabled,
+a.txt-btn.underline.disabled {
+  color: #6d7882;
 }
 
 /*
@@ -350,22 +401,34 @@ button {
 
 .table thead th {
   padding: 1.6rem 1.2rem;
-  background: #f4f5f6;
+  background: #eeeeee;
   font-weight: 700;
   text-align: center;
   border-bottom: 1px solid #cdd1d5;
+  border-right: 1px solid #cdd1d5;
+}
+.table thead th:last-child {
+  border-right: none;
 }
 
 .table tbody td {
   padding: 1.6rem 1.2rem;
   border-bottom: 1px solid #e6e8ea;
+  border-right: 1px solid #e6e8ea;
   text-align: center;
   vertical-align: middle;
 }
+.table tbody td:last-child {
+  border-right: none;
+}
 
 .table tbody tr th[scope='row'] {
-  border-bottom: 1px solid #e6e8ea;
+  border-bottom: 1px solid #cdd1d5;
+  border-right: 1px solid #cdd1d5;
   font-weight: 400;
+  background-color: #eeeeee;
+  padding: 1.6rem 1.2rem;
+  text-align: center;
 }
 
 .table tbody tr:hover {

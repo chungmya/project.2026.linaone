@@ -1,11 +1,13 @@
 ## linaone-recruiting 플랫폼 구축
 
+-
+- **프로젝트명** : 라이나원 TMR 리쿠르팅 플랫폼 구축
 - 투입기간 : 2026.04 ~
 - 투입인원 : 네티브 박청미
 
 ---
 
-## 📌 프로젝트 개요
+### 📌 프로젝트 개요
 
 라이나원 채용(Recruiting) 웹 페이지 퍼블리싱 프로젝트입니다.  
 반응형 HTML/CSS/JS 기반으로 작업하며, 개발 이관을 고려한 구조로 구성되어 있습니다.
@@ -14,9 +16,11 @@
 
 ### 사용 기술 / 개발 환경
 
-- HTML / CSS / JavaScript (Vanilla)
-- Vite (개발 서버 및 빌드 도구)
-- ESLint / Prettier (코드 컨벤션 및 포맷)
+- **HTML5** - 시맨틱 마크업
+- **CSS**
+- **JavaScript** - 바닐라 JavaScript
+- **Vite** - 개발 서버 및 빌드 도구
+- **ESLint / Prettier** - 코드 컨벤션 및 포맷
 
 --
 
