@@ -624,3 +624,77 @@ a.txt-btn.underline.disabled {
   background: #b1b8be;
   opacity: 1;
 }
+
+/* ===================================
+ input 
+ =====================================*/
+input[type='text'],
+input[type='number'],
+input[type='tel'],
+input[type='email'],
+input[type='password'] {
+  width: 100%;
+  border: 1px solid #b1b8be;
+  border-radius: 0.8rem;
+  background: #fff;
+  color: #1e2124;
+  padding: 0.7rem 1.5rem;
+}
+
+input[type='text']::placeholder,
+input[type='number']::placeholder,
+input[type='tel']::placeholder,
+input[type='email']::placeholder,
+input[type='password']::placeholder {
+  color: #8a949e;
+}
+
+input[type='text']:disabled,
+input[type='number']:disabled,
+input[type='tel']:disabled,
+input[type='email']:disabled,
+input[type='password']:disabled {
+  background-color: #e6e8ea;
+  color: #8a949e;
+}
+
+input[type='text']:focus-visible,
+input[type='number']:focus-visible,
+input[type='tel']:focus-visible,
+input[type='email']:focus-visible,
+input[type='password']:focus-visible {
+  border-radius: 0.4rem;
+  /* outline 제거 시 아래 추가 가능 */
+  /* outline: none; */
+}
+
+input[type='text']:read-only,
+input[type='number']:read-only,
+input[type='tel']:read-only,
+input[type='email']:read-only,
+input[type='password']:read-only,
+input[type='text'].readonly,
+input[type='number'].readonly,
+input[type='tel'].readonly,
+input[type='email'].readonly,
+input[type='password'].readonly {
+  background-color: #e6e8ea;
+  color: #1e2124;
+}
+
+input[type='text'].error,
+input[type='number'].error,
+input[type='tel'].error,
+input[type='email'].error,
+input[type='password'].error {
+  border: 1px solid #de3412;
+}
+
+.focused > input[type='text'] {
+  border: 0.2rem solid #1e2124;
+  border-radius: 0.8rem;
+}
+
+.focused > input[type='text']:focus-visible {
+  outline: none;
+}

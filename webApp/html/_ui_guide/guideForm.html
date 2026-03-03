@@ -102,84 +102,131 @@
 
         <section class="section">
           <div class="table-area">
-            <h3 class="h3">input</h3>
-            <div class="table-wrap">
-              <table class="table">
-                <colgroup>
-                  <col width="20%" />
-                  <col width="40%" />
-                  <col width="40%" />
-                </colgroup>
-                <thead>
-                  <tr>
-                    <th scope="col" class="border-right">구분</th>
-                    <th scope="col">checkbox</th>
-                    <th scope="col">radiobox</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <th scope="row" class="border-right">Enabled</th>
-                    <td>
-                      <div class="chk">
-                        <input type="checkbox" id="chk1_1" name="chk1_1" />
-                        <label for="chk1_1"><span>Label</span></label>
-                      </div>
-                    </td>
-                    <td>
-                      <div class="rdo">
-                        <input type="radio" id="radio1_1" name="radio1_1" />
-                        <label for="radio1_1"><span></span>Label</span></label>
-                      </div>
-                    </td>
-                  </tr>
-                  <tr>
-                    <th scope="row" class="border-right">Enabled Selected</th>
-                    <td>
-                      <div class="chk">
-                        <input type="checkbox" id="chk1_2" name="chk1_2" checked />
-                        <label for="chk1_2"><span>Label</span></label>
-                      </div>
-                    </td>
-                    <td>
-                      <div class="rdo">
-                        <input type="radio" id="radio1_2" name="radio1_2" checked />
-                        <label for="radio1_2"><span>Label</span></label>
-                      </div>
-                    </td>
-                  </tr>
-                  <tr>
-                    <th scope="row" class="border-right">Disabled</th>
-                    <td>
-                      <div class="chk">
-                        <input type="checkbox" id="chk1_3" name="chk1_3" disabled />
-                        <label for="chk1_3"><span>Label</span></label>
-                      </div>
-                    </td>
-                    <td>
-                      <div class="rdo">
-                        <input type="radio" id="radio1_3" name="radio1_3" disabled />
-                        <label for="radio1_3"><span>Label</span></label>
-                      </div>
-                    </td>
-                  </tr>
-                  <tr>
-                    <th scope="row" class="border-right">Disabled Selected</th>
-                    <td>
-                      <div class="chk">
-                        <input type="checkbox" id="chk1_4" name="chk1_4" checked disabled />
-                        <label for="chk1_4"><span>Label</span></label>
-                      </div>
-                    </td>
-                    <td>
-                      <div class="rdo">
-                        <input type="radio" id="radio1_4" name="radio1_4" checked disabled />
-                        <label for="radio1_4"><span>Label</span></label>
-                      </div>
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
+            <h3 class="h3">Input</h3>
+            <div class="table-area">
+              <div class="table-wrap">
+                <table class="table">
+                  <colgroup>
+                    <col width="20%" />
+                    <col width="26.5%" />
+                    <col width="26.5%" />
+                    <col width="27%" />
+                  </colgroup>
+                  <thead>
+                    <tr>
+                      <th scope="col" class="border-right">구분</th>
+                      <th scope="col">input</th>
+                      <th scope="col">textarea</th>
+                      <th scope="col">select</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row" class="border-right">Default</th>
+                      <td>
+                        <div class="form-input clear"><input type="text" placeholder="텍스트" /></div>
+                        <p class="msg-box"><span>메세지를 입력해 주세요.</span></p>
+                      </td>
+                      <td>
+                        <div class="form-textarea">
+                          <textarea placeholder="내용 입력"></textarea>
+                          <p class="msg-box"><span>메세지를 입력해 주세요.</span></p>
+                          <p class="txtcounter"><span>0</span> / 500</p>
+                        </div>
+                      </td>
+                      <td>
+                        <select>
+                          <option>선택</option>
+                          <option>선택1</option>
+                          <option>선택2</option>
+                          <option>선택3</option>
+                        </select>
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row" class="border-right">Filled</th>
+                      <td>
+                        <input type="text" placeholder="텍스트" value="텍스트" />
+                        <p class="msg-box"><span>메세지를 입력해 주세요.</span></p>
+                      </td>
+                      <td>
+                        <div class="form-textarea">
+                          <textarea placeholder="내용 입력">내용 입력</textarea>
+                          <p class="msg-box"><span>메세지를 입력해 주세요.</span></p>
+                          <p class="txtcounter"><span>0</span> / 500</p>
+                        </div>
+                      </td>
+                      <td>
+                        <select>
+                          <option>선택</option>
+                          <option>선택1</option>
+                          <option>선택2</option>
+                          <option>선택3</option>
+                        </select>
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row" class="border-right">Focused</th>
+                      <td>
+                        <div class="focused">
+                          <input type="text" value="텍스트" />
+                        </div>
+                        <p class="msg-box"><span>메세지를 입력해 주세요.</span></p>
+                      </td>
+                      <td>
+                        <div class="form-textarea focused">
+                          <textarea placeholder="내용 입력"></textarea>
+                          <p class="msg-box success"><span>메세지를 입력해 주세요.</span></p>
+                          <p class="txtcounter"><span>0</span> / 500</p>
+                        </div>
+                      </td>
+                      <td>
+                        <select class="focused">
+                          <option>선택</option>
+                        </select>
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row" class="border-right">Disabled</th>
+                      <td>
+                        <input type="text" value="텍스트" disabled />
+                        <p class="msg-box"><span>메세지를 입력해 주세요.</span></p>
+                      </td>
+                      <td>
+                        <div class="form-textarea disabled">
+                          <textarea placeholder="내용 입력" disabled></textarea>
+                          <p class="txtcounter"><span>0</span> / 500</p>
+                        </div>
+                      </td>
+                      <td>
+                        <select disabled>
+                          <option>선택</option>
+                        </select>
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row" class="border-right">Error</th>
+                      <td>
+                        <input type="text" value="텍스트" class="error" />
+                        <p class="msg-box error"><span>에러메세지</span></p>
+                      </td>
+                      <td>
+                        <div class="form-textarea error">
+                          <textarea placeholder="내용 입력">내용 입력</textarea>
+                          <p class="msg-box error"><span>에러메세지</span></p>
+                          <p class="txtcounter"><span>0</span> / 500</p>
+                        </div>
+                      </td>
+                      <td>
+                        <select class="error">
+                          <option>선택</option>
+                        </select>
+                        <p class="msg-box error"><span>에러메세지</span></p>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
             </div>
           </div>
         </section>
@@ -192,6 +239,7 @@
 
             <div class="form-row form-row--2 mt-4">
               <div class="form-field">
+                <p><strong class="essential">이름</strong></p>
                 <label class="form-label" for="name">이름</label>
                 <input class="form-control" id="name" type="text" placeholder="이름을 입력" />
                 <p class="form-help">예) 홍길동</p>
