@@ -124,15 +124,13 @@
                     <tr>
                       <th scope="row" class="border-right">Default</th>
                       <td>
-                        <div class="form-input clear"><input type="text" placeholder="텍스트" /></div>
+                        <p class="form-tit"><strong class="essential">이름</strong></p>
+                        <div class="form-input clear"><input type="text" placeholder="이름을 입력해 주세요" /></div>
                         <p class="msg-box"><span>메세지를 입력해 주세요.</span></p>
                       </td>
                       <td>
-                        <div class="form-textarea">
-                          <textarea placeholder="내용 입력"></textarea>
-                          <p class="msg-box"><span>메세지를 입력해 주세요.</span></p>
-                          <p class="txtcounter"><span>0</span> / 500</p>
-                        </div>
+                        <textarea placeholder="내용 입력"></textarea>
+                        <p class="msg-box"><span>메세지를 입력해 주세요.</span></p>
                       </td>
                       <td>
                         <select>
@@ -146,15 +144,13 @@
                     <tr>
                       <th scope="row" class="border-right">Filled</th>
                       <td>
+                        <p class="form-tit"><strong class="essential">이름</strong></p>
                         <input type="text" placeholder="텍스트" value="텍스트" />
                         <p class="msg-box"><span>메세지를 입력해 주세요.</span></p>
                       </td>
                       <td>
-                        <div class="form-textarea">
-                          <textarea placeholder="내용 입력">내용 입력</textarea>
-                          <p class="msg-box"><span>메세지를 입력해 주세요.</span></p>
-                          <p class="txtcounter"><span>0</span> / 500</p>
-                        </div>
+                        <textarea placeholder="내용 입력">내용 입력</textarea>
+                        <p class="msg-box"><span>메세지를 입력해 주세요.</span></p>
                       </td>
                       <td>
                         <select>
@@ -177,7 +173,6 @@
                         <div class="form-textarea focused">
                           <textarea placeholder="내용 입력"></textarea>
                           <p class="msg-box success"><span>메세지를 입력해 주세요.</span></p>
-                          <p class="txtcounter"><span>0</span> / 500</p>
                         </div>
                       </td>
                       <td>
@@ -193,10 +188,7 @@
                         <p class="msg-box"><span>메세지를 입력해 주세요.</span></p>
                       </td>
                       <td>
-                        <div class="form-textarea disabled">
-                          <textarea placeholder="내용 입력" disabled></textarea>
-                          <p class="txtcounter"><span>0</span> / 500</p>
-                        </div>
+                        <textarea placeholder="내용 입력" disabled></textarea>
                       </td>
                       <td>
                         <select disabled>
@@ -211,11 +203,8 @@
                         <p class="msg-box error"><span>에러메세지</span></p>
                       </td>
                       <td>
-                        <div class="form-textarea error">
-                          <textarea placeholder="내용 입력">내용 입력</textarea>
-                          <p class="msg-box error"><span>에러메세지</span></p>
-                          <p class="txtcounter"><span>0</span> / 500</p>
-                        </div>
+                        <textarea placeholder="내용 입력" class="error">내용 입력</textarea>
+                        <p class="msg-box error"><span>에러메세지</span></p>
                       </td>
                       <td>
                         <select class="error">
@@ -231,7 +220,35 @@
           </div>
         </section>
 
-
+        <section class="section">
+          <h3 class="h3">GroupCheck</h3>
+          <div class="area-filter">
+            <div class="group-check">
+              <input type="radio" name="areaChk" id="areaChk01" checked>
+              <label for="areaChk01">서울</label>
+            </div>
+            <div class="group-check">
+              <input type="radio" name="areaChk" id="areaChk02">
+              <label for="areaChk02">부산</label>
+            </div>
+            <div class="group-check">
+              <input type="radio" name="areaChk" id="areaChk03">
+              <label for="areaChk03">경기</label>
+            </div>
+            <div class="group-check">
+              <input type="radio" name="areaChk" id="areaChk04">
+              <label for="areaChk04">인천</label>
+            </div>
+            <div class="group-check">
+              <input type="radio" name="areaChk" id="areaChk05">
+              <label for="areaChk05">대구</label>
+            </div>
+            <div class="group-check">
+              <input type="radio" name="areaChk" id="areaChk06">
+              <label for="areaChk06">제주</label>
+            </div>
+          </div>
+        </section>
 
         <section class="section">
           <div class="container">
@@ -239,7 +256,7 @@
 
             <div class="form-row form-row--2 mt-4">
               <div class="form-field">
-                <p><strong class="essential">이름</strong></p>
+                <p class="form-tit"><strong class="essential">이름</strong></p>
                 <label class="form-label" for="name">이름</label>
                 <input class="form-control" id="name" type="text" placeholder="이름을 입력" />
                 <p class="form-help">예) 홍길동</p>

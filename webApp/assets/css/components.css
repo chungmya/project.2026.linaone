@@ -410,7 +410,6 @@ a.txt-btn.underline.disabled {
   padding: 1.6rem 1.2rem;
   border-bottom: 1px solid #e6e8ea;
   border-right: 1px solid #e6e8ea;
-  text-align: center;
   vertical-align: middle;
 }
 .table tbody td:last-child {
@@ -634,11 +633,12 @@ input[type='tel'],
 input[type='email'],
 input[type='password'] {
   width: 100%;
-  border: 1px solid #b1b8be;
+  border: 1px solid #d1d5dc;
   border-radius: 0.8rem;
   background: #fff;
   color: #1e2124;
-  padding: 0.7rem 1.5rem;
+  padding: 0.8rem 1.2rem;
+  height: 4.8rem;
 }
 
 input[type='text']::placeholder,
@@ -664,8 +664,6 @@ input[type='tel']:focus-visible,
 input[type='email']:focus-visible,
 input[type='password']:focus-visible {
   border-radius: 0.4rem;
-  /* outline 제거 시 아래 추가 가능 */
-  /* outline: none; */
 }
 
 input[type='text']:read-only,
@@ -697,4 +695,200 @@ input[type='password'].error {
 
 .focused > input[type='text']:focus-visible {
   outline: none;
+}
+
+.form-tit {
+  font-size: 1.6rem;
+  font-weight: 500;
+  line-height: 2.4rem;
+  margin-bottom: 0.8rem;
+}
+.form-tit .essential {
+  display: inline;
+  position: relative;
+}
+.form-tit .essential::after {
+  content: '*';
+  color: #fb2c36;
+  position: absolute;
+  margin-left: 0.96rem;
+}
+
+/* form message */
+.msg-box {
+  position: relative;
+  font-size: 1.4rem;
+  line-height: 1.4;
+  text-align: left;
+
+  padding-left: 2.2rem;
+  margin-top: 0.8rem;
+
+  color: #096ab3;
+}
+
+.msg-box::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  width: 1.5rem;
+  height: 1.5rem;
+  background: url('/assets/images/common/icon_info.svg') no-repeat center /
+    contain;
+}
+
+.msg-box.info {
+  color: #096ab3;
+}
+
+.msg-box.error {
+  color: #de3412;
+}
+
+.msg-box.error::before {
+  background: url('/assets/images/common/icon_error.svg') no-repeat center /
+    contain;
+}
+
+.msg-box.success {
+  color: #228738;
+}
+
+.msg-box.success::before {
+  background: url('/assets/images/common/icon_success.svg') no-repeat center /
+    contain;
+}
+
+/* ===================================
+textarea
+ =====================================*/
+textarea {
+  width: 100%;
+  min-height: 12rem;
+
+  border: 1px solid #b1b8be;
+  border-radius: 0.8rem;
+
+  background: #fff;
+  color: #1e2124;
+
+  padding: 1rem 1.5rem;
+
+  resize: vertical;
+}
+
+textarea::placeholder {
+  color: #8a949e;
+}
+
+textarea:focus-visible {
+  outline: none;
+  border: 2px solid #1e2124;
+}
+
+textarea:disabled {
+  background: #e6e8ea;
+  color: #8a949e;
+}
+
+textarea:read-only {
+  background: #e6e8ea;
+}
+
+textarea.error {
+  border: 1px solid #de3412;
+}
+
+/* =========================================================
+   form.select
+========================================================= */
+
+select {
+  width: 100%;
+  height: 4rem;
+
+  border: 1px solid #b1b8be;
+  border-radius: 0.8rem;
+
+  background: #fff;
+  color: #1e2124;
+
+  padding: 0 3.5rem 0 1.5rem;
+
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+
+  background-image: url('/assets/images/common/icon_select_arrow.svg');
+  background-repeat: no-repeat;
+  background-position: right 1.2rem center;
+  background-size: 1.6rem;
+}
+
+/* focus */
+select:focus-visible {
+  outline: none;
+  border: 2px solid #1e2124;
+}
+
+/* disabled */
+select:disabled {
+  background-color: #e6e8ea;
+  color: #8a949e;
+}
+
+/* error */
+select.error {
+  border: 1px solid #de3412;
+}
+
+/* =========================================================
+   area filter
+========================================================= */
+
+.area-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.group-check input[type='radio'] {
+  position: absolute;
+  opacity: 0;
+}
+
+.group-check label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 3.6rem;
+  padding: 0 1.6rem;
+
+  border: 1px solid #cdd1d5;
+  border-radius: 2rem;
+
+  background: #fff;
+  color: #1e2124;
+
+  font-size: 1.4rem;
+
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.group-check label:hover {
+  background: #f4f5f6;
+}
+
+.group-check input:checked + label {
+  background: #256ef4;
+  border-color: #256ef4;
+  color: #fff;
+}
+
+.group-check input:focus-visible + label {
+  outline: 2px solid #256ef4;
+  outline-offset: 2px;
 }
