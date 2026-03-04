@@ -1,12 +1,29 @@
 // common JS
-document.addEventListener('DOMContentLoaded',function(){console.log('common loaded')});
+document.addEventListener('DOMContentLoaded', function () {
+  console.log('common loaded');
+});
 
-// head.html을 불러와서 삽입하는 함수
-async function injectHead() {
-  const node = document.querySelector('[data-include="head"]');
-  if (!node) return;
+window.POPUP = window.POPUP || {};
+window.POPUP.modal = {
+  open({ id }) {
+    const modal = document.getElementById(id);
+    if (!modal) return;
 
-  const res = await fetch('../includes/head.js', { cache: 'no-cache' });
-  node.innerHTML = await res.text();
-}
-document.addEventListener('DOMContentLoaded', injectHead);
+    const wrapper = modal.closest('.modal');
+    if (!wrapper) return;
+
+    wrapper.style.display = 'block';
+    document.body.style.overflow = 'hidden';
+  },
+
+  close({ id }) {
+    const modal = document.getElementById(id);
+    if (!modal) return;
+
+    const wrapper = modal.closest('.modal');
+    if (!wrapper) return;
+
+    wrapper.style.display = 'none';
+    document.body.style.overflow = '';
+  },
+};

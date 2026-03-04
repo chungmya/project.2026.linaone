@@ -5,13 +5,79 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>TemplateModal</title>
-  <link rel="stylesheet" href="/linaone-recruiting/guide/assets/css/guide.css">
+
+  <!--@include-->
+  <script src="/includes/head.js"></script>
 </head>
 
 <body>
   <main>
-    <h1>TemplateModal</h1>
+    <div class="contents" id="contents">
+      <div class="content-wrap">
+        <section class="section">
+          <h3>TemplateModal</h3>
+          <div>
+            <button class="btn lg" type="button" onclick="POPUP.modal.open({id:'SampleModal'})"
+              class="btn">sampleModal</button>
+          </div>
+
+        </section>
+      </div>
+    </div>
+
+
+    <!-- modal -->
+    <div class="modal" data-modal>
+      <div class="modal-dim" data-modal-dim></div>
+      <div class="modal-wrap" id="SampleModal" role="dialog" aria-modal="true" aria-labelledby="SampleModal_title"
+        aria-describedby="SampleModal_desc">
+
+        <div class="modal-dialog">
+          <div class="modal-content">
+
+            <div class="modal-header">
+              <h1 class="modal-title" id="SampleModal_title">modal title</h1>
+            </div>
+
+            <div class="modal-body">
+              <div class="modal-body-wrap">
+                <div class="img-area">
+                  <div class="img-wrap">
+                    <img src="/assets/images/img-dummy.jpg" alt="dummy" />
+                  </div>
+                </div>
+
+                <p class="modal-text">
+                  안녕하세요. 라이나원 서울 2센터 센터장입니다.
+                  저희 센터는 가족 같은 분위기에서 함께 성장하며 일할 수 있는 환경을 만들어가고 있습니다. 경력이 없으셔도 체계적인 교육과 따뜻한 동료들의 지원으로 누구나 성공할 수 있습니다.
+                  여러분의 도전을 응원합니다!
+                </p>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <div class="btn-area">
+                <div class="left-wrap">
+                  <div class="form-check">
+                    <input type="checkbox" id="chk_today_hidden" name="chk_today_hidden" />
+                    <label for="chk_today_hidden"><span>오늘 하루 보지 않기</span></label>
+                  </div>
+                </div>
+                <div>
+                  <!-- <button type="button" class="btn outline lg"
+                    onclick="POPUP.modal.close({id:'SampleModal_md'})"><span>취소</span></button> -->
+                  <button type="button" class="btn full" onclick="POPUP.modal.open({id:'SampleModal_lg'})"><span>나도
+                      지원하기</span></button>
+                </div>
+              </div>
+            </div>
+            <button type="button" class="modal-close" onclick="POPUP.modal.close({id:'SampleModal'})"><span
+                class="blind">닫기</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
   </main>
+  <script src="/assets/js/common.js"></script>
 </body>
 
 </html>

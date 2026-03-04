@@ -892,3 +892,24 @@ select.error {
   outline: 2px solid #256ef4;
   outline-offset: 2px;
 }
+
+/* =========================================================
+Modal
+========================================================= */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  opacity: 0;
+  z-index: -1;
+  overflow: auto;
+}
+.modal::before {
+  content: '';
+  position: absolute;
+  display: block;
+  background: rgba(0, 0, 0, 0.75);
+}
