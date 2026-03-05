@@ -975,3 +975,21 @@ Modal
 .modal-footer {
   padding: 2.5rem 0;
 }
+
+/* =========================================================
+Accordion
+========================================================= */
+.cust-accordion .accordion-button {
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+}
+.cust-accordion .accordion-collapse {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+
+.cust-accordion .accordion-item.open .accordion-collapse {
+  max-height: 500px;
+}

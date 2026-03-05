@@ -109,3 +109,24 @@ document.addEventListener('DOMContentLoaded', function () {
   window.POPUP = window.POPUP || {};
   window.POPUP.modal = { open, close };
 })();
+
+// accordion
+document.querySelectorAll('.accordion-button').forEach((btn) => {
+  btn.addEventListener('click', function () {
+    const item = this.closest('.accordion-item');
+    const body = item.querySelector('.accordion-collapse');
+
+    const isOpen = item.classList.contains('open');
+
+    // 다른 아코디언 닫기
+    document.querySelectorAll('.accordion-item').forEach((el) => {
+      el.classList.remove('open');
+      el.querySelector('.accordion-collapse').style.maxHeight = null;
+    });
+
+    if (!isOpen) {
+      item.classList.add('open');
+      body.style.maxHeight = body.scrollHeight + 'px';
+    }
+  });
+});
