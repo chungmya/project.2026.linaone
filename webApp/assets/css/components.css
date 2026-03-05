@@ -896,20 +896,34 @@ select.error {
 /* =========================================================
 Modal
 ========================================================= */
+
 .modal {
   display: none;
   position: fixed;
-  top: 0;
-  left: 0;
-  bottom: 0;
-  right: 0;
-  opacity: 0;
-  z-index: -1;
-  overflow: auto;
+  inset: 0;
+  z-index: 9999;
 }
-.modal::before {
-  content: '';
-  position: absolute;
+
+.modal.is-open {
   display: block;
-  background: rgba(0, 0, 0, 0.75);
+}
+
+.modal-dim {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.modal-wrap {
+  position: relative;
+  z-index: 1;
+  max-width: 720px;
+  margin: 10vh auto 0;
+  padding: 0 24px;
+}
+
+.modal-content {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
 }

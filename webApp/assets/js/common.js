@@ -3,27 +3,109 @@ document.addEventListener('DOMContentLoaded', function () {
   console.log('common loaded');
 });
 
-window.POPUP = window.POPUP || {};
-window.POPUP.modal = {
-  open({ id }) {
-    const modal = document.getElementById(id);
-    if (!modal) return;
+// modal
+(function () {
+  let lastFocusedEl = null;
+  let openedId = null;
 
-    const wrapper = modal.closest('.modal');
-    if (!wrapper) return;
+  function getWrap(id) {
+    return document.getElementById(id);
+  }
 
-    wrapper.style.display = 'block';
+  function getModalRoot(wrapEl) {
+    // wrap(#SampleModal)의 상위 .modal 찾기
+    return wrapEl?.closest('[data-modal]') || wrapEl?.closest('.modal');
+  }
+
+  function lockScroll() {
+    // 간단 스크롤 락 (퍼블용)
     document.body.style.overflow = 'hidden';
-  },
+  }
 
-  close({ id }) {
-    const modal = document.getElementById(id);
-    if (!modal) return;
-
-    const wrapper = modal.closest('.modal');
-    if (!wrapper) return;
-
-    wrapper.style.display = 'none';
+  function unlockScroll() {
     document.body.style.overflow = '';
-  },
-};
+  }
+
+  function open({ id } = {}) {
+    const wrap = getWrap(id);
+    if (!wrap) {
+      console.warn('[POPUP.modal.open] modal id not found:', id);
+      return;
+    }
+
+    const modalRoot = getModalRoot(wrap);
+    if (!modalRoot) {
+      console.warn('[POPUP.modal.open] .modal root not found for:', id);
+      return;
+    }
+
+    // 다른 모달이 열려 있으면 닫고 열기(겹침 방지)
+    if (openedId && openedId !== id) close({ id: openedId });
+
+    openedId = id;
+    lastFocusedEl = document.activeElement;
+
+    // show
+    modalRoot.classList.add('is-open');
+    modalRoot.style.display = 'block';
+
+    // 접근성: 포커스 이동
+    // 닫기 버튼 있으면 그걸로, 없으면 wrap 자체로
+    const closeBtn = modalRoot.querySelector('.modal-close');
+    if (closeBtn) closeBtn.focus();
+    else {
+      wrap.setAttribute('tabindex', '-1');
+      wrap.focus();
+    }
+
+    lockScroll();
+  }
+
+  function close({ id } = {}) {
+    const wrap = getWrap(id);
+    if (!wrap) return;
+
+    const modalRoot = getModalRoot(wrap);
+    if (!modalRoot) return;
+
+    // hide
+    modalRoot.classList.remove('is-open');
+    modalRoot.style.display = 'none';
+
+    unlockScroll();
+
+    // 포커스 복귀
+    if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+      lastFocusedEl.focus();
+    }
+
+    lastFocusedEl = null;
+    openedId = null;
+  }
+
+  // dim 클릭 닫기 + 내부 클릭은 무시
+  document.addEventListener('click', (e) => {
+    const dim = e.target.closest('[data-modal-dim]');
+    if (!dim) return;
+
+    const modalRoot = dim.closest('[data-modal]') || dim.closest('.modal');
+    if (!modalRoot) return;
+
+    // 현재 열린 모달 wrap id 찾기
+    const wrap = modalRoot.querySelector('.modal-wrap[id]');
+    if (!wrap) return;
+
+    close({ id: wrap.id });
+  });
+
+  // ESC 닫기 (열려 있을 때만)
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (!openedId) return;
+    close({ id: openedId });
+  });
+
+  // 전역 노출 (onclick 그대로 사용 가능)
+  window.POPUP = window.POPUP || {};
+  window.POPUP.modal = { open, close };
+})();
