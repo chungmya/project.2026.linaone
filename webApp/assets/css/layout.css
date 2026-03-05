@@ -6,3 +6,20 @@
 }
 
 /* header */
+
+/* =========================================================
+   TYPOGRAPHY Layout
+========================================================= */
+
+.txt-interview {
+  font-size: 1.8rem;
+  line-height: 1.62;
+  color: #364153;
+}
+.txt-interview strong {
+  color: #ff0198;
+  display: block;
+}
+.txt-interview + .txt-interview {
+  margin-top: 2.4rem;
+}
