@@ -960,6 +960,7 @@ Modal
   content: '';
   position: absolute;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32' fill='none'%3E%3Cpath d='M8 24L24 8M8 8L24 24' stroke='%2399A1AF' stroke-width='2.66667' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
   background-size: contain;
   top: 0;
   right: 0;
@@ -979,17 +980,82 @@ Modal
 /* =========================================================
 Accordion
 ========================================================= */
-.cust-accordion .accordion-button {
+.cust-accordion .accordion-item {
+  border-top: 1px solid #e5e7eb;
+  margin: 0 auto;
+  max-width: 90rem;
+}
+.cust-accordion .accordion-item.open .accordion-collapse {
+  max-height: 500px;
+}
+
+/* 질문 영역 */
+.cust-accordion .accordion-item .accordion-header {
+  background: #f9fafb;
+  padding: 2.4rem;
+}
+
+.cust-accordion .accordion-item .accordion-header .accordion-button {
   width: 100%;
   text-align: left;
   cursor: pointer;
+  position: relative;
+  padding: 2rem 4rem 2rem 0;
+  cursor: pointer;
+  font-size: 1.6rem;
+  line-height: 1.5;
+  font-weight: 700;
 }
-.cust-accordion .accordion-collapse {
+/* hover */
+.cust-accordion .accordion-item .accordion-header:hover {
+  background: #b8b9bd;
+}
+
+/* 포커스 */
+.cust-accordion
+  .accordion-item
+  .accordion-header
+  .accordion-button:focus-visible {
+  outline: 2px solid #256ef4;
+  outline-offset: 2px;
+  border-radius: 0.6rem;
+}
+
+.cust-accordion .accordion-item .accordion-header .accordion-button::after {
+  content: '';
+  position: absolute;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='currentColor' class='bi bi-chevron-down' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size: contain;
+  width: 2rem;
+  height: 2rem;
+  right: 4rem;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.cust-accordion
+  .accordion-item.open
+  .accordion-header
+  .accordion-button::after {
+  content: '';
+  position: absolute;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='currentColor' class='bi bi-chevron-up' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M7.646 4.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1-.708.708L8 5.707l-5.646 5.647a.5.5 0 0 1-.708-.708z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size: contain;
+  width: 2rem;
+  height: 2rem;
+  right: 4rem;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.cust-accordion .accordion-item .accordion-collapse {
   max-height: 0;
   overflow: hidden;
   transition: max-height 0.3s ease;
 }
 
-.cust-accordion .accordion-item.open .accordion-collapse {
-  max-height: 500px;
+.cust-accordion .accordion-item .accordion-collapse .accordion-body {
+  padding: 2.4rem 4rem;
 }
