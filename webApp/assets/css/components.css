@@ -1213,13 +1213,13 @@ tab
   padding: 0 1.6rem;
   border: 1px solid #cdd1d5;
   border-radius: 999px;
-  background: #fff;
+  background-color: #fff;
   color: #1e2124;
   font-size: 1.4rem;
 }
 
-.tab-nav--pill li.is-active .tab-pill {
-  background: #212122;
+.tab-nav.pill li.is-active .tab-pill {
+  background-color: #212122;
   border-color: #212122;
   color: #fff;
 }
