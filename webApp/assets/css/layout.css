@@ -6,6 +6,16 @@
   margin: 0 16rem;
 }
 
+@media (max-width: 768px) {
+  #contents {
+    margin: 0 2rem;
+  }
+
+  #contents .content-wrap {
+    margin: 0;
+  }
+}
+
 /* header */
 
 /* =========================================================
@@ -13,14 +23,21 @@
 ========================================================= */
 
 .txt-interview {
-  font-size: 1.8rem;
+  font-size: 1.6rem;
   line-height: 1.62;
   color: #364153;
 }
 .txt-interview strong {
   color: #ff0198;
   display: block;
+  font-size: 1.8rem;
 }
 .txt-interview + .txt-interview {
   margin-top: 2.4rem;
+}
+
+@media (max-width: 768px) {
+  #contents {
+    margin: 0 2rem;
+  }
 }

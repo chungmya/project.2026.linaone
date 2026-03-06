@@ -930,8 +930,12 @@ Modal
   padding: 0 3.2rem;
 }
 
+/* 모달헤더 */
 .modal-content .modal-header {
   padding: 2rem 0;
+}
+.modal-content .modal-header .modal-title {
+  font-size: 2.8rem;
 }
 .modal-content .modal-body {
   overflow-y: auto;
@@ -977,6 +981,43 @@ Modal
   padding: 2.5rem 0;
 }
 
+/* 반응형 */
+@media (max-width: 768px) {
+  .modal-content {
+    padding: 0 1.5rem;
+  }
+}
+
+/* madal bottom sheet */
+@media (max-width: 768px) {
+  /* 공통: dim, z-index는 기존 모달 CSS 유지 */
+
+  /* PC 기본(센터) */
+  .modal-wrap {
+    max-width: 720px;
+    margin: 10vh auto 0;
+  }
+
+  /* 모바일 바텀시트 */
+  @media (max-width: 768px) {
+    .modal-wrap {
+      max-width: none;
+      width: 100%;
+      margin: 0;
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+
+      padding: 0;
+    }
+
+    .modal-content {
+      border-radius: 16px 16px 0 0;
+    }
+  }
+}
+
 /* =========================================================
 Accordion
 ========================================================= */
@@ -1008,7 +1049,7 @@ Accordion
 }
 /* hover */
 .cust-accordion .accordion-item .accordion-header:hover {
-  background: #b8b9bd;
+  background: #dfdfdf;
 }
 
 /* 포커스 */
@@ -1021,6 +1062,22 @@ Accordion
   border-radius: 0.6rem;
 }
 
+/* 답변 */
+.cust-accordion .accordion-item .accordion-collapse {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+  background-color: #e6e8ea;
+}
+
+.cust-accordion .accordion-item .accordion-collapse .accordion-body {
+  padding: 2.4rem 4rem;
+  font-size: 1.5rem;
+  line-height: 1.6;
+  color: #464c53;
+}
+
+/* 아코디언 버튼 */
 .cust-accordion .accordion-item .accordion-header .accordion-button::after {
   content: '';
   position: absolute;
@@ -1050,12 +1107,59 @@ Accordion
   transform: translateY(-50%);
 }
 
-.cust-accordion .accordion-item .accordion-collapse {
-  max-height: 0;
-  overflow: hidden;
-  transition: max-height 0.3s ease;
+/* 오픈 됬을때 */
+.cust-accordion .accordion-item.open .accordion-header {
+  background-color: #dfdfdf;
 }
 
-.cust-accordion .accordion-item .accordion-collapse .accordion-body {
-  padding: 2.4rem 4rem;
+/* 반응형 */
+/* Tablet & below */
+@media (max-width: 1024px) {
+  .cust-accordion .accordion-item .accordion-header .accordion-button {
+    padding: 1.8rem 5.2rem 1.8rem 0;
+    font-size: 1.5rem;
+  }
+
+  .cust-accordion .accordion-item .accordion-collapse .accordion-body {
+    font-size: 1.4rem;
+    padding-bottom: 1.8rem;
+  }
+  .cust-accordion .accordion-item .accordion-header .accordion-button::after {
+    right: 2.2rem;
+    width: 1.6rem;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .cust-accordion {
+    border-top: 1px solid #e6e8ea;
+  }
+
+  .cust-accordion .accordion-item .accordion-header .accordion-button {
+    font-size: 1.4rem;
+    line-height: 1.55;
+    padding: 0 2rem 0 0;
+  }
+
+  .cust-accordion .accordion-item .accordion-collapse .accordion-body {
+    font-size: 1.3rem;
+    line-height: 1.65;
+    padding: 2rem 3rem;
+  }
+
+  .cust-accordion .accordion-item .accordion-header .accordion-button::after {
+    right: 0;
+    top: 1.5rem;
+    width: 1.4rem;
+  }
+
+  .cust-accordion
+    .accordion-item.open
+    .accordion-header
+    .accordion-button::after {
+    width: 1.4rem;
+    top: 1.5rem;
+    right: 0;
+  }
 }
