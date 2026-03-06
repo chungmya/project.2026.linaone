@@ -13,7 +13,102 @@
 
 <body>
   <main>
-    <h1>tab</h1>
+    <div class="contents" id="contents">
+      <div class="content-wrap">
+        <h1>tab</h1>
+
+        <section>
+          <div class="cust-tab" data-cust-tabs>
+
+            <!-- 메인탭 -->
+            <div class="tab__main">
+              <ul class="tab-nav" role="tablist" aria-label="">
+                <li class="is-active">
+                  <button class="tab-btn" type="button" role="tab" aria-selected="true"
+                    data-tab-target="region-seoul">서울
+                    특별시</button>
+                </li>
+                <li>
+                  <button class="tab-btn" type="button" role="tab" aria-selected="true"
+                    data-tab-target="region-seoul">인천/경기</button>
+                </li>
+              </ul>
+            </div>
+
+            <!-- 탭에 탭2 : 서울-->
+            <div class="tab-panel is-active" id="region-seoul" role="tabpanel">
+              <div class="tab__sub">
+                <ul class="tab-nav pill" role="tablist" aria-label="서울지점선택">
+                  <li class="is-active">
+                    <button class="tab-pill" type="button" role="tab" aria-selected="true"
+                      data-tab-target="branch-seoul-gangnam">강남
+                      고속터미널</button>
+                  </li>
+                  <li>
+                    <button class="tab-pill" type="button" role="tab" aria-selected="false"
+                      data-tab-target="branch-seoul-jongro">종로센터</button>
+                  </li>
+                </ul>
+
+                <div class="subtab-panel is-active" id="branch-seoul-gangnam" role="tabpanel">
+                  <ul class="tab-contents">
+                    <li class="layout-card">
+                      <h4 class="card-tit">강남 고속터미널 센터</h4>
+                      <p class="card-txt">서울 강남구 테헤란로 00, 라이나원 강남센터</p>
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="subtab-panel" id="branch-seoul-jongro" role="tabpanel">
+                  <ul class="tab-contents">
+                    <li class="layout-card">
+                      <h4 class="card-tit">종로센터</h4>
+                      <p class="card-txt">서울 종로구 어쩌고 저쩌고~</p>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- 탭에 탭2 : 인천/경기-->
+            <div class="tab-panel" id="region-incheon" role="tabpanel">
+              <div class="tab__sub">
+                <ul class="tab-nav pill" role="tablist" aria-label="인천지점선택">
+                  <li class="">
+                    <button class="tab-pill" type="button" role="tab" aria-selected="true"
+                      data-tab-target="branch-incheon-center">인천중앙지점</button>
+                  </li>
+                  <li>
+                    <button class="tab-pill" type="button" role="tab" aria-selected="false"
+                      data-tab-target="branch-incheon-suwon">수원센터</button>
+                  </li>
+                </ul>
+
+                <div class="subtab-panel is-active" id="branch-incheon-center" role="tabpanel">
+                  <ul class="tab-contents">
+                    <li class="layout-card">
+                      <h4 class="card-tit">인천중앙센터</h4>
+                      <p class="card-txt">인천 어쩌고 테헤란로 00, 라이나원 강남센터</p>
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="subtab-panel" id="branch-incheon-suwon" role="tabpanel">
+                  <ul class="tab-contents">
+                    <li class="layout-card">
+                      <h4 class="card-tit">수원센터</h4>
+                      <p class="card-txt">경기도 수원시 어쩌고 저쩌고~</p>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+      </div>
+    </div>
   </main>
 </body>
 
