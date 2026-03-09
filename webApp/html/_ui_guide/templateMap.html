@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>tab</title>
+  <title>센터 지도찾기</title>
 
   <!--@include-->
   <script src="/includes/head.js"></script>
@@ -22,21 +22,21 @@
 
             <!-- 메인탭 -->
             <div class="tab__main">
-              <ul class="tab-nav" role="tablist" aria-label="">
+              <ul class="tab-nav" role="tablist" aria-label="지역선택">
                 <li class="is-active">
                   <button class="tab-btn" type="button" role="tab" aria-selected="true"
                     data-tab-target="region-seoul">서울
                     특별시</button>
                 </li>
                 <li>
-                  <button class="tab-btn" type="button" role="tab" aria-selected="true"
-                    data-tab-target="region-seoul">인천/경기</button>
+                  <button class="tab-btn" type="button" role="tab" aria-selected="false"
+                    data-tab-target="region-incheon">인천/경기</button>
                 </li>
               </ul>
             </div>
 
             <!-- 탭에 탭2 : 서울-->
-            <div class="tab-panel is-active" id="region-seoul" role="tabpanel">
+            <div class="tab-panel" id="region-seoul" role="tabpanel">
               <div class="tab__sub">
                 <ul class="tab-nav pill" role="tablist" aria-label="서울지점선택">
                   <li class="is-active">
@@ -56,10 +56,19 @@
                       <h4 class="card-tit">강남 고속터미널 센터</h4>
                       <p class="card-txt">서울 강남구 테헤란로 00, 라이나원 강남센터</p>
                     </li>
+                    <li class="layout-card">
+                      <h4 class="card-tit">청담센터</h4>
+                      <p class="card-txt">서울 강남구 테헤란로 00, 라이나원 강남센터</p>
+                    </li>
+                    <li class="layout-card">
+                      <h4 class="card-tit">압구정 센터</h4>
+                      <p class="card-txt">서울 강남구 테헤란로 00, 라이나원 강남센터</p>
+                    </li>
                   </ul>
+
                 </div>
 
-                <div class="subtab-panel" id="branch-seoul-jongro" role="tabpanel">
+                <div class="subtab-panel" id="branch-seoul-jongro" role="tabpanel" hidden>
                   <ul class="tab-contents">
                     <li class="layout-card">
                       <h4 class="card-tit">종로센터</h4>
@@ -72,7 +81,7 @@
             </div>
 
             <!-- 탭에 탭2 : 인천/경기-->
-            <div class="tab-panel" id="region-incheon" role="tabpanel">
+            <div class="tab-panel" id="region-incheon" role="tabpanel" hidden>
               <div class="tab__sub">
                 <ul class="tab-nav pill" role="tablist" aria-label="인천지점선택">
                   <li class="">
@@ -85,7 +94,7 @@
                   </li>
                 </ul>
 
-                <div class="subtab-panel is-active" id="branch-incheon-center" role="tabpanel">
+                <div class="subtab-panel" id="branch-incheon-center" role="tabpanel" hidden>
                   <ul class="tab-contents">
                     <li class="layout-card">
                       <h4 class="card-tit">인천중앙센터</h4>

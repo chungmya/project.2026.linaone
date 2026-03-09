@@ -3,7 +3,7 @@ document.addEventListener('DOMContentLoaded', function () {
   console.log('common loaded');
 });
 
-// modal
+// ****modal****
 (function () {
   let lastFocusedEl = null;
   let openedId = null;
@@ -110,7 +110,7 @@ document.addEventListener('DOMContentLoaded', function () {
   window.POPUP.modal = { open, close };
 })();
 
-// accordion
+// ****accordion***
 document.querySelectorAll('.accordion-button').forEach((btn) => {
   btn.addEventListener('click', function () {
     const item = this.closest('.accordion-item');
@@ -128,5 +128,75 @@ document.querySelectorAll('.accordion-button').forEach((btn) => {
       item.classList.add('open');
       body.style.maxHeight = body.scrollHeight + 'px';
     }
+  });
+});
+
+// ****tab****
+document.addEventListener('DOMContentLoaded', () => {
+  const tabRoots = document.querySelectorAll('[data-cust-tabs]');
+
+  tabRoots.forEach((root) => {
+    const mainTabButtons = root.querySelectorAll('.tab__main .tab-btn');
+    const mainTabPanels = root.querySelectorAll(':scope > .tab-panel');
+
+    // 메인 탭 활성화
+    function activateMainTab(targetId) {
+      mainTabButtons.forEach((button) => {
+        const li = button.closest('li');
+        const isActive = button.dataset.tabTarget === targetId;
+
+        button.setAttribute('aria-selected', String(isActive));
+        if (li) li.classList.toggle('is-active', isActive);
+      });
+
+      mainTabPanels.forEach((panel) => {
+        const isActive = panel.id === targetId;
+        panel.classList.toggle('is-active', isActive);
+        panel.hidden = !isActive;
+      });
+    }
+
+    // 서브 탭 활성화
+    function activateSubTab(subRoot, targetId) {
+      const subTabButtons = subRoot.querySelectorAll('.tab-pill');
+      const subTabPanels = subRoot.querySelectorAll('.subtab-panel');
+
+      subTabButtons.forEach((button) => {
+        const li = button.closest('li');
+        const isActive = button.dataset.tabTarget === targetId;
+
+        button.setAttribute('aria-selected', String(isActive));
+        if (li) li.classList.toggle('is-active', isActive);
+      });
+
+      subTabPanels.forEach((panel) => {
+        const isActive = panel.id === targetId;
+        panel.classList.toggle('is-active', isActive);
+        panel.hidden = !isActive;
+      });
+    }
+
+    // 메인 탭 이벤트
+    mainTabButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const targetId = button.dataset.tabTarget;
+        activateMainTab(targetId);
+      });
+    });
+
+    // 각 메인 패널 안의 서브 탭 이벤트
+    mainTabPanels.forEach((panel) => {
+      const subRoot = panel.querySelector('.tab__sub');
+      if (!subRoot) return;
+
+      const subTabButtons = subRoot.querySelectorAll('.tab-pill');
+
+      subTabButtons.forEach((button) => {
+        button.addEventListener('click', () => {
+          const targetId = button.dataset.tabTarget;
+          activateSubTab(subRoot, targetId);
+        });
+      });
+    });
   });
 });

@@ -1170,6 +1170,19 @@ tab
 .cust-tab {
   display: block;
 }
+.tab-panel[hidden],
+.subtab-panel[hidden] {
+  display: none !important;
+}
+/* .tab-panel {
+  display: none;
+}
+.subtab-panel {
+  display: none;
+}
+.is-active {
+  display: block;
+} */
 
 /* 메인탭 */
 .tab__main {
@@ -1198,6 +1211,9 @@ tab
   font-size: 1.5rem;
   font-weight: 700;
 }
+.tab__main .tab-btn:hover {
+  background: #383838;
+}
 .tab__main li.is-active .tab-btn {
   background-color: #fff;
   border-color: #fff 1px solid;
@@ -1206,6 +1222,7 @@ tab
 
 /* 탭2 */
 .tab-nav.pill {
+  margin-bottom: 2rem;
 }
 
 .tab-pill {
@@ -1222,4 +1239,29 @@ tab
   background-color: #212122;
   border-color: #212122;
   color: #fff;
+}
+
+.tab-pill:hover {
+  background: #f4f5f6;
+}
+
+/* 컨텐츠 영역 */
+.layout-card {
+  padding: 2rem;
+  border: 1px solid #d4d4d4;
+  border-radius: 1rem;
+  margin-bottom: 0.5rem;
+}
+.card-tit {
+  margin: 0 0 0.8rem;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #1e2124;
+}
+
+.card-txt {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 1.6;
+  color: #464c53;
 }

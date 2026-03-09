@@ -11,7 +11,7 @@ export default defineConfig({
   server: {
     port: 5173,
     strictPort: true,
-    open: '/html/_ui_worklist/worklist.todo.html',
+    open: '/html/_ui_worklist/worklist.html',
 
     watch: {
       usePolling: true,
