@@ -61,6 +61,15 @@ header
   display: flex;
 }
 
+#header .header-inner .logo {
+  max-width: 20rem;
+}
+#header .gnb {
+  flex: 1;
+}
+#header .gnb .gnb-list {
+  display: flex;
+}
 /* =========================================================
    TYPOGRAPHY Layout
 ========================================================= */
