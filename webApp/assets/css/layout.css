@@ -1,22 +1,65 @@
-#contents {
-  margin: auto 8rem;
+#wrap {
+  min-height: 100vh;
 }
 
-#contents .content-wrap {
-  margin: 0 16rem;
+.header-inner,
+.content-wrap,
+.footer-inner {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.hero img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.contents {
+  padding: 6rem 0;
+  background-color: #d4d4d4;
+}
+
+.section + .section {
+  margin-top: 6rem;
 }
 
 @media (max-width: 768px) {
-  #contents {
-    margin: 0 2rem;
+  .header-inner,
+  .content-wrap,
+  .footer-inner {
+    padding: 0 1.6rem;
   }
 
-  #contents .content-wrap {
-    margin: 0;
+  .contents {
+    padding: 4rem 0;
+  }
+
+  .section + .section {
+    margin-top: 4rem;
   }
 }
 
-/* header */
+/* ========================================================= 
+header
+========================================================= */
+#header {
+  position: fixed;
+  top: 0;
+  padding: 0 3.125vw;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-width: 78.6458vw;
+  box-sizing: border-box;
+  background: none;
+  z-index: 1000;
+}
+#header .header-inner {
+  display: flex;
+}
 
 /* =========================================================
    TYPOGRAPHY Layout
