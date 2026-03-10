@@ -1,6 +1,10 @@
 // common JS
 document.addEventListener('DOMContentLoaded', function () {
   console.log('common loaded');
+
+  initAccordion();
+  initTabs();
+  initMobileMenu();
 });
 
 // ****modal****
@@ -111,28 +115,31 @@ document.addEventListener('DOMContentLoaded', function () {
 })();
 
 // ****accordion***
-document.querySelectorAll('.accordion-button').forEach((btn) => {
-  btn.addEventListener('click', function () {
-    const item = this.closest('.accordion-item');
-    const body = item.querySelector('.accordion-collapse');
+function initAccordion() {
+  const buttons = document.querySelectorAll('.accordion-button');
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', function () {
+      const item = this.closest('.accordion-item');
+      const body = item.querySelector('.accordion-collapse');
+      const isOpen = item.classList.contains('open');
 
-    const isOpen = item.classList.contains('open');
+      // 다른 아코디언 닫기
+      document.querySelectorAll('.accordion-item').forEach((el) => {
+        el.classList.remove('open');
+        const collapse = el.querySelector('.accordion-collapse');
+        if (collapse) collapse.style.maxHeight = null;
+      });
 
-    // 다른 아코디언 닫기
-    document.querySelectorAll('.accordion-item').forEach((el) => {
-      el.classList.remove('open');
-      el.querySelector('.accordion-collapse').style.maxHeight = null;
+      if (!isOpen) {
+        item.classList.add('open');
+        body.style.maxHeight = body.scrollHeight + 'px';
+      }
     });
-
-    if (!isOpen) {
-      item.classList.add('open');
-      body.style.maxHeight = body.scrollHeight + 'px';
-    }
   });
-});
+}
 
 // ****tab****
-document.addEventListener('DOMContentLoaded', () => {
+function initTabs() {
   const tabRoots = document.querySelectorAll('[data-cust-tabs]');
 
   tabRoots.forEach((root) => {
@@ -199,4 +206,45 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
   });
-});
+}
+
+// ****mobile-menu****
+function initMobileMenu() {
+  const menuBtn = document.querySelector('.m_btn_menu');
+  const mobileMenu = document.querySelector('.mobile-menu');
+  const mobileMenuClose = document.querySelector('.mobile-menu__close');
+  const mobileMenuDim = document.querySelector('.mobile-menu__dim');
+
+  if (!menuBtn || !mobileMenu) return;
+
+  const openMenu = () => {
+    mobileMenu.classList.add('is-open');
+    menuBtn.setAttribute('aria-expanded', 'true');
+    mobileMenu.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  };
+
+  const closeMenu = () => {
+    mobileMenu.classList.remove('is-open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    mobileMenu.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    menuBtn.focus();
+  };
+
+  menuBtn.addEventListener('click', openMenu);
+
+  if (mobileMenuClose) {
+    mobileMenuClose.addEventListener('click', closeMenu);
+  }
+
+  if (mobileMenuDim) {
+    mobileMenuDim.addEventListener('click', closeMenu);
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && mobileMenu.classList.contains('is-open')) {
+      closeMenu();
+    }
+  });
+}
