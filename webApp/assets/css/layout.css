@@ -1,14 +1,15 @@
 #wrap {
   min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
 .header-inner,
-.content-wrap,
+.content-inner,
 .footer-inner {
   width: 100%;
-  max-width: 1200px;
+  max-width: 128rem;
   margin: 0 auto;
-  padding: 0 2rem;
 }
 
 .hero img {
@@ -17,29 +18,7 @@
   display: block;
 }
 
-.contents {
-  padding: 6rem 0;
-  background-color: #d4d4d4;
-}
-
-.section + .section {
-  margin-top: 6rem;
-}
-
 @media (max-width: 768px) {
-  .header-inner,
-  .content-wrap,
-  .footer-inner {
-    padding: 0 1.6rem;
-  }
-
-  .contents {
-    padding: 4rem 0;
-  }
-
-  .section + .section {
-    margin-top: 4rem;
-  }
 }
 
 /* ========================================================= 
@@ -48,27 +27,97 @@ header
 #header {
   position: fixed;
   top: 0;
-  padding: 0 3.125vw;
   display: flex;
   align-items: center;
   width: 100%;
-  min-width: 78.6458vw;
+  height: 5.85rem;
   box-sizing: border-box;
   background: none;
   z-index: 1000;
-}
-#header .header-inner {
-  display: flex;
+  background-color: #fff;
 }
 
-#header .header-inner .logo {
-  max-width: 20rem;
+#header .header-inner {
+  display: flex;
+  justify-content: space-between;
+  height: 100%;
+  margin: 0 auto;
+}
+
+#header .logo {
+  display: block;
+  width: 20rem;
+  height: 100%;
+}
+#header .logo a {
+  display: block;
+  height: 100%;
+  background: url(/assets/images/common/logo_color.png) no-repeat 0 center /
+    contain;
+  cursor: pointer;
 }
 #header .gnb {
-  flex: 1;
+  display: block;
 }
-#header .gnb .gnb-list {
+#header .gnb-list {
   display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6rem;
+  height: 100%;
+}
+
+#header .gnb-list a {
+  display: flex;
+  align-items: center;
+  height: 5.85rem;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #1e2124;
+  text-decoration: none;
+  position: relative;
+}
+
+#header .gnb-list a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #000;
+  transition: width 0.25s ease;
+}
+
+#header .gnb-list a:hover::after,
+#header .gnb-list a:focus-visible::after {
+  width: 100%;
+}
+/* ========================================================= 
+contents
+========================================================= */
+#main {
+  flex: 1;
+  padding-top: 5.85rem;
+  background-color: #d4d4d4;
+}
+
+#contents {
+  background-color: #cacaca;
+}
+
+#contents .content-inner {
+  background-color: #bebebe;
+}
+
+.section + .section {
+  margin-top: 6rem;
+}
+
+@media (max-width: 768px) {
+  .section + .section {
+    margin-top: 4rem;
+  }
 }
 /* =========================================================
    TYPOGRAPHY Layout
