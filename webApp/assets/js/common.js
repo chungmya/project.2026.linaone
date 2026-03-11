@@ -5,6 +5,7 @@ document.addEventListener('DOMContentLoaded', function () {
   initAccordion();
   initTabs();
   initMobileMenu();
+  initFooterDropdown();
 });
 
 // ****modal****
@@ -246,5 +247,48 @@ function initMobileMenu() {
     if (e.key === 'Escape' && mobileMenu.classList.contains('is-open')) {
       closeMenu();
     }
+  });
+}
+
+// ****drop down box****
+function initFooterDropdown() {
+  const dropdowns = document.querySelectorAll('[data-dropdown]');
+
+  dropdowns.forEach((dropdown) => {
+    const button = dropdown.querySelector('.family_site__btn');
+    const list = dropdown.querySelector('.family_site__list');
+
+    if (!button || !list) return;
+
+    const open = () => {
+      dropdown.classList.add('is-open');
+      button.setAttribute('aria-expanded', 'true'); //스크린 리더용
+      list.hidden = false;
+    };
+    const close = () => {
+      dropdown.classList.remove('is-open');
+      button.setAttribute('aria-expanded', 'false'); //스크린 리더용
+      list.hidden = true;
+    };
+
+    button.addEventListener('click', () => {
+      const isOpen = dropdown.classList.contains('is-open');
+      if (isOpen) close();
+      else open();
+    });
+
+    //바깥 클릭하면 닫기
+    document.addEventListener('click', (e) => {
+      if (!dropdown.contains(e.target)) {
+        close();
+      }
+    });
+
+    //ESC누르면 닫기
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        close();
+      }
+    });
   });
 }

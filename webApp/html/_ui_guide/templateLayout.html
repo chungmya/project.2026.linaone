@@ -79,9 +79,7 @@
     <footer id="footer" class="footer">
       <div class="footer-inner">
         <div class="footer-left">
-          <div class="logo">
-            <img src="/resources/front/images/common/logo_black.png" alt="라이나원">
-          </div>
+          <div class="logo"><span class="blind">라이나원</span></div>
 
           <div class="list_priv">
             <a href="#none" id="openPopup_1">개인정보처리방침</a>
@@ -113,12 +111,15 @@
             <p class="time">평일 09:00 ~ 17:00 (토요일/공휴일 휴무)</p>
           </div>
 
-          <div class="family_site">
-            <p>그룹사 바로가기</p>
-            <ul class="link_site">
-              <li><a href="#">라이나생명</a></li>
-              <li><a href="#">처브라이프생명보험</a></li>
-              <li><a href="#">처브그룹</a></li>
+          <div class="family_site" data-dropdown>
+            <button type="button" class="family_site__btn" aria-expanded="false" aria-controls="familySiteList">
+              그룹사 바로가기
+            </button>
+
+            <ul class="family_site__list" id="familySiteList" hidden>
+              <li><a href="#" target="_blank" rel="noopener noreferrer">라이나생명</a></li>
+              <li><a href="#" target="_blank" rel="noopener noreferrer">처브라이프생명보험</a></li>
+              <li><a href="#" target="_blank" rel="noopener noreferrer">처브그룹</a></li>
             </ul>
           </div>
         </div>
