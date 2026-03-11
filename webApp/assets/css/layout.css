@@ -534,15 +534,14 @@ contents
 #main {
   flex: 1;
   padding-top: 5.85rem;
-  background-color: #d4d4d4;
 }
 
 #contents {
-  background-color: #cacaca;
+  background-color: #dbdbdb;
 }
 
 #contents .content-inner {
-  background-color: #bebebe;
+  background-color: #ffffff;
 }
 
 .section + .section {
@@ -558,6 +557,21 @@ contents
     margin-top: 4rem;
   }
 }
+
+/* === hero === */
+.hero {
+  height: 59.3rem;
+  background-color: #fffde1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero .hero-slide a {
+  font-size: 4rem;
+  font-weight: 700;
+}
+
 /* =========================================================
    TYPOGRAPHY Layout
 ========================================================= */
@@ -656,4 +670,6 @@ Layout
   overflow-y: auto;
   height: 69.7rem;
   padding-right: 1rem;
+}
+.layout-story {
 }
