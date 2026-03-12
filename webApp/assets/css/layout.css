@@ -542,19 +542,23 @@ contents
 
 #contents .content-inner {
   background-color: #ffffff;
+  padding-top: 12.8rem;
 }
 
 .section + .section {
-  margin-top: 6rem;
+  margin-top: 12.4em;
 }
 
 @media (max-width: 768px) {
   #main {
     padding-top: 6rem;
   }
+  #contents .content-inner {
+    padding-top: 3.8rem;
+  }
 
   .section + .section {
-    margin-top: 4rem;
+    margin-top: 7rem;
   }
 }
 
@@ -572,10 +576,49 @@ contents
   font-weight: 700;
 }
 
-/* =========================================================
-   TYPOGRAPHY Layout
-========================================================= */
+@media (max-width: 768px) {
+  .hero {
+    height: 30rem;
+  }
+}
 
+/* =========================================================
+lanaon TMR
+========================================================= */
+/* section intro */
+.layout-intro {
+}
+.sec-tit {
+  text-align: center;
+}
+.sec-tit .tit {
+  font-size: 4.5rem;
+  margin-bottom: 2.6rem;
+}
+.sec-tit p {
+  font-size: 2.7rem;
+}
+.sec-tit strong {
+  color: #ff0198;
+}
+
+.border-box {
+  border-radius: 2rem;
+  border: 1px solid #848484;
+}
+
+@media (max-width: 768px) {
+  .sec-tit .tit {
+    font-size: 2.6rem;
+    margin-bottom: 1.1rem;
+  }
+  .sec-tit p {
+    font-size: 1.6rem;
+  }
+}
+
+/* =========================================================
+========================================================= */
 .txt-interview {
   font-size: 1.6rem;
   line-height: 1.62;
@@ -670,6 +713,4 @@ Layout
   overflow-y: auto;
   height: 69.7rem;
   padding-right: 1rem;
-}
-.layout-story {
 }
