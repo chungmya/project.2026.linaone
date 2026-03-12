@@ -798,6 +798,10 @@ input[type='password'].error {
   display: block;
 }
 
+.form-list + .form-list {
+  margin-top: 1.8rem;
+}
+
 /* ===================================
 textarea
  =====================================*/
@@ -1009,10 +1013,10 @@ Modal
   height: 3.2rem;
 }
 
-.modal .modal-close:focus-visible {
-  outline: 2px solid gray;
+/* .modal .modal-close:focus-visible {
+  outline: 2px dotted gray;
   outline-offset: 2px;
-}
+} */
 
 .modal-footer {
   padding: 2.5rem 0;
