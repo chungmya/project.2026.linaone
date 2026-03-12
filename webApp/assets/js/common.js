@@ -6,6 +6,7 @@ document.addEventListener('DOMContentLoaded', function () {
   initTabs();
   initMobileMenu();
   initFooterDropdown();
+  initInputClear();
 });
 
 // ****modal****
@@ -289,6 +290,32 @@ function initFooterDropdown() {
       if (e.key === 'Escape') {
         close();
       }
+    });
+  });
+}
+
+// ****input clear btn****
+function initInputClear() {
+  const clearInputs = document.querySelectorAll('.form-input.clear');
+
+  clearInputs.forEach((wrap) => {
+    const input = wrap.querySelector('input');
+    const clearBtn = wrap.querySelector('.btn-clear');
+
+    if (!input || !clearBtn) return;
+
+    input.addEventListener('input', () => {
+      if (input.value.trim().length > 0) {
+        wrap.classList.add('has-value');
+      } else {
+        wrap.classList.remove('has-value');
+      }
+    });
+
+    clearBtn.addEventListener('click', () => {
+      input.value = '';
+      wrap.classList.remove('has-value');
+      input.focus();
     });
   });
 }

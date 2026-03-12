@@ -761,6 +761,43 @@ input[type='password'].error {
     contain;
 }
 
+/* .form-input.clear */
+.form-input.clear {
+  position: relative;
+}
+.form-input.clear input {
+  width: 100%;
+  padding-right: 4rem;
+  position: relative;
+}
+
+.form-input .btn-clear {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: none;
+}
+
+/* X 아이콘 */
+.form-input .btn-clear::before {
+  content: '';
+  background: url('/assets/images/common/icon_input_clear.svg') no-repeat 50%
+    50% / contain;
+  display: block;
+  width: 4rem;
+  height: 4rem;
+  background-size: 2rem;
+}
+
+/* 값 있을 때 표시 */
+.form-input.has-value .btn-clear {
+  display: block;
+}
+
 /* ===================================
 textarea
  =====================================*/
