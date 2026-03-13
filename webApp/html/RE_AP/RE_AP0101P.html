@@ -58,8 +58,56 @@
                   </div>
                   <div class="form-list">
                     <p class="form-tit"><strong class="essential">연락처</strong></p>
+                    <div class="form-input form-hp">
+                      <select class="sm" aria-label="전화번호 앞자리">
+                        <option>010</option>
+                        <option>011</option>
+                        <option>016</option>
+                        <option>017</option>
+                        <option>018</option>
+                      </select>
+                      <span>-</span>
+                      <div class="form-input">
+                        <input type="tel" placeholder="0000" aria-label="전화번호 중간자리" class="sm" />
+                      </div>
+                      <div class="form-input">
+                        <span>-</span>
+                        <input type="tel" placeholder="0000" aria-label="전화번호 끝자리" class="sm" />
+                      </div>
+                    </div>
+                    <p class="msg-box basic"><span>'-'없이 입력하세요.</span></p>
+                  </div>
+                  <div class="form-list">
+                    <p class="form-tit"><strong class="essential">생년월일</strong></p>
                     <div class="form-input">
-                      <input type="tel" placeholder="이름을 입력해 주세요" />
+                      <input type="text" placeholder="예) 19890701" maxlength="8" inputmode="numeric"
+                        oninput="this.value=this.value.replace(/[^0-9]/g,'')" />
+                    </div>
+                  </div>
+                  <div class="form-list">
+                    <p class="form-tit"><strong class="essential">이메일 </strong></p>
+                    <div class="form-email">
+                      <div class="form-input">
+                        <input type="text" placeholder="" aria-label="이메일아이디" class="sm" />
+                        <span aria-hidden="true">@</span>
+                        <input type="text" placeholder="" aria-label="이메일 도메인" class="sm" />
+                      </div>
+                      <select class="sm" aria-label="이메일 도메인 선택">
+                        <option>직접입력</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="form-list">
+                    <p class="form-tit"><strong class="essential">선택 </strong></p>
+                    <div class="form-input">
+                      <div class="group-check square">
+                        <input type="radio" name="opt" id="opt01" checked>
+                        <label for="opt01">있음</label>
+                      </div>
+                      <div class="group-check square">
+                        <input type="radio" name="opt" id="opt02">
+                        <label for="opt02">없음</label>
+                      </div>
                     </div>
                   </div>
                 </div>
