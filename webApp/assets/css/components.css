@@ -806,24 +806,22 @@ input[type='password'].error {
 .form-input.has-value .btn-clear {
   display: block;
 }
-.form-hp {
-  display: flex;
-  gap: 0.8rem;
-  justify-content: flex-start;
-  width: 100%;
-}
-.form-hp .form-input input {
-  flex: 1;
-}
+
 .form-email {
   display: flex;
   gap: 0.8rem;
   justify-content: flex-start;
   width: 100%;
 }
-/* .form-email .form-input input {
+
+.form-input.form-area,
+.form-input.form-hp {
+  width: 100%;
+}
+.form-input.form-area select,
+.form-hp .form-input input {
   flex: 1;
-} */
+}
 
 .form-list + .form-list {
   margin-top: 1.8rem;
