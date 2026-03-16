@@ -27,6 +27,62 @@
   z-index: 9999;
 }
 
+/* floating-btn */
+#floating-area {
+  position: fixed;
+  right: 4rem;
+  bottom: 34rem;
+  z-index: 1000;
+
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(20px);
+  transition: all 0.3s ease;
+}
+
+/* 나타날 때 */
+#floating-area.is-show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+#floating-area .floating-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 6rem;
+  height: 6rem;
+  background-color: #000;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 1.2rem;
+  border-radius: 50%;
+  box-shadow: 0 0.8rem 2rem rgba(0, 0, 0, 0.18);
+}
+
+#floating-area .floating-btn:hover {
+  background-color: #256ef4;
+}
+
+#floating-area .floating-btn:focus-visible {
+  outline: 2px solid #256ef4;
+  outline-offset: 4px;
+}
+
+@media (max-width: 768px) {
+  #floating-area {
+    right: 1.6rem;
+    bottom: 2rem;
+  }
+
+  #floating-area .floating-btn {
+    width: 5.6rem;
+    height: 5.6rem;
+    font-size: 1.1rem;
+  }
+}
+
 /* ========================================================= 
 header
 ========================================================= */
@@ -252,7 +308,7 @@ header
 footer
 ========================================================= */
 #footer {
-  background: #f4f5f6;
+  background: #ffffff;
   padding: 6rem 2rem;
 }
 
@@ -534,15 +590,20 @@ contents
 #main {
   flex: 1;
   padding-top: 5.85rem;
+  padding-bottom: 3rem;
+  background-color: rgb(255, 246, 246);
 }
 
 #contents {
-  background-color: #f8f8f8;
+  background-color: rgb(243, 255, 243);
 }
 
 #contents .content-inner {
-  background-color: #ffffff;
   padding-top: 12.8rem;
+  background-color: rgb(237, 237, 255);
+}
+.section {
+  background-color: rgb(253, 229, 233);
 }
 
 .section + .section {
@@ -565,7 +626,7 @@ contents
 /* === hero === */
 .hero {
   height: 59.3rem;
-  background-color: #fffde1;
+  background-color: #d4d4d4;
   display: flex;
   justify-content: center;
   align-items: center;

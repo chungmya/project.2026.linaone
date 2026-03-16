@@ -7,6 +7,8 @@ document.addEventListener('DOMContentLoaded', function () {
   initMobileMenu();
   initFooterDropdown();
   initInputClear();
+  initFloatingButton();
+  initTermsAccordion();
 });
 
 // ****modal****
@@ -316,6 +318,76 @@ function initInputClear() {
       input.value = '';
       wrap.classList.remove('has-value');
       input.focus();
+    });
+  });
+}
+
+// ****floating button****
+function initFloatingButton() {
+  const floating = document.getElementById('floating-area');
+  if (!floating) return;
+
+  window.addEventListener('scroll', () => {
+    const scrollY = window.scrollY;
+
+    if (scrollY > 200) {
+      floating.classList.add('is-show');
+    } else {
+      floating.classList.remove('is-show');
+    }
+  });
+}
+
+// ****initTermsAccordion****
+function initTermsAccordion() {
+  const items = document.querySelectorAll('.terms-check-item');
+
+  items.forEach((item) => {
+    const head = item.querySelector('.terms-check-head');
+    const toggleBtn = item.querySelector('.terms-toggle');
+    const checkbox = item.querySelector('input[type="checkbox"]');
+    const label = item.querySelector('label');
+    const panelId = toggleBtn?.getAttribute('aria-controls');
+    const panel = panelId ? document.getElementById(panelId) : null;
+
+    if (!head || !toggleBtn || !panel) return;
+
+    function openAccordion() {
+      item.classList.add('is-open');
+      toggleBtn.classList.add('is-open');
+      toggleBtn.setAttribute('aria-expanded', 'true');
+      panel.hidden = false;
+    }
+
+    function closeAccordion() {
+      item.classList.remove('is-open');
+      toggleBtn.classList.remove('is-open');
+      toggleBtn.setAttribute('aria-expanded', 'false');
+      panel.hidden = true;
+    }
+
+    function toggleAccordion() {
+      const isExpanded = toggleBtn.getAttribute('aria-expanded') === 'true';
+      if (isExpanded) closeAccordion();
+      else openAccordion();
+    }
+
+    // 화살표 버튼 클릭
+    toggleBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleAccordion();
+    });
+
+    // 헤더 전체 클릭
+    head.addEventListener('click', (e) => {
+      const isCheckbox = checkbox && checkbox.contains(e.target);
+      const isLabel = label && label.contains(e.target);
+      const isButton = toggleBtn.contains(e.target);
+
+      // 체크박스/라벨/버튼은 각자 동작하게 두기
+      if (isCheckbox || isLabel || isButton) return;
+
+      toggleAccordion();
     });
   });
 }

@@ -12,61 +12,111 @@
 </head>
 
 <body>
-  <div class="contents" id="contents">
-    <di class="content-wrap">
-      <h3>accordion</h3>
-      <section class="section">
-        <div class="cust-accordion" id="accordionExample">
-          <div class="accordion-item">
-            <h4 class="accordion-header">
-              <button class="accordion-button" type="button">
-                Q. 라이나원 TMR에 지원하고 싶습니다. 어떻게 해야 하나요?
-              </button>
-            </h4>
-            <div class="accordion-collapse">
-              <div class="accordion-body">
-                초기 멤버 : 각 팀, 계열사에서 첫 번째부터 세 번째 까지의 팀원을 채용할 때 붙이는 태그에요. 새로운 도전의 기회가 많이 열려 있어, 자유도 높게 일하는 환경이 잘 맞는 분께
-                어울려요.
-                예를 들어, 토스플레이스의 세 번째 Frontend Developer 채용은 초기 멤버 채용에 해당해요.
-                집중 채용 : 해당 월에 집중적으로 채용하는 포지션에 붙이는 태그에요. 우선순위가 높은 포지션이기 때문에, 더 많은 분들을 채용 여정에 모실 수 있도록 노력하고 있어요.
-              </div>
-            </div>
-          </div>
-          <div class="accordion-item">
-            <h4 class="accordion-header">
-              <button class="accordion-button" type="button">
-                Q. 보험 TMR 경력은 없지만, 타 업종 콜센터 경험이 있을 경우 지원할 수 있을까요?
-              </button>
-            </h4>
-            <div class="accordion-collapse">
-              <div class="accordion-body">
-                초기 멤버 : 각 팀, 계열사에서 첫 번째부터 세 번째 까지의 팀원을 채용할 때 붙이는 태그에요. 새로운 도전의 기회가 많이 열려 있어, 자유도 높게 일하는 환경이 잘 맞는 분께
-                어울려요.
-                예를 들어, 토스플레이스의 세 번째 Frontend Developer 채용은 초기 멤버 채용에 해당해요.
-                집중 채용 : 해당 월에 집중적으로 채용하는 포지션에 붙이는 태그에요. 우선순위가 높은 포지션이기 때문에, 더 많은 분들을 채용 여정에 모실 수 있도록 노력하고 있어요.
-              </div>
-            </div>
-          </div>
-          <div class="accordion-item">
-            <h4 class="accordion-header">
-              <button class="accordion-button" type="button">
-                Q. 전국 TMR 센터는 몇 곳이 있나요?
-              </button>
-            </h4>
-            <div class="accordion-collapse">
-              <div class="accordion-body">
-                초기 멤버 : 각 팀, 계열사에서 첫 번째부터 세 번째 까지의 팀원을 채용할 때 붙이는 태그에요. 새로운 도전의 기회가 많이 열려 있어, 자유도 높게 일하는 환경이 잘 맞는 분께
-                어울려요.
-                예를 들어, 토스플레이스의 세 번째 Frontend Developer 채용은 초기 멤버 채용에 해당해요.
-                집중 채용 : 해당 월에 집중적으로 채용하는 포지션에 붙이는 태그에요. 우선순위가 높은 포지션이기 때문에, 더 많은 분들을 채용 여정에 모실 수 있도록 노력하고 있어요.
-              </div>
-            </div>
+  <div class="wrap" id="wrap">
+    <header id="header">
+      <!-- @include -->
+      <!-- <script type="text/javascript" src="/includes/header.js"></script> -->
+      <div class="header-inner">
+        <h1 class="logo">
+          <a href="/" aria-label="라이나원 리크루팅 메인으로 이동"><span class="blind">라이나원ONE TMR</span></a>
+        </h1>
+        <nav class="gnb" aria-label="메뉴">
+          <ul class="gnb-list">
+            <li>
+              <a href="#">LinaOne</a>
+            </li>
+            <li>
+              <a href="#">TMR스토리</a>
+            </li>
+            <li>
+              <a href="#">전국센터</a>
+            </li>
+            <li><a href="#">커뮤니티</a></li>
+          </ul>
+        </nav>
+        <button type="button" class="m_btn_menu"><span class="blind">모바일 메뉴</span></button>
+      </div>
+
+      <!-- mobile menu -->
+      <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+        <div class="mobile-menu__dim"></div>
+        <div class="mobile-menu__panel">
+          <div class="mobile-menu__head">
+            <strong class="mobile-menu__title">메뉴</strong>
+            <button type="button" class="mobile-menu__close" aria-label="모바일 메뉴 닫기">
+              <span class="blind">메뉴 닫기</span>
+            </button>
           </div>
 
+          <nav class="mobile-gnb" aria-label="모바일 메뉴">
+            <ul class="mobile-gnb__list">
+              <li><a href="#">LinaOne</a></li>
+              <li><a href="#">TMR스토리</a></li>
+              <li><a href="#">전국센터</a></li>
+              <li><a href="#">커뮤니티</a></li>
+            </ul>
+          </nav>
         </div>
+      </div>
+    </header>
+    <main id="main" class="main">
+      <div class="contents" id="contents">
+        <div class="content-inner">
+          <h3>accordion</h3>
+          <section class="section">
+            <div class="cust-accordion" id="accordionExample">
+              <div class="accordion-item">
+                <h4 class="accordion-header">
+                  <button class="accordion-button" type="button">
+                    Q. 라이나원 TMR에 지원하고 싶습니다. 어떻게 해야 하나요?
+                  </button>
+                </h4>
+                <div class="accordion-collapse">
+                  <div class="accordion-body">
+                    초기 멤버 : 각 팀, 계열사에서 첫 번째부터 세 번째 까지의 팀원을 채용할 때 붙이는 태그에요. 새로운 도전의 기회가 많이 열려 있어, 자유도 높게 일하는 환경이 잘 맞는 분께
+                    어울려요.
+                    예를 들어, 토스플레이스의 세 번째 Frontend Developer 채용은 초기 멤버 채용에 해당해요.
+                    집중 채용 : 해당 월에 집중적으로 채용하는 포지션에 붙이는 태그에요. 우선순위가 높은 포지션이기 때문에, 더 많은 분들을 채용 여정에 모실 수 있도록 노력하고 있어요.
+                  </div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h4 class="accordion-header">
+                  <button class="accordion-button" type="button">
+                    Q. 보험 TMR 경력은 없지만, 타 업종 콜센터 경험이 있을 경우 지원할 수 있을까요?
+                  </button>
+                </h4>
+                <div class="accordion-collapse">
+                  <div class="accordion-body">
+                    초기 멤버 : 각 팀, 계열사에서 첫 번째부터 세 번째 까지의 팀원을 채용할 때 붙이는 태그에요. 새로운 도전의 기회가 많이 열려 있어, 자유도 높게 일하는 환경이 잘 맞는 분께
+                    어울려요.
+                    예를 들어, 토스플레이스의 세 번째 Frontend Developer 채용은 초기 멤버 채용에 해당해요.
+                    집중 채용 : 해당 월에 집중적으로 채용하는 포지션에 붙이는 태그에요. 우선순위가 높은 포지션이기 때문에, 더 많은 분들을 채용 여정에 모실 수 있도록 노력하고 있어요.
+                  </div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h4 class="accordion-header">
+                  <button class="accordion-button" type="button">
+                    Q. 전국 TMR 센터는 몇 곳이 있나요?
+                  </button>
+                </h4>
+                <div class="accordion-collapse">
+                  <div class="accordion-body">
+                    초기 멤버 : 각 팀, 계열사에서 첫 번째부터 세 번째 까지의 팀원을 채용할 때 붙이는 태그에요. 새로운 도전의 기회가 많이 열려 있어, 자유도 높게 일하는 환경이 잘 맞는 분께
+                    어울려요.
+                    예를 들어, 토스플레이스의 세 번째 Frontend Developer 채용은 초기 멤버 채용에 해당해요.
+                    집중 채용 : 해당 월에 집중적으로 채용하는 포지션에 붙이는 태그에요. 우선순위가 높은 포지션이기 때문에, 더 많은 분들을 채용 여정에 모실 수 있도록 노력하고 있어요.
+                  </div>
+                </div>
+              </div>
 
-      </section>
-    </di>
+            </div>
+
+          </section>
+        </div>
+      </div>
+    </main>
   </div>
   <script src="/assets/js/common.js"></script>
 </body>
