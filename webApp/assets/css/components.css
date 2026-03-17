@@ -1075,14 +1075,14 @@ Modal
   gap: 1.2rem;
   padding: 1.6rem 0;
 }
-.terms-check-head .chk {
+.terms-check-head .privacyChk {
   flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 .terms-toggle {
   position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
   width: 4rem;
   height: 4rem;
   flex: 0 0 auto;
@@ -1092,14 +1092,14 @@ Modal
   display: block;
   width: 2.4rem;
   height: 2.4rem;
-  background-image: url('/assets/images/common/arrow-right.svg');
+  background-image: url('/assets/images/common/icon_arrow.svg');
   background-repeat: no-repeat;
   background-size: contain;
-  background-position: center;
+  transform: rotate(180deg);
   transition: transform 0.25s ease;
 }
 .terms-toggle.is-open .icon-arrow {
-  transform: rotate(90deg);
+  transform: rotate(-90deg);
 }
 
 .terms-accordion-collapse[hidden] {
@@ -1142,7 +1142,7 @@ Modal
 
   /* 모바일 바텀시트 */
   @media (max-width: 768px) {
-    .modal-wrap {
+    .modal.bottom .modal-wrap {
       max-width: none;
       width: 100%;
       margin: 0;

@@ -114,12 +114,15 @@
                     <div class="terms-check-head">
                       <div class="chk">
                         <input type="checkbox" id="chk-apply" name="chk-apply" />
-                        <label for="chk-apply"><span>(필수) 개인(신용)정보 처리 동의</span></label>
+                        <label for="chk-apply"></label>
                       </div>
-                      <button type="button" class="terms-toggle" aria-expanded="false" aria-controls="terms-panel-1">
-                        <span class="blind">개인정보 처리 동의 내용 펼치기</span>
-                        <span class="icon-arrow" aria-hidden="true"></span>
-                      </button>
+                      <div class="privacyChk">
+                        <p>(필수) 개인(신용)정보 처리 동의</p>
+                        <button type="button" class="terms-toggle" aria-expanded="false" aria-controls="terms-panel-1">
+                          <span class="blind">개인정보 처리 동의 내용 펼치기</span>
+                          <span class="icon-arrow" aria-hidden="true"></span>
+                        </button>
+                      </div>
                     </div>
                     <div class="terms-accordion-collapse" id="terms-panel-1" hidden>
                       <div class="terms-accordion-body">
@@ -139,20 +142,11 @@
                       </div>
                     </div>
                   </div>
-
                 </div>
               </div>
               <div class="modal-footer">
                 <div class="btn-area">
-                  <!-- <div class="left-wrap">
-                                <div class="form-check">
-                                  <input type="checkbox" id="chk_today_hidden" name="chk_today_hidden" />
-                                  <label for="chk_today_hidden"><span>오늘 하루 보지 않기</span></label>
-                                </div>
-                              </div> -->
                   <div>
-                    <!-- <button type="button" class="btn outline lg"
-                                  onclick="POPUP.modal.close({id:'SampleModal_md'})"><span>취소</span></button> -->
                     <button type="button" class="btn full"
                       onclick="POPUP.modal.close({id:'apply_Modal'}); location.href='/'">
                       <span>나도 지원하기</span>
