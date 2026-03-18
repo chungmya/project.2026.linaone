@@ -9,6 +9,7 @@ document.addEventListener('DOMContentLoaded', function () {
   initInputClear();
   initFloatingButton();
   initTermsAccordion();
+  initAbTest();
 });
 
 // ****modal****
@@ -390,4 +391,120 @@ function initTermsAccordion() {
       toggleAccordion();
     });
   });
+}
+
+// ****ab test page****
+function initAbTest() {
+  const testWrap = document.querySelector('.test-page');
+
+  if (!testWrap) return;
+
+  // 더미 데이터
+  const questionList = [
+    {
+      question: '평소 당신의 스타일을 알려주세요.',
+      optionA: '사람들과 어울리는 게 좋다',
+      optionB: '혼자만의 시간이 더 좋다',
+    },
+    {
+      question: '새로운 일을 시작할 때 당신은?',
+      optionA: '일단 해보면서 배운다',
+      optionB: '충분히 알아보고 시작한다',
+    },
+    {
+      question: '휴일에는 보통 어떻게 보내나요?',
+      optionA: '밖에서 활동적으로 보낸다',
+      optionB: '집에서 편하게 쉰다',
+    },
+  ];
+
+  let currentIndex = 0;
+  const answerList = []; //a/b 선택된 옵션값 여기에 저장
+
+  const title = testWrap.querySelector('.tit'); //질문 제목
+  const current = testWrap.querySelector('.current'); //현재 번호
+  const total = testWrap.querySelector('.total'); //전체 갯수
+  const progress = testWrap.querySelector('.processing'); // 진행률 바
+  const buttons = testWrap.querySelectorAll('.option-btn'); // A/B버튼
+
+  function renderQuestion() {
+    const currentQuestion = questionList[currentIndex];
+
+    //진행률 계산(퍼센트)
+    const progressValue = Math.round(
+      ((currentIndex + 1) / questionList.length) * 100
+    );
+    if (!currentQuestion) return;
+
+    title.textContent = currentQuestion.question;
+    current.textContent = currentIndex + 1;
+    total.textContent = `/${questionList.length}`;
+
+    //a/b테스트 질문 텍스트 업데이트
+    buttons[0].querySelector('.option-text').textContent =
+      currentQuestion.optionA;
+    buttons[1].querySelector('.option-text').textContent =
+      currentQuestion.optionB;
+
+    progress.style.width = `${progressValue}%`;
+    progress.setAttribute('aria-valuenow', progressValue);
+  }
+
+  function nextQuestion(answer) {
+    answerList.push(answer);
+    currentIndex += 1;
+
+    if (currentIndex < questionList.length) {
+      renderQuestion();
+    } else {
+      showResult();
+    }
+  }
+
+  function showResult() {
+    console.log('선택 결과:', answerList);
+
+    title.textContent = '심리테스트가 완료되었습니다.';
+    current.textContent = questionList.length;
+    total.textContent = `/${questionList.length}`;
+
+    progress.style.width = '100%';
+    progress.setAttribute('aria-valuenow', 100);
+
+    buttons[0].querySelector('.option-text').textContent = '결과 보기';
+    buttons[1].querySelector('.option-text').textContent = '다시 하기';
+
+    buttons[0].setAttribute('data-action', 'result');
+    buttons[1].setAttribute('data-action', 'reset');
+  }
+
+  function resetTest() {
+    currentIndex = 0;
+    answerList.length = 0;
+
+    buttons[0].removeAttribute('data-action');
+    buttons[1].removeAttribute('data-action');
+
+    renderQuestion();
+  }
+
+  buttons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const action = button.getAttribute('data-action');
+
+      if (action === 'result') {
+        alert('결과 페이지 또는 결과 모달 연결 예정');
+        return;
+      }
+
+      if (action === 'reset') {
+        resetTest();
+        return;
+      }
+
+      nextQuestion(button.dataset.answer);
+    });
+  });
+
+  renderQuestion();
 }
