@@ -117,11 +117,59 @@ em,
 i {
   font-style: italic;
 }
+.text {
+  color: var(--color-gray-01);
+  line-height: 1.6;
+}
+
+/* 큰 배너 */
+.display-lg {
+  font-size: 6rem;
+  font-weight: 700;
+}
+
+/* 섹션 타이틀 */
+.title-lg {
+  font-size: 4.5rem;
+  font-weight: 700;
+}
+
+/* 소 타이틀 */
+.title-md {
+  font-size: 3.5rem;
+  font-weight: 700;
+}
+
+/* 본문 */
+.body-md {
+  font-size: 1.6rem;
+  line-height: 1.6;
+}
 
 /* =========================================================
    Color
 ========================================================= */
+:root {
+  --color-primary: #000;
+  --color-secondary: #150f96;
+  --color-point: #ff0198;
 
+  --color-gray-01: #1e2124;
+  --color-gray-02: #464c53;
+  --color-line: #e6e8ea;
+}
+
+.text-primary {
+  color: var(--color-primary);
+}
+
+.text-secondary {
+  color: var(--color-secondary);
+}
+
+.text-point {
+  color: var(--color-point);
+}
 /* =========================================================
    MEDIA
 ========================================================= */
@@ -141,7 +189,6 @@ img {
 /* =========================================================
    FORM
 ========================================================= */
-
 button,
 input,
 select,
