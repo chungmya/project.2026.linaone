@@ -626,17 +626,46 @@ contents
 }
 
 /* === hero === */
-.hero {
-  height: 59.3rem;
-  background-color: #d4d4d4;
+.hero-inner {
+  /* height: 64rem; */
   display: flex;
   justify-content: center;
-  align-items: center;
+  align-items: flex-start;
+  gap: 4rem;
+  padding: 0 10.4rem;
+}
+.main-banner {
+  border-radius: 4rem;
+  background:
+    linear-gradient(143deg, #150f96 18.69%, #4e24ce 68.96%, #ff0198 177.57%),
+    linear-gradient(149deg, #0059ff 18.89%, #f192db 120.87%);
+  padding: 10.4rem 0 0 9.6rem;
 }
 
-.hero .hero-slide a {
-  font-size: 4rem;
+.main-banner__title {
+  font-size: 6.4rem;
   font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -3.2px;
+  margin-bottom: 3.2rem;
+}
+.main-banner__dec {
+  font-size: 2.2rem;
+  line-height: 1.5;
+}
+.consult-banner__link {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 48rem;
+  padding: 8rem 0 0 6.4rem;
+}
+.consult-banner__bg {
+  position: absolute;
+  inset: 0;
+  background-color: #2e2c6d;
+  background: url('/assets/images/common/hero-link-bg.svg') no-repeat left top /
+    cover;
 }
 
 @media (max-width: 768px) {
