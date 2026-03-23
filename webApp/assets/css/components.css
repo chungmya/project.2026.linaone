@@ -497,8 +497,7 @@ a.txt-btn.underline.disabled {
   transform: translateY(-50%);
   width: 1.6rem;
   height: 1.6rem;
-  background: url('/assets/images/common/icon_chk.svg') no-repeat left bottom /
-    contain;
+  background: url('/assets/images/common/icon_chk.svg') no-repeat left bottom / contain;
 }
 .chk input[type='checkbox']:checked + label::before {
   display: block;
@@ -509,8 +508,7 @@ a.txt-btn.underline.disabled {
   content: '';
   width: 1.6rem;
   height: 1.6rem;
-  background: url('/assets/images/common/icon_chk_checked.svg') no-repeat left
-    bottom / contain;
+  background: url('/assets/images/common/icon_chk_checked.svg') no-repeat left bottom / contain;
 }
 
 .chk input[type='checkbox']:disabled + label::before {
@@ -522,8 +520,7 @@ a.txt-btn.underline.disabled {
   content: '';
   width: 1.6rem;
   height: 1.6rem;
-  background: url('/assets/images/common/icon_chk_disable.svg') no-repeat left
-    bottom / contain;
+  background: url('/assets/images/common/icon_chk_disable.svg') no-repeat left bottom / contain;
 }
 
 .chk input[type='checkbox']:disabled:checked + label::before {
@@ -535,8 +532,7 @@ a.txt-btn.underline.disabled {
   content: '';
   width: 1.6rem;
   height: 1.6rem;
-  background: url('/assets/images/common/icon_chk_disChecked.svg') no-repeat
-    left bottom / contain;
+  background: url('/assets/images/common/icon_chk_disChecked.svg') no-repeat left bottom / contain;
 }
 
 /* focus */
@@ -739,8 +735,7 @@ input[type='password'].error {
   transform: translateY(-50%);
   width: 1.5rem;
   height: 1.5rem;
-  background: url('/assets/images/common/icon_input.svg') no-repeat center /
-    contain;
+  background: url('/assets/images/common/icon_input.svg') no-repeat center / contain;
 }
 
 .msg-box.info {
@@ -752,8 +747,7 @@ input[type='password'].error {
 }
 
 .msg-box.error::before {
-  background: url('/assets/images/common/icon_error.svg') no-repeat center /
-    contain;
+  background: url('/assets/images/common/icon_error.svg') no-repeat center / contain;
 }
 
 .msg-box.success {
@@ -761,8 +755,7 @@ input[type='password'].error {
 }
 
 .msg-box.success::before {
-  background: url('/assets/images/common/icon_success.svg') no-repeat center /
-    contain;
+  background: url('/assets/images/common/icon_success.svg') no-repeat center / contain;
 }
 
 /* .form-input */
@@ -794,8 +787,7 @@ input[type='password'].error {
 /* X 아이콘 */
 .form-input .btn-clear::before {
   content: '';
-  background: url('/assets/images/common/icon_input_clear.svg') no-repeat 50%
-    50% / contain;
+  background: url('/assets/images/common/icon_input_clear.svg') no-repeat 50% 50% / contain;
   display: block;
   width: 4rem;
   height: 4rem;
@@ -1195,10 +1187,7 @@ Accordion
 }
 
 /* 포커스 */
-.cust-accordion
-  .accordion-item
-  .accordion-header
-  .accordion-button:focus-visible {
+.cust-accordion .accordion-item .accordion-header .accordion-button:focus-visible {
   outline: 2px solid #256ef4;
   outline-offset: 2px;
   border-radius: 0.6rem;
@@ -1233,10 +1222,7 @@ Accordion
   transform: translateY(-50%);
 }
 
-.cust-accordion
-  .accordion-item.open
-  .accordion-header
-  .accordion-button::after {
+.cust-accordion .accordion-item.open .accordion-header .accordion-button::after {
   content: '';
   position: absolute;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='currentColor' class='bi bi-chevron-up' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M7.646 4.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1-.708.708L8 5.707l-5.646 5.647a.5.5 0 0 1-.708-.708z'/%3E%3C/svg%3E");
@@ -1296,10 +1282,7 @@ Accordion
     width: 1.4rem;
   }
 
-  .cust-accordion
-    .accordion-item.open
-    .accordion-header
-    .accordion-button::after {
+  .cust-accordion .accordion-item.open .accordion-header .accordion-button::after {
     width: 1.4rem;
     top: 1.5rem;
     right: 0;
@@ -1413,3 +1396,5 @@ tab
     font-size: 1.4rem;
   }
 }
+/* prettier-ignore */
+.test { padding: 1rem 2rem 3rem 4rem; margin: 0 auto; }

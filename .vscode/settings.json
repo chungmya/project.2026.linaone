@@ -5,8 +5,8 @@
   "files.exclude": {
     "node_modules": true
   },
-  "eslint.validate": [
-    "javascript",
-    "html"
-  ]
+  "eslint.validate": ["javascript", "html"],
+  "[css]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  }
 }
