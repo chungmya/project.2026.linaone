@@ -598,7 +598,7 @@ contents
 }
 
 #contents .content-inner {
-  padding: 12.2rem 10rem;
+  padding: 12.2rem 0;
   background-color: rgb(237, 237, 255);
 }
 .section {
@@ -620,7 +620,7 @@ contents
     padding-top: 6rem;
   }
   #contents .content-inner {
-    padding-top: 3.8rem;
+    padding: 3.8rem 1rem;
   }
 
   .section + .section {
@@ -664,7 +664,7 @@ contents
 .main-banner__contents {
   position: absolute;
   z-index: 2;
-  padding: 10.4rem 0 0 9.6rem;
+  padding: 10.4rem 5rem 0 9.6rem;
   top: 0;
 }
 .main-banner__title {
@@ -707,8 +707,8 @@ contents
   margin-top: 5.6rem;
 }
 .consult-banner__img img {
-  max-width: 20.5rem;
-  width: 100%;
+  max-width: 27rem;
+  width: 50%;
   position: absolute;
   right: 4.4rem;
 }
@@ -733,6 +733,9 @@ contents
     height: 56rem;
   }
 
+  .main-banner__contents {
+    padding: 5rem 2rem 0 5rem;
+  }
   .main-banner__title {
     font-size: 5rem;
   }

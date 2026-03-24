@@ -150,7 +150,37 @@ i {
   line-height: 1.6;
 }
 
-@media screen and (max-width: 1280px) {
+@media screen and (max-width: 768px) {
+  /* 큰 배너 */
+  .display-lg {
+    font-size: 3.6rem;
+  }
+
+  .display-md {
+    font-size: 2.8rem;
+  }
+
+  /* 섹션 타이틀 */
+  .title-lg {
+    font-size: 3rem;
+  }
+
+  /* 소 타이틀 */
+  .title-md {
+    font-size: 2.4rem;
+  }
+
+  /* 본문 */
+  .body-md {
+    font-size: 1.4rem;
+    line-height: 1.5;
+  }
+
+  /* 기본 텍스트 */
+  .text {
+    font-size: 1.4rem;
+    line-height: 1.5;
+  }
 }
 
 /* =========================================================
@@ -164,6 +194,9 @@ i {
   --color-gray-01: #1e2124;
   --color-gray-02: #464c53;
   --color-line: #e6e8ea;
+  --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.07);
+  --shadow-card-hover: 0 8px 32px rgba(0, 0, 0, 0.13);
+  --transition: 0.22s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .text-primary {
