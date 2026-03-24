@@ -1,6 +1,8 @@
-/* -------------------------
-========= story ===========
-------------------------- */
+/* ----------------------------------------------------------
+=========================== story ===========================
+---------------------------------------------------------- */
+:root {
+}
 .section.story {
   padding: 0 3rem;
 }
@@ -226,4 +228,49 @@
     font-size: 1.1rem;
     padding: 0.4rem 1rem;
   }
+}
+
+/* ----------------------------------------------------------
+==================== FAQ  .section.employ ==================
+---------------------------------------------------------- */
+.layout-process .process {
+  display: flex;
+  align-items: flex-start;
+}
+
+.layout-process .process li {
+  position: relative;
+  padding: 16px 40px 16px 32px;
+  background: #ddd;
+  color: #000;
+  font-weight: 600;
+
+  /* 겹치기 */
+  margin-right: -20px;
+}
+
+.layout-process .process li::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 40px;
+  height: 100%;
+  background: inherit;
+  clip-path: polygon(75% 0%, 100% 50%, 75% 100%, 0% 100%, 25% 50%, 0% 0%);
+  z-index: 2;
+}
+
+.layout-process .process li:first-child::before {
+  display: none;
+}
+
+/* 마지막은 화살표 제거 */
+.layout-process .process li:last-child::after {
+  display: none;
+}
+
+/* 활성 상태 */
+.layout-process .process li.active {
+  background: #666;
+  color: #fff;
 }
