@@ -20,62 +20,6 @@
   z-index: 9999;
 }
 
-/* floating-btn */
-#floating-area {
-  position: fixed;
-  right: 4rem;
-  bottom: 34rem;
-  z-index: 1000;
-
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(20px);
-  transition: all 0.3s ease;
-}
-
-/* 나타날 때 */
-#floating-area.is-show {
-  opacity: 1;
-  visibility: visible;
-  transform: translateY(0);
-}
-
-#floating-area .floating-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 6rem;
-  height: 6rem;
-  background-color: #000;
-  border-radius: 50%;
-  color: #fff;
-  font-size: 1.2rem;
-  border-radius: 50%;
-  box-shadow: 0 0.8rem 2rem rgba(0, 0, 0, 0.18);
-}
-
-#floating-area .floating-btn:hover {
-  background-color: #256ef4;
-}
-
-#floating-area .floating-btn:focus-visible {
-  outline: 2px solid #256ef4;
-  outline-offset: 4px;
-}
-
-@media (max-width: 768px) {
-  #floating-area {
-    right: 1.6rem;
-    bottom: 2rem;
-  }
-
-  #floating-area .floating-btn {
-    width: 5.6rem;
-    height: 5.6rem;
-    font-size: 1.1rem;
-  }
-}
-
 /* ========================================================= 
 header
 ========================================================= */
@@ -592,14 +536,14 @@ contents
 }
 
 #contents {
-  background-color: rgb(243, 255, 243);
+  /* background-color: rgb(243, 255, 243); */
   max-width: 144rem;
   margin: 0 auto;
 }
 
 #contents .content-inner {
-  padding: 12.2rem 0;
-  background-color: #fff;
+  padding: 10rem 0;
+  /* background-color: #fff; */
 }
 .section {
   /* background-color: rgb(253, 229, 233); */
@@ -690,22 +634,22 @@ contents
   width: 100%;
   max-width: 48rem;
   aspect-ratio: 480 / 587;
+  height: 100%;
 }
 .consult-banner__bg {
   position: absolute;
   inset: 0;
-  background-color: #2e2c6d;
-  background: url('/assets/images/common/consult-banner__bg.svg') no-repeat left
-    top / 100% auto;
+  /* background-image: url('/assets/images/common/consult-banner__bg.svg'); */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='468' height='640' viewBox='0 0 468 640' fill='none'%3E%3Cpath d='M0 600C0 622.091 17.9086 640 40 640H128.146C149.542 640 166.888 622.655 166.888 601.259C166.888 569.164 192.905 543.147 224.999 543.147L428 543.147C450.091 543.147 468 525.238 468 503.147V40C468 17.9086 450.091 0 428 0L297.443 6.10352e-05L40 0C17.9086 0 0 17.9086 0 40V108.323V600Z' fill='%232E2C6D'/%3E%3C/svg%3E");
+  /* background-color: #2e2c6d; */
+  background-repeat: no-repeat;
 }
 .consult-banner__contents {
   position: relative;
   z-index: 1;
   padding: 8rem 0 0 6.4rem;
 }
-.consult-banner__img {
-  margin-top: 5.6rem;
-}
+
 .consult-banner__img img {
   max-width: 27rem;
   width: 50%;
@@ -724,6 +668,10 @@ contents
 }
 .consult-banner__text {
   font-weight: 700;
+}
+.consult-banner__icon {
+  width: 6.4rem;
+  height: 6.4rem;
 }
 
 @media (max-width: 1280px) {
@@ -796,12 +744,14 @@ contents
 
   .consult-banner__contents {
     padding: 4rem 2.4rem 0;
+    height: 100%;
   }
 
-  .consult-banner__img {
-    width: 12rem;
-    right: 2rem;
-    bottom: 8rem;
+  .consult-banner__img img {
+    min-width: 1rem;
+    width: 14rem;
+    left: 2rem;
+    top: 13rem;
   }
 
   .hero-consult__cta {

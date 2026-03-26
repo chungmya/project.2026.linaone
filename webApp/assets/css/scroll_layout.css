@@ -1,0 +1,197 @@
+.scroll-full {
+  background:
+    linear-gradient(180deg, #e3ecff 0%, #edf0f6 46.6%),
+    linear-gradient(180deg, #d6efff 0%, rgba(255, 255, 255, 0) 100%);
+  overflow: hidden;
+  position: relative;
+  transform: translate3d(0px, 0px, 0px);
+  transition: 700ms;
+  height: 100%;
+}
+
+.hero__sticky {
+  position: relative;
+  border: 1px solid red;
+  overflow: hidden;
+  position: sticky;
+  height: 90vh;
+  top: 0;
+}
+
+.hero__sticky::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.hero__sticky-inner::before {
+  content: '';
+  position: absolute;
+  background: url('/assets/images/dummy/bg_text.png') no-repeat 50% 50% /
+    contain;
+  bottom: 0rem;
+  width: 192rem;
+  height: 20.4rem;
+}
+.hero__content {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  padding: 18rem 8rem 0 8rem;
+  color: #fff;
+  text-align: center;
+  margin: 0 auto;
+}
+
+.hero__content h2 {
+  margin: 0;
+  font-size: 8rem;
+  line-height: 1.2;
+}
+
+.hero__content p {
+  margin-top: 4rem;
+  font-size: 2.2rem;
+  line-height: 1.46;
+  color: #79788a;
+}
+
+.hero__bottom p {
+  color: rgba(21, 15, 150, 0.02);
+  text-align: center;
+  font-family: 'Gotham Black';
+  font-size: 28rem;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -2.8px;
+  text-transform: uppercase;
+}
+
+/* ---- contents ------- */
+#contents {
+  position: relative;
+  z-index: 10;
+}
+.section-flex {
+  display: flex;
+  gap: 2rem;
+}
+.section-flex + .section-flex {
+  margin-top: 2rem;
+}
+
+.bg__white {
+  border-radius: 3rem;
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(2rem);
+  overflow: hidden;
+}
+
+.tmr-box {
+  padding: 8rem;
+  flex: 1;
+}
+.trm-revenue {
+  max-width: 58rem;
+  width: 100%;
+}
+
+.tmr-list {
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+}
+
+/* ==================================
+-------------------------------------
+===================================== */
+/* -------- scroll down --------- */
+.scroll-down {
+  background: url('/assets/images/dummy/scroll_down.svg') no-repeat 50% 50% /
+    contain;
+  position: absolute;
+  left: calc(50% - 2.8rem);
+  bottom: 42rem;
+  width: 5.6rem;
+  height: 5.6rem;
+  opacity: 1;
+  /* visibility: hidden; */
+  transition: 0.3s ease-in-out;
+  animation: 1.5s linear 0s infinite normal none running scrollDown;
+}
+
+/* -------- graphic item --------- */
+.scroll__praphic-item {
+  position: absolute;
+}
+.scroll__praphic-item.item01 {
+  top: 10.6rem;
+  left: 0;
+}
+.scroll__praphic-item.item02 {
+  top: 72.6rem;
+  right: 0;
+}
+.scroll__praphic-item.item03 {
+  bottom: 0;
+}
+
+/* -------- floating-btn -------- */
+#floating-area {
+  position: fixed;
+  left: 50%;
+  bottom: 12rem;
+  z-index: 1000;
+  transform: translateX(-50%);
+
+  opacity: 0;
+  visibility: hidden;
+  /* transform: translateY(20px); */
+  transition: all 0.3s ease;
+}
+#floating-area .floating-inner {
+  padding-top: 6.4rem;
+}
+
+/* 나타날 때 */
+#floating-area.is-show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  transform: translateX(-50%);
+}
+
+#floating-area .floating-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 2.4rem;
+  border-radius: 10rem;
+  background: #150f96;
+  box-shadow: 0 20px 40px 0 rgba(44, 71, 178, 0.16);
+  padding: 2.4rem 4.4rem 2.4rem 4.8rem;
+  width: 30rem;
+  height: 8rem;
+}
+
+#floating-area .floating-btn:hover {
+  background-color: #256ef4;
+}
+
+#floating-area .floating-btn:focus-visible {
+  outline: 2px solid #256ef4;
+  outline-offset: 4px;
+}
+
+@media (max-width: 768px) {
+  #floating-area {
+    right: 1.6rem;
+    bottom: 2rem;
+  }
+
+  #floating-area .floating-btn {
+    width: 5.6rem;
+    height: 5.6rem;
+    font-size: 1.1rem;
+  }
+}

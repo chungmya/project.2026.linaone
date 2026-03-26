@@ -324,20 +324,20 @@ function initInputClear() {
 }
 
 // ****floating button****
-function initFloatingButton() {
-  const floating = document.getElementById('floating-area');
-  if (!floating) return;
+// function initFloatingButton() {
+//   const floating = document.getElementById('floating-area');
+//   if (!floating) return;
 
-  window.addEventListener('scroll', () => {
-    const scrollY = window.scrollY;
+//   window.addEventListener('scroll', () => {
+//     const scrollY = window.scrollY;
 
-    if (scrollY > 200) {
-      floating.classList.add('is-show');
-    } else {
-      floating.classList.remove('is-show');
-    }
-  });
-}
+//     if (scrollY > 0) {
+//       floating.classList.add('is-show');
+//     } else {
+//       floating.classList.remove('is-show');
+//     }
+//   });
+// }
 
 // ****initTermsAccordion****
 function initTermsAccordion() {
