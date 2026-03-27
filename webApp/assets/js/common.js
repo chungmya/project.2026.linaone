@@ -340,11 +340,12 @@ function initInputClear() {
 //   });
 // }
 
-// ****floating cta****
+// ****floating cta  scroll hidden****
 function initFloatingCta() {
   const hero = document.querySelector('.hero');
   const heroCta = document.querySelector('.hero__cta');
   const floating = document.getElementById('floating-cta');
+  const scrollbtn = document.querySelector('.scroll-down');
 
   if (!hero || !heroCta || !floating) return;
 
@@ -355,11 +356,13 @@ function initFloatingCta() {
     if (heroBottom <= triggerPoint) {
       heroCta.classList.add('is-hidden');
       floating.classList.add('is-active');
+      scrollbtn.classList.add('is-hidden');
       floating.setAttribute('aria-hidden', 'false');
     } else {
       heroCta.classList.remove('is-hidden');
       floating.classList.remove('is-active');
       floating.setAttribute('aria-hidden', 'true');
+      scrollbtn.classList.remove('is-hidden');
     }
   }
 
