@@ -1,29 +1,23 @@
-.scroll-full {
-  background:
-    linear-gradient(180deg, #e3ecff 0%, #edf0f6 46.6%),
-    linear-gradient(180deg, #d6efff 0%, rgba(255, 255, 255, 0) 100%);
-  overflow: hidden;
+/* ==================================
+//scroll-layout//
+===================================== */
+.scroll-layout {
+  background: linear-gradient(180deg, #e3ecff 0%, #edf0f6 46.6%);
   position: relative;
-  transform: translate3d(0px, 0px, 0px);
-  transition: 700ms;
-  height: 100%;
+  /* overflow: hidden; */
 }
-
+.hero {
+  position: relative;
+  height: 180vh;
+}
 .hero__sticky {
-  position: relative;
-  border: 1px solid red;
-  overflow: hidden;
   position: sticky;
-  height: 90vh;
+  height: 100vh;
+  overflow: hidden;
   top: 0;
+  border: 1px solid red;
 }
-
-.hero__sticky::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-}
-.hero__sticky-inner::before {
+.hero__sticky::before {
   content: '';
   position: absolute;
   background: url('/assets/images/dummy/bg_text.png') no-repeat 50% 50% /
@@ -34,77 +28,70 @@
 }
 .hero__content {
   position: relative;
-  z-index: 1;
   height: 100%;
   padding: 18rem 8rem 0 8rem;
   color: #fff;
   text-align: center;
   margin: 0 auto;
+  z-index: 2;
 }
-
-.hero__content h2 {
+.hero__title {
   margin: 0;
   font-size: 8rem;
   line-height: 1.2;
 }
-
-.hero__content p {
+.hero__desc {
   margin-top: 4rem;
   font-size: 2.2rem;
   line-height: 1.46;
   color: #79788a;
 }
 
-.hero__bottom p {
-  color: rgba(21, 15, 150, 0.02);
-  text-align: center;
-  font-family: 'Gotham Black';
-  font-size: 28rem;
-  font-weight: 900;
-  line-height: 1;
-  letter-spacing: -2.8px;
-  text-transform: uppercase;
+.hero__cta {
+  margin-top: 4.8rem;
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  transition:
+    opacity 0.3s ease,
+    visibility 0.3s ease,
+    transform 0.3s ease;
 }
 
-/* ---- contents ------- */
-#contents {
-  position: relative;
-  z-index: 10;
+.hero__cta.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(2rem);
 }
-.section-flex {
-  display: flex;
-  gap: 2rem;
-}
-.section-flex + .section-flex {
-  margin-top: 2rem;
-}
-
-.bg__white {
-  border-radius: 3rem;
-  background: rgba(255, 255, 255, 0.75);
-  backdrop-filter: blur(2rem);
-  overflow: hidden;
-}
-
-.tmr-box {
-  padding: 8rem;
-  flex: 1;
-}
-.trm-revenue {
-  max-width: 58rem;
-  width: 100%;
+.hero__cta .btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30rem;
+  height: 8rem;
+  padding: 0 4.8rem;
+  border-radius: 999px;
+  background: #150f96;
+  color: #fff;
+  font-size: 2.4rem;
+  font-weight: 700;
+  box-shadow: 0 20px 40px rgba(44, 71, 178, 0.16);
+  transition:
+    background-color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
-.tmr-list {
-  display: flex;
-  justify-content: space-around;
-  align-items: flex-start;
+.hero__cta .btn-primary:hover {
+  background: #256ef4;
+  transform: translateY(-2px);
 }
 
-/* ==================================
--------------------------------------
-===================================== */
-/* -------- scroll down --------- */
+.hero__cta .btn-primary:focus-visible {
+  outline: 2px solid #256ef4;
+  outline-offset: 4px;
+}
+
 .scroll-down {
   background: url('/assets/images/dummy/scroll_down.svg') no-repeat 50% 50% /
     contain;
@@ -114,84 +101,226 @@
   width: 5.6rem;
   height: 5.6rem;
   opacity: 1;
-  /* visibility: hidden; */
+  backdrop-filter: blur(8px);
   transition: 0.3s ease-in-out;
   animation: 1.5s linear 0s infinite normal none running scrollDown;
 }
 
-/* -------- graphic item --------- */
-.scroll__praphic-item {
-  position: absolute;
+.scroll-down:hover {
+  background-color: rgba(255, 255, 255, 0.28);
 }
-.scroll__praphic-item.item01 {
-  top: 10.6rem;
-  left: 0;
+.scroll-down:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
 }
-.scroll__praphic-item.item02 {
-  top: 72.6rem;
-  right: 0;
-}
-.scroll__praphic-item.item03 {
-  bottom: 0;
+@keyframes scrollDownFloat {
+  0% {
+    transform: translateX(-50%) translateY(0);
+  }
+  50% {
+    transform: translateX(-50%) translateY(0.8rem);
+  }
+  100% {
+    transform: translateX(-50%) translateY(0);
+  }
 }
 
-/* -------- floating-btn -------- */
-#floating-area {
+/* ------ contents ------- */
+#content {
+  position: relative;
+  z-index: 10;
+  margin-top: -20vh;
+}
+.content-inner {
+  padding: 10rem 4rem;
+}
+
+.intro {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  align-items: flex-start;
+}
+.intro + .intro {
+  margin-top: 2rem;
+}
+.card {
+  border-radius: 3rem;
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(2rem);
+  overflow: hidden;
+  padding: 8rem 4.8rem 10rem 4.8rem;
+}
+.card.card--image {
+  padding: 0;
+}
+.card--image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  padding: 0;
+}
+
+.tmr-list {
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+}
+
+/* ------ floating-cta ------- */
+.floating-cta {
   position: fixed;
   left: 50%;
-  bottom: 12rem;
-  z-index: 1000;
+  bottom: 6rem;
   transform: translateX(-50%);
-
+  z-index: 1000;
   opacity: 0;
   visibility: hidden;
-  /* transform: translateY(20px); */
-  transition: all 0.3s ease;
+  transition:
+    opacity 0.35s ease,
+    visibility 0.35s ease,
+    transform 0.35s ease;
 }
-#floating-area .floating-inner {
-  padding-top: 6.4rem;
-}
-
-/* 나타날 때 */
-#floating-area.is-show {
+/* 스크롤시에 */
+.floating-cta.is-active {
   opacity: 1;
   visibility: visible;
-  transform: translateY(0);
-  transform: translateX(-50%);
+  transform: translateX(-50%) translateY(0);
 }
 
-#floating-area .floating-btn {
+.floating-cta__btn {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #fff;
-  font-size: 2.4rem;
-  border-radius: 10rem;
+  width: 28rem;
+  height: 7.2rem;
   background: #150f96;
-  box-shadow: 0 20px 40px 0 rgba(44, 71, 178, 0.16);
-  padding: 2.4rem 4.4rem 2.4rem 4.8rem;
-  width: 30rem;
-  height: 8rem;
+  color: #fff;
+  border-radius: 10rem;
+  transition: 0.4s;
+  box-shadow: 0 20px 40px rgba(44, 71, 178, 0.2);
+  white-space: nowrap;
+  overflow: hidden;
+  transition:
+    width 0.4s ease,
+    height 0.4s ease,
+    padding 0.4s ease,
+    background-color 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
-#floating-area .floating-btn:hover {
-  background-color: #256ef4;
+/* 축소 상태 */
+.floating-cta.is-scroll .floating-cta__btn {
+  width: 6rem;
+  height: 6rem;
+  border-radius: 50%;
+  font-size: 0;
 }
 
-#floating-area .floating-btn:focus-visible {
+.floating-cta__btn:hover {
+  background: #256ef4;
+}
+
+.floating-cta__btn:focus-visible {
   outline: 2px solid #256ef4;
   outline-offset: 4px;
 }
 
-@media (max-width: 768px) {
-  #floating-area {
-    right: 1.6rem;
-    bottom: 2rem;
+/* ------ background graphic ------ */
+.bg-graphic__item {
+  position: absolute;
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+.bg-graphic__item.item01 {
+  background: url('/assets/images/dummy/graphic_01.png') no-repeat 50% 50% /
+    contain;
+  width: 36.5rem;
+  height: 42.2rem;
+  top: 10.6rem;
+  left: 0;
+}
+.bg-graphic__item.item02 {
+  background: url('/assets/images/dummy/graphic_02.png') no-repeat 50% 50% /
+    contain;
+  width: 34.6rem;
+  height: 42.9rem;
+  top: 72.6rem;
+  right: 0;
+}
+.bg-graphic__item.item03 {
+  background: url('/assets/images/dummy/graphic_03.png') no-repeat 50% 50% /
+    contain;
+  width: 39.2rem;
+  height: 25rem;
+  top: 100%;
+}
+
+/* ------------ 반응형 ----------- */
+@media screen and (max-width: 1024px) {
+  .hero__cta {
+    margin-top: 4rem;
   }
 
-  #floating-area .floating-btn {
-    width: 5.6rem;
+  .hero__cta .btn-primary {
+    min-width: 26rem;
+    height: 7.2rem;
+    font-size: 2rem;
+  }
+
+  .floating-cta {
+    bottom: 3.2rem;
+  }
+
+  .floating-cta__btn {
+    width: 22rem;
+    height: 6.4rem;
+    font-size: 1.8rem;
+  }
+
+  .scroll-down {
+    bottom: 4rem;
+    width: 5rem;
+    height: 5rem;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .hero__cta {
+    margin-top: 3.2rem;
+  }
+
+  .hero__cta .btn-primary {
+    min-width: 22rem;
+    height: 6rem;
+    padding: 0 3rem;
+    font-size: 1.7rem;
+  }
+
+  .floating-cta {
+    left: auto;
+    right: 1.6rem;
+    bottom: 2rem;
+    transform: translateY(2rem);
+  }
+
+  .floating-cta.is-active {
+    transform: translateY(0);
+  }
+
+  .floating-cta__btn {
+    width: 18rem;
     height: 5.6rem;
-    font-size: 1.1rem;
+    padding: 0 2.4rem;
+    font-size: 1.5rem;
+  }
+
+  .scroll-down {
+    bottom: 2.4rem;
+    width: 4.8rem;
+    height: 4.8rem;
+    background-size: 1.6rem auto;
   }
 }

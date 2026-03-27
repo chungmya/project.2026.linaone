@@ -7,7 +7,8 @@ document.addEventListener('DOMContentLoaded', function () {
   initMobileMenu();
   initFooterDropdown();
   initInputClear();
-  initFloatingButton();
+  // initFloatingButton();
+  initFloatingCta();
   initTermsAccordion();
   initAbTest();
 });
@@ -338,6 +339,34 @@ function initInputClear() {
 //     }
 //   });
 // }
+
+// ****floating cta****
+function initFloatingCta() {
+  const hero = document.querySelector('.hero');
+  const heroCta = document.querySelector('.hero__cta');
+  const floating = document.getElementById('floating-cta');
+
+  if (!hero || !heroCta || !floating) return;
+
+  function toggleFloatingCta() {
+    const heroBottom = hero.getBoundingClientRect().bottom;
+    const triggerPoint = window.innerHeight * 0.6;
+
+    if (heroBottom <= triggerPoint) {
+      heroCta.classList.add('is-hidden');
+      floating.classList.add('is-active');
+      floating.setAttribute('aria-hidden', 'false');
+    } else {
+      heroCta.classList.remove('is-hidden');
+      floating.classList.remove('is-active');
+      floating.setAttribute('aria-hidden', 'true');
+    }
+  }
+
+  toggleFloatingCta();
+  window.addEventListener('scroll', toggleFloatingCta);
+  window.addEventListener('resize', toggleFloatingCta);
+}
 
 // ****initTermsAccordion****
 function initTermsAccordion() {

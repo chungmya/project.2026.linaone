@@ -60,27 +60,39 @@
         </div>
       </div>
     </header>
+
     <main id="main" class="main">
-      <div class="scroll-full">
-        <div class="hero hero__sticky" aria-label="메인 배너">
-          <div class="hero__content">
-            <h2>경험이 없어도, 나이가 많아도<br> 라이나에는 성공의<br> 기회가 열려 있습니다!</h2>
-            <p class="">
-              연령 성별 학력 상관 없이<br>
-              누구나 시작할 수 있지만 아무나 성공할 수는 없는 TM 영업,<br>
-              라이나에서 시작하면 다릅니다!
-            </p>
+      <div class="scroll-layout">
+
+        <!-- HERO -->
+        <section class="hero" aria-label="메인 배너">
+          <div class="hero__sticky">
+            <div class="hero__content">
+              <h2 class="hero__title">경험이 없어도, 나이가 많아도<br> 라이나에는 성공의<br> 기회가 열려 있습니다!</h2>
+              <p class="hero__desc">
+                연령 성별 학력 상관 없이<br>
+                누구나 시작할 수 있지만 아무나 성공할 수는 없는 TM 영업,<br>
+                라이나에서 시작하면 다릅니다!
+              </p>
+
+              <!-- 버튼 위치 이동 -->
+              <div class="hero__cta">
+                <a href="#" class="btn-primary">TMR 지원 안내받기</a>
+              </div>
+            </div>
+
+            <!-- scroll btn -->
+            <button type="button" class="scroll-down" onclick="scrollDown()"><span class="blind">아래로</span></button>
           </div>
-          <button type="button" class="scroll-down" onclick="scrollDown()"><span class="blind">아래로</span></button>
-        </div>
-        <div class="contents" id="contents">
+        </section>
+
+        <section class="content" id="content">
           <div class="content-inner">
-            <section class="section section-flex intro-01">
-              <div class="bg__white tmr-box">
+            <section class="section intro">
+              <div class="card card--left">
                 <div class="sec-tit">
                   <h3 class="section-title">라이나 TMR은
                     이렇게 하고 있어요</h3>
-                  <!-- <p class="body-md"></p> -->
                 </div>
                 <ul class="tmr-list">
                   <li><img src="/assets/images/dummy/cont-item_01.png" alt=""></li>
@@ -89,44 +101,42 @@
                   <li><img src="/assets/images/dummy/cont-item_04.png" alt=""></li>
                 </ul>
               </div>
-              <div class="bg__white trm-revenue">
-                <img src="/assets/images/dummy/cont_02.png" alt="" style="object-fit: cover; height: 100%;">
+              <div class="card card--image">
+                <img src="/assets/images/dummy/cont_02.png" alt="">
               </div>
             </section>
-            <section class="section section-flex intro-02">
-              <div class="bg__white tmr-box">
+            <section class="section intro">
+              <div class="card">
                 <div class="sec-tit">
                   <h3 class="section-title">TM으로 성공하고 싶다면
                     라이나에서 시작하세요</h3>
                   <!-- <p class="body-md"></p> -->
                 </div>
                 <ul class="tmr-list">
-                  <li><img src="/assets/images/dummy/cont-item_01.png" alt=""></li>
-                  <li><img src="/assets/images/dummy/cont-item_02.png" alt=""></li>
-                  <li><img src="/assets/images/dummy/cont-item_03.png" alt=""></li>
-                  <li><img src="/assets/images/dummy/cont-item_04.png" alt=""></li>
+                  <li><img src="/assets/images/dummy/cont-item_05.png" alt=""></li>
+                  <li><img src="/assets/images/dummy/cont-item_06.png" alt=""></li>
+                  <li><img src="/assets/images/dummy/cont-item_07.png" alt=""></li>
+                  <li><img src="/assets/images/dummy/cont-item_08.png" alt=""></li>
                 </ul>
               </div>
             </section>
           </div>
-        </div>
+        </section>
+
         <!-- floating btn -->
-        <div id="floating-area" class="floating-area is-show">
-          <div class="floating-inner">
-            <a href="javascript:void(0)" class="floating-btn" target="" aria-label="TMR지원 안내받기 바로가기"><span>TMR지원
-                안내받기</span></a>
-          </div>
+        <div id="floating-cta" class="floating-cta">
+          <a href="javascript:void(0)" class="floating-cta__btn" target="" aria-label="TMR지원 안내받기 바로가기">TMR 지원 안내받기</a>
         </div>
 
-        <!-- graphic item -->
-        <div class="scroll__praphic">
-          <div class="scroll__praphic-item item01"><img src="/assets/images/dummy/graphic_01.png" alt=""></div>
-          <div class="scroll__praphic-item item02"><img src="/assets/images/dummy/graphic_02.png" alt=""></div>
-          <div class="scroll__praphic-item item03"><img src="/assets/images/dummy/graphic_03.png" alt=""></div>
+        <!-- background graphic -->
+        <div class="bg-graphic">
+          <div class="bg-graphic__item item01"></div>
+          <div class="bg-graphic__item item02"></div>
+          <div class="bg-graphic__item item03"></div>
         </div>
-
       </div>
     </main>
+
     <footer id="footer" class="footer">
       <!-- @include -->
       <!-- <script type="text/javascript" src="/includes/footer.js"></script> -->
@@ -178,7 +188,6 @@
         </div>
       </div>
     </footer>
-
   </div>
 
   <script src="/assets/js/common.js"></script>
