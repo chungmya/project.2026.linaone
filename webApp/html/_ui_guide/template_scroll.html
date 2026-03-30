@@ -74,14 +74,16 @@
                 라이나에서 시작하면 다릅니다!
               </p>
 
-              <!-- 버튼 위치 이동 -->
-              <div class="hero__cta">
-                <a href="#" class="btn-primary">TMR 지원 안내받기</a>
+              <div class="hero-ui">
+                <!-- 지원하기 버튼 -->
+                <div class="hero__cta">
+                  <a href="#" class="btn-primary">TMR 지원 안내받기</a>
+                </div>
+
+                <!-- scroll btn -->
+                <button type="button" class="scroll-down" onclick="scrollDown()"><span class="blind">아래로</span></button>
               </div>
             </div>
-
-            <!-- scroll btn -->
-            <button type="button" class="scroll-down" onclick="scrollDown()"><span class="blind">아래로</span></button>
           </div>
         </section>
 
@@ -90,7 +92,7 @@
             <section class="section intro">
               <div class="card card--left">
                 <div class="sec-tit">
-                  <h3 class="section-title">라이나 TMR은
+                  <h3 class="section-title">라이나 TMR은<br>
                     이렇게 하고 있어요</h3>
                 </div>
                 <ul class="tmr-list">
@@ -107,8 +109,7 @@
             <section class="section intro">
               <div class="card">
                 <div class="sec-tit">
-                  <h3 class="section-title">TM으로 성공하고 싶다면
-                    라이나에서 시작하세요</h3>
+                  <h3 class="section-title">TM으로 성공하고 싶다면<br> 라이나에서 시작하세요</h3>
                   <!-- <p class="body-md"></p> -->
                 </div>
                 <ul class="tmr-list">
@@ -128,11 +129,13 @@
         </div>
 
         <!-- background graphic -->
-        <div class="bg-graphic">
-          <div class="bg-graphic__item item01"></div>
-          <div class="bg-graphic__item item02"></div>
-          <div class="bg-graphic__item item03"></div>
+        <div class="bg-graphic" id="bg-graphic">
+          <div class="bg-graphic__item bg-graphic__item01"></div>
+          <div class="bg-graphic__item bg-graphic__item02"></div>
         </div>
+      </div>
+      <div class="footer-graphic" id="footer-graphic">
+        <div class="footer-graphic footer-graphic__item"></div>
       </div>
     </main>
 

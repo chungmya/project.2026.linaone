@@ -33,14 +33,13 @@
 }
 .hero {
   position: relative;
-  height: 160rem;
-  /* height: calc(100rem + 58.5rem); */
+  min-height: 160vh;
 }
 .hero__sticky {
   position: sticky;
-  height: 100vh;
-  overflow: hidden;
   top: 0;
+  height: 100dvh;
+  overflow: hidden;
 }
 .hero__sticky::before {
   content: '';
@@ -50,15 +49,18 @@
   bottom: 0rem;
   width: 192rem;
   height: 20.4rem;
-  z-index: 10;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1;
 }
 .hero__content {
   position: relative;
   height: 100%;
-  padding: var(--space-xl) var(--space-md) calc(var(--space-xl) + 6rem);
+  padding: 18rem 5.2rem 0 5.2rem;
   color: #fff;
   text-align: center;
   margin: 0 auto;
+  letter-spacing: -0.6px;
   z-index: 2;
 }
 .hero__title {
@@ -73,6 +75,7 @@
   font-size: var(--font-hero-desc);
   line-height: 1.46;
   color: #79788a;
+  letter-spacing: -0.48px;
 }
 
 .hero__cta {
@@ -124,16 +127,17 @@
   background: url('/assets/images/dummy/scroll_down.svg') no-repeat 50% 50% /
     contain;
   position: absolute;
-  left: calc(50% - 2.8rem);
-  bottom: 8rem;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 0;
   width: 5.6rem;
   height: 8rem;
   opacity: 1;
   backdrop-filter: blur(8px);
-  transition: 0.3s ease-in-out;
-  animation: 1.5s linear 0s infinite normal none running scrollDown;
   z-index: 10;
   border-radius: 5rem;
+  transition: 0.3s ease-in-out;
+  animation: scrollDownFloat 1.6s ease-in-out infinite;
 }
 .scroll-down.is-hidden {
   opacity: 0;
@@ -163,7 +167,7 @@
 #content {
   position: relative;
   z-index: 10;
-  /* margin-top: -20vh; */
+  margin-top: -20vh;
 }
 .content-inner {
   padding: var(--space-xl) var(--space-md);
@@ -206,6 +210,11 @@
   margin-bottom: var(--space-md);
 }
 
+.intro .section-title {
+  text-align: left;
+  margin-bottom: 6.4rem;
+}
+
 /* ------ floating-cta ------- */
 .floating-cta {
   position: fixed;
@@ -224,7 +233,7 @@
 .floating-cta.is-active {
   opacity: 1;
   visibility: visible;
-  transform: translateX(-50%) translateY(0);
+  /* transform: translateX(0); */
 }
 
 .floating-cta__btn {
@@ -266,40 +275,87 @@
 }
 
 /* ------ background graphic ------ */
-.bg-graphic {
+#bg-graphic {
   position: fixed;
   inset: 0;
-  pointer-events: none;
   z-index: 0;
+  pointer-events: none;
 }
 .bg-graphic__item {
   position: absolute;
   background-repeat: no-repeat;
   background-size: contain;
+  transition:
+    opacity 0.4s ease,
+    visibility 0.4s ease,
+    transform 0.4s ease;
 }
-.bg-graphic__item.item01 {
+.bg-graphic__item01 {
   background-image: url('/assets/images/dummy/graphic_01.png');
   width: 36.5rem;
   height: 42.2rem;
   top: 10.6rem;
   left: 0;
 }
-.bg-graphic__item.item02 {
+.bg-graphic__item02 {
   background-image: url('/assets/images/dummy/graphic_02.png');
   width: 34.6rem;
   height: 42.9rem;
-  top: 50%;
+  top: 72.6rem;
   right: 0;
 }
-.bg-graphic__item.item03 {
-  background-image: url('/assets/images/dummy/graphic_03.png');
+
+#footer-graphic {
+  position: relative;
+  z-index: 1;
+  height: 0;
+}
+.footer-graphic__item {
+  position: absolute;
   width: 39.2rem;
   height: 25rem;
   bottom: 0;
+  left: 0;
+  background: url('/assets/images/dummy/graphic_03.png') no-repeat 50% 50% /
+    contain;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.8s ease,
+    visibility 0.8s ease;
+}
+
+/* 초기 노출 */
+.bg-graphic__item01,
+.bg-graphic__item02 {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* footer 보일 때 */
+.bg-graphic.is-footer-visible .bg-graphic__item01,
+.bg-graphic.is-footer-visible .bg-graphic__item02 {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.footer-graphic.is-visible .footer-graphic__item {
+  opacity: 1;
+  visibility: visible;
 }
 
 /* ------------ 반응형 ----------- */
 @media screen and (max-width: 1024px) {
+  .hero {
+    min-height: 118vh;
+  }
+  .hero__sticky::before {
+    width: 140rem;
+    height: 16rem;
+  }
+  .hero__content {
+    padding: 8rem 3rem 12rem;
+  }
   .hero__cta {
     margin-top: 4rem;
   }
@@ -325,11 +381,35 @@
     width: 5rem;
     height: 5rem;
   }
+
+  .bg-graphic__item01,
+  .bg-graphic__item02,
+  .footer-graphic__item {
+    width: 25%;
+  }
+
+  .footer-graphic__item {
+    width: 14.9rem;
+    height: 8.9rem;
+  }
+
+  #content {
+    margin-top: -18vh;
+  }
 }
 
 @media screen and (max-width: 768px) {
   .hero {
-    height: 90rem;
+    min-height: 100vh;
+  }
+  .hero__sticky {
+    height: 100svh;
+  }
+  .hero__sticky::before {
+    bottom: 11rem;
+  }
+  .hero__content {
+    padding: 17.6rem 1rem 11.3rem 1rem;
   }
   .hero__cta {
     margin-top: 3.2rem;
@@ -353,11 +433,11 @@
     left: auto;
     right: 1.6rem;
     bottom: 2rem;
-    transform: translateY(2rem);
+    /* transform: translateY(2rem); */
   }
 
   .floating-cta.is-active {
-    transform: translateY(0);
+    transform: translate(-50%, 0);
   }
 
   .floating-cta__btn {
@@ -374,10 +454,7 @@
     background-size: 1.6rem auto;
   }
 
-  .bg-graphic__item.item01,
-  .bg-graphic__item.item02,
-  .bg-graphic__item.item03 {
-    width: 35%;
-    height: 35%;
+  #content {
+    margin-top: -14vh;
   }
 }

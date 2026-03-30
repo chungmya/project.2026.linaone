@@ -11,6 +11,7 @@ document.addEventListener('DOMContentLoaded', function () {
   initFloatingCta();
   initTermsAccordion();
   initAbTest();
+  initBackgroundGraphic();
 });
 
 // ****modal****
@@ -539,4 +540,34 @@ function initAbTest() {
   });
 
   renderQuestion();
+}
+
+// ****initBackgroundGraphic****
+function initBackgroundGraphic() {
+  const bgGraphic = document.getElementById('bg-graphic');
+  const footerGraphic = document.getElementById('footer-graphic');
+  const footer = document.getElementById('footer');
+
+  if (!bgGraphic || !footerGraphic || !footer) return;
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          bgGraphic.classList.add('is-footer-visible');
+          footerGraphic.classList.add('is-visible');
+        } else {
+          bgGraphic.classList.remove('is-footer-visible');
+          footerGraphic.classList.remove('is-visible');
+        }
+      });
+    },
+    {
+      root: null,
+      threshold: 0.1,
+      rootMargin: '0px 0px 30% 0px',
+    }
+  );
+
+  observer.observe(footer);
 }
