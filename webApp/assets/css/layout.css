@@ -467,7 +467,7 @@ footer
   position: absolute;
   left: 0;
   right: 0;
-  bottom: calc(100% + 0.3rem);
+  bottom: 10rem;
   z-index: 10;
 
   display: flex;
@@ -599,7 +599,7 @@ contents
 ========================================================= */
 #main {
   flex: 1;
-  padding-top: 5.85rem;
+  margin-top: 5.85rem;
   background-color: rgb(255, 246, 246);
 }
 
@@ -629,7 +629,7 @@ contents
 
 @media (max-width: 768px) {
   #main {
-    padding-top: 6rem;
+    margin-top: 6rem;
   }
   #contents .content-inner {
     padding: 3.8rem 1rem;

@@ -12,6 +12,7 @@ document.addEventListener('DOMContentLoaded', function () {
   initTermsAccordion();
   initAbTest();
   initBackgroundGraphic();
+  initContentReveal();
 });
 
 // ****modal****
@@ -571,3 +572,31 @@ function initBackgroundGraphic() {
 
   observer.observe(footer);
 }
+
+// ****initContentReveal****
+function initContentReveal() {
+  const revealItems = document.querySelectorAll('.scroll-reveal');
+
+  if (!revealItems.length) return;
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-active');
+        } else {
+          entry.target.classList.remove('is-active');
+        }
+      });
+    },
+    {
+      root: null,
+      threshold: 0.15,
+      rootMargin: '0px 0px -10% 0px',
+    }
+  );
+
+  revealItems.forEach((item) => observer.observe(item));
+}
+
+document.addEventListener('DOMContentLoaded', initContentReveal);

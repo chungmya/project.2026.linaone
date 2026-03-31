@@ -1,5 +1,5 @@
 /* ==================================
-//scroll-layout//
+//layout_B//
 ===================================== */
 :root {
   /* Title */
@@ -21,23 +21,19 @@
   --space-sm: clamp(1.6rem, 2vw, 2.4rem);
 }
 
-.scroll-layout {
-  /* background: linear-gradient(180deg, #e3ecff 0%, #edf0f6 46.6%); */
-  background: radial-gradient(
-    circle,
-    rgba(247, 247, 247, 1) 0%,
-    rgba(227, 236, 255, 1) 50%,
-    rgba(214, 239, 255, 1) 100%
-  );
+.layout_B {
+  background: linear-gradient(180deg, #e3ecff 0%, #edf0f6 100%);
   position: relative;
 }
+
 .hero {
   position: relative;
-  min-height: 160vh;
+  min-height: 180vh;
 }
 .hero__sticky {
   position: sticky;
   top: 0;
+  height: 100vh;
   height: 100dvh;
   overflow: hidden;
 }
@@ -54,28 +50,32 @@
   z-index: 1;
 }
 .hero__content {
-  position: relative;
   height: 100%;
   padding: 18rem 5.2rem 0 5.2rem;
-  color: #fff;
   text-align: center;
   margin: 0 auto;
   letter-spacing: -0.6px;
-  z-index: 2;
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(
+    circle,
+    rgba(247, 247, 247, 1) 0%,
+    rgba(227, 236, 255, 1) 50%,
+    rgba(227, 236, 255, 1) 100%
+  );
 }
 .hero__title {
   margin: 0;
   font-size: var(--font-hero-title);
-  line-height: 1.2;
-  position: relative;
-  z-index: 2;
+  line-height: 1.26;
+  letter-spacing: -1.6px;
 }
 .hero__desc {
   margin-top: var(--space-md);
   font-size: var(--font-hero-desc);
   line-height: 1.46;
   color: #79788a;
-  letter-spacing: -0.48px;
+  letter-spacing: -1px;
 }
 
 .hero__cta {
@@ -128,8 +128,8 @@
     contain;
   position: absolute;
   left: 50%;
-  transform: translateX(-50%);
-  bottom: 0;
+  bottom: 6rem;
+  transform: translate(-50%, 0%);
   width: 5.6rem;
   height: 8rem;
   opacity: 1;
@@ -137,19 +137,8 @@
   z-index: 10;
   border-radius: 5rem;
   transition: 0.3s ease-in-out;
-  animation: scrollDownFloat 1.6s ease-in-out infinite;
-}
-.scroll-down.is-hidden {
-  opacity: 0;
-  visibility: hidden;
-}
-
-.scroll-down:hover {
-  background-color: rgba(255, 255, 255, 0.28);
-}
-.scroll-down:focus-visible {
-  outline: 2px solid #fff;
-  outline-offset: 4px;
+  animation: scrollDown 1.6s ease-in-out infinite;
+  text-transform: uppercase;
 }
 @keyframes scrollDown {
   0% {
@@ -163,11 +152,24 @@
   }
 }
 
+.scroll-down.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.scroll-down:hover {
+  background-color: rgba(255, 255, 255, 0.28);
+}
+.scroll-down:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+
 /* ------ contents ------- */
 #content {
   position: relative;
   z-index: 10;
-  margin-top: -20vh;
+  margin-top: -28vh;
 }
 .content-inner {
   padding: var(--space-xl) var(--space-md);
@@ -220,7 +222,7 @@
   position: fixed;
   left: 50%;
   bottom: 6rem;
-  transform: translateX(-50%);
+  transform: translate(-50%, -4px);
   z-index: 1000;
   opacity: 0;
   visibility: hidden;
@@ -233,15 +235,17 @@
 .floating-cta.is-active {
   opacity: 1;
   visibility: visible;
-  /* transform: translateX(0); */
+  transform: translateX(50%, 4px);
 }
 
 .floating-cta__btn {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 28rem;
-  height: 7.2rem;
+  width: 64rem;
+  height: 8rem;
+  font-weight: 700;
+  font-size: 2.4rem;
   background: #150f96;
   color: #fff;
   border-radius: 10rem;
@@ -292,8 +296,8 @@
 }
 .bg-graphic__item01 {
   background-image: url('/assets/images/dummy/graphic_01.png');
-  width: 36.5rem;
-  height: 42.2rem;
+  width: 38.5em;
+  height: 41.6rem;
   top: 10.6rem;
   left: 0;
 }
@@ -349,10 +353,10 @@
   .hero {
     min-height: 118vh;
   }
-  .hero__sticky::before {
+  /* .hero__sticky::before {
     width: 140rem;
     height: 16rem;
-  }
+  } */
   .hero__content {
     padding: 8rem 3rem 12rem;
   }
@@ -380,6 +384,7 @@
     bottom: 4rem;
     width: 5rem;
     height: 5rem;
+    background-size: 5rem auto;
   }
 
   .bg-graphic__item01,
@@ -400,13 +405,14 @@
 
 @media screen and (max-width: 768px) {
   .hero {
-    min-height: 100vh;
+    min-height: 90vh;
   }
   .hero__sticky {
-    height: 100svh;
+    height: 90svh;
   }
   .hero__sticky::before {
-    bottom: 11rem;
+    width: 200%;
+    height: 11.7rem;
   }
   .hero__content {
     padding: 17.6rem 1rem 11.3rem 1rem;
@@ -425,6 +431,20 @@
   .intro {
     flex-direction: column;
   }
+  .scroll-reveal {
+    opacity: 0;
+    transform: translateY(6rem) scale(0.98);
+    transition:
+      opacity 0.6s ease,
+      transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+  }
+
+  .scroll-reveal.is-active {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
   .card {
     padding: 5.6rem 2rem;
   }
@@ -448,10 +468,10 @@
   }
 
   .scroll-down {
-    bottom: 2.4rem;
-    width: 4.8rem;
-    height: 4.8rem;
-    background-size: 1.6rem auto;
+    bottom: 15rem;
+    width: 5.6rem;
+    height: 5.6rem;
+    background-size: 4rem auto;
   }
 
   #content {
