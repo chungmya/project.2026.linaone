@@ -65,8 +65,9 @@
       <div class="layout_B">
 
         <!-- HERO -->
-        <section class="hero" aria-label="메인 배너">
-          <div class="hero__sticky">
+        <div class="hero" id="heroPinArea" aria-label="메인 배너">
+          <div class="hero__bg"></div>
+          <section class="hero__sticky">
             <div class="hero__content">
               <h2 class="hero__title">경험이 없어도, 나이가 많아도<br> 라이나에는 성공의<br> 기회가 열려 있습니다!</h2>
               <p class="hero__desc">
@@ -85,44 +86,45 @@
                 <button type="button" class="scroll-down" onclick="scrollDown()"><span class="blind">아래로</span></button>
               </div>
             </div>
-          </div>
-        </section>
+          </section>
+        </div>
 
-        <section class="content" id="content">
-          <div class="content-inner">
-            <section class="section intro scroll-reveal">
-              <div class="card card--left">
-                <div class="sec-tit">
-                  <h3 class="section-title">라이나 TMR은<br>
-                    이렇게 하고 있어요</h3>
-                </div>
-                <ul class="tmr-list">
-                  <li><img src="/assets/images/dummy/cont-item_01.png" alt=""></li>
-                  <li><img src="/assets/images/dummy/cont-item_02.png" alt=""></li>
-                  <li><img src="/assets/images/dummy/cont-item_03.png" alt=""></li>
-                  <li><img src="/assets/images/dummy/cont-item_04.png" alt=""></li>
-                </ul>
+        <div class="content" id="content">
+          <!--  cont01 -->
+          <section class="section intro scroll-reveal section--first ">
+            <div class="card card--left">
+              <div class="sec-tit">
+                <h3 class="section-title">라이나 TMR은<br>
+                  이렇게 하고 있어요</h3>
               </div>
-              <div class="card card--image">
-                <img src="/assets/images/dummy/cont_02.png" alt="">
+              <ul class="tmr-list">
+                <li><img src="/assets/images/dummy/cont-item_01.png" alt=""></li>
+                <li><img src="/assets/images/dummy/cont-item_02.png" alt=""></li>
+                <li><img src="/assets/images/dummy/cont-item_03.png" alt=""></li>
+                <li><img src="/assets/images/dummy/cont-item_04.png" alt=""></li>
+              </ul>
+            </div>
+            <div class="card card--image">
+              <img src="/assets/images/dummy/cont_02.png" alt="">
+            </div>
+          </section>
+
+          <!--  cont02 -->
+          <section class="section intro scroll-reveal">
+            <div class="card">
+              <div class="sec-tit">
+                <h3 class="section-title">TM으로 성공하고 싶다면<br> 라이나에서 시작하세요</h3>
+                <!-- <p class="body-md"></p> -->
               </div>
-            </section>
-            <section class="section intro scroll-reveal">
-              <div class="card">
-                <div class="sec-tit">
-                  <h3 class="section-title">TM으로 성공하고 싶다면<br> 라이나에서 시작하세요</h3>
-                  <!-- <p class="body-md"></p> -->
-                </div>
-                <ul class="tmr-list">
-                  <li><img src="/assets/images/dummy/cont-item_05.png" alt=""></li>
-                  <li><img src="/assets/images/dummy/cont-item_06.png" alt=""></li>
-                  <li><img src="/assets/images/dummy/cont-item_07.png" alt=""></li>
-                  <li><img src="/assets/images/dummy/cont-item_08.png" alt=""></li>
-                </ul>
-              </div>
-            </section>
-          </div>
-        </section>
+              <ul class="tmr-list">
+                <li><img src="/assets/images/dummy/cont-item_05.png" alt=""></li>
+                <li><img src="/assets/images/dummy/cont-item_06.png" alt=""></li>
+                <li><img src="/assets/images/dummy/cont-item_07.png" alt=""></li>
+                <li><img src="/assets/images/dummy/cont-item_08.png" alt=""></li>
+              </ul>
+            </div>
+          </section>
+        </div>
 
         <!-- floating btn -->
         <div id="floating-cta" class="floating-cta">
@@ -130,14 +132,14 @@
         </div>
 
         <!-- background graphic -->
-        <div class="bg-graphic" id="bg-graphic">
+        <!-- <div class="bg-graphic" id="bg-graphic">
           <div class="bg-graphic__item bg-graphic__item01"></div>
           <div class="bg-graphic__item bg-graphic__item02"></div>
-        </div>
+        </div> -->
       </div>
-      <div class="footer-graphic" id="footer-graphic">
+      <!-- <div class="footer-graphic" id="footer-graphic">
         <div class="footer-graphic footer-graphic__item"></div>
-      </div>
+      </div> -->
     </main>
 
     <footer id="footer" class="footer">

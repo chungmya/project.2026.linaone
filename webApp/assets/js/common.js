@@ -15,6 +15,11 @@ document.addEventListener('DOMContentLoaded', function () {
   initContentReveal();
 });
 
+// 현재 스크롤 위치 구하기
+function getScrollY() {
+  return window.scrollY || document.documentElement.scrollTop;
+}
+
 // ****modal****
 (function () {
   let lastFocusedEl = null;
@@ -599,4 +604,64 @@ function initContentReveal() {
   revealItems.forEach((item) => observer.observe(item));
 }
 
-document.addEventListener('DOMContentLoaded', initContentReveal);
+// 헤더 배경색 변화용 스크롤 위치 반환 함수
+function initStickyHeader() {
+  const headerEl = document.querySelector('.header'); // 필요하면 클래스명 바꿔
+  const threshold = 80;
+
+  if (!headerEl) return;
+
+  function updateHeader() {
+    if (getScrollY() > threshold) {
+      headerEl.classList.add('is-scrolled');
+    } else {
+      headerEl.classList.remove('is-scrolled');
+    }
+  }
+
+  window.addEventListener('scroll', updateHeader, { passive: true });
+  updateHeader();
+}
+
+// contets위치 hero 흐리게 조정
+function initHeroFadeOnContentScroll() {
+  const heroContentEl = document.querySelector('.hero__content');
+  const contentEl = document.querySelector('.content');
+
+  if (!heroContentEl || !contentEl) return;
+
+  function updateHeroFade() {
+    const contentRect = contentEl.getBoundingClientRect();
+    const winH = window.innerHeight;
+
+    /*
+      content가 화면 아래에 있으면 progress = 0
+      content가 위로 올라와서 hero를 덮기 시작하면 progress 증가
+      content top이 화면 높이에서 0까지 오는 동안 0 ~ 1 계산
+    */
+    const start = winH * 0.8; // 화면 아래에서 시작
+    const end = winH * 0.3; // 화면 상단까지 올라오면 최대
+
+    let progress = (start - contentRect.top) / (start - end);
+
+    // 0 ~ 1로 제한
+    progress = Math.max(0, Math.min(progress, 1));
+
+    // hero 전체를 서서히 흐리게
+    // 1 → 0.2 정도까지 줄임
+    const opacity = 1 - progress * 1;
+    heroContentEl.style.opacity = opacity;
+  }
+
+  window.addEventListener('scroll', updateHeroFade, { passive: true });
+  window.addEventListener('resize', updateHeroFade);
+  updateHeroFade();
+}
+
+/* ------------------------------------------
+ * 실행
+ * ---------------------------------------- */
+document.addEventListener('DOMContentLoaded', function () {
+  initStickyHeader();
+  initHeroFadeOnContentScroll();
+});
