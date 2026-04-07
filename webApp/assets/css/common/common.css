@@ -1,0 +1,373 @@
+/* Breakpoints (디자인 가이드 기준)
+  - mobile: ~767px
+  - tablet: 768px ~ 1199px
+  - desktop: 1200px ~
+*/
+
+:root {
+  /* background colors */
+  --color-bg-white: #fff;
+  --color-bg-dimmed: rgba(0, 0, 0, 0.75);
+  --color-bg-gradient-start: #e3ecff;
+  --color-bg-gradient-end: #edf0f6;
+  --color-bg-topNavi: rgba(227, 236, 255, 0.9);
+
+  /* surface */
+  --color-surface-card-white: #e3ecff;
+
+  /* Text Colors*/
+  --color-text-white: #ffffff;
+  --color-text-strong: #020618;
+  --color-text-title: #020618;
+  --color-text-body: #1f2732;
+  --color-text-caption: #45556c;
+  --color-text-state-disabled: #9aa5b3;
+  --color-text-state-selected: #150f96;
+  --color-text-highlighted: #ff0198;
+  --color-text-warning: #ffb617;
+  --color-text-success: #00a155;
+  --color-text-danger: #e41913;
+
+  /* Font Weight */
+  --font-weight-medium: 500;
+  --font-weight-extrabold: 700;
+
+  /* Font-size */
+  /* display */
+  --display-large-pc: 4.8rem;
+  --display-large-mo: 3.2rem;
+
+  --display-small-pc: 4rem;
+  --display-small-mo: 2.8rem;
+
+  /* Title */
+  --title-h1-pc: 3.2rem;
+  --title-h1-mo: 2.4rem;
+
+  --title-h2-pc: 2.8rem;
+  --title-h2-mo: 2rem;
+
+  --title-h3-pc: 2.4rem;
+  --title-h3-mo: 1.8rem;
+
+  /* Body */
+  --body-large-pc: 2rem;
+  --body-large-mo: 1.6rem;
+
+  --body-medium-pc: 1.8rem;
+  --body-medium-mo: 1.6rem;
+
+  --body-small-pc: 1.6rem;
+  --body-small-mo: 1.4rem;
+
+  --caption-pc: 1.3rem;
+  --caption-mo: 1.3rem;
+
+  /* Paragraph */
+  --p-pc: 1.8rem;
+  --p-mo: 1.6rem;
+  --font-size-h3-pc: 2.8rem;
+  --font-size-h3-mo: 2rem;
+  --font-size-h3-pc: 2.4rem;
+  --font-size-h3-mo: 1.6rem;
+
+  /* shadow */
+  --color-shadow-20: rgb(227, 236, 255);
+  --color-shadow-selected: rgb(227, 236, 255);
+}
+
+/* =========================================================
+RESET
+========================================================= */
+/* root font */
+html {
+  font-size: 62.5%; /* 1rem = 10px */
+  -webkit-text-size-adjust: 100%;
+}
+
+/* body base */
+body {
+  min-height: 100vh;
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo',
+    'Pretendard Variable', Pretendard, Roboto, 'Noto Sans KR', 'Segoe UI',
+    'Malgun Gothic', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+    sans-serif;
+  font-size: 1.8rem;
+  font-weight: 400;
+  line-height: 1.5;
+  word-break: keep-all;
+  color: var(--color-text-body);
+}
+
+/* Pretendard Regular */
+@font-face {
+  font-family: 'Pretendard';
+  src: url('assets/fonts/Pretendard-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Medium */
+@font-face {
+  font-family: 'Pretendard';
+  src: url('assets/fonts/Pretendard-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Bold */
+@font-face {
+  font-family: 'Pretendard';
+  src: url('assets/fonts/Pretendard-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ExtraBold */
+@font-face {
+  font-family: 'Pretendard';
+  src: url('assets/fonts/Pretendard-ExtraBold.woff2') format('woff2');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* 보더박스 */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* margin reset */
+html,
+body,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+figure,
+blockquote,
+dl,
+dd,
+ul,
+ol,
+li {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+a:hover,
+a:focus {
+  text-decoration: none;
+}
+
+.blind {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.sr-only:focus {
+  position: static;
+  width: auto;
+  height: auto;
+}
+
+/* =========================================================
+TYPOGRAPHY
+========================================================= */
+/* prettier-ignore */
+h1, h2, h3, h4, h5, h6 { font-weight: 400; }
+
+/* prettier-ignore */
+strong, b { font-weight: 700;}
+/* prettier-ignore */
+em, i { font-style: normal; }
+
+/* pc */
+p {
+  font-size: var(--p-pc);
+}
+
+/* 모바일 */
+@media screen and (max-width: 768px) {
+  p {
+    font-size: var(--p-mo);
+  }
+}
+
+/* =========================================================
+   MEDIA
+========================================================= */
+/* prettier-ignore */
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  border: 0;
+}
+
+/* =========================================================
+   FORM
+========================================================= */
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  outline: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+textarea {
+  resize: vertical;
+}
+
+input[type='search'] {
+  appearance: none;
+}
+
+/* =========================================================
+   TABLE
+========================================================= */
+
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+  width: 100%;
+}
+
+th,
+td {
+  text-align: left;
+  vertical-align: middle;
+}
+
+/* =========================================================
+   modal, popup
+========================================================= */
+
+/* popup page */
+.modal {
+  position: fixed;
+  inset: 0;
+  display: none;
+}
+
+.modal.is-open {
+  display: block;
+}
+
+.modal__dim {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.modal__panel {
+  position: relative;
+  width: min(92vw, 520px);
+  margin: 10vh auto 0;
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 16px;
+}
+
+@media (min-width: 768px) {
+  .modal__panel {
+    padding: 24px;
+  }
+}
+
+/* tab page components.css */
+.tabs__list {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+}
+
+.tabs__btn {
+  white-space: nowrap;
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  border-radius: 999px;
+}
+
+.tabs__btn.is-active {
+  border-color: #000;
+}
+
+.tabs__panel {
+  display: none;
+  padding-top: 16px;
+}
+
+.tabs__panel.is-active {
+  display: block;
+}
+
+/* list page components.css */
+.filterbar {
+  display: grid;
+  gap: 12px;
+}
+
+@media (min-width: 768px) {
+  .filterbar {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+  }
+}
+
+.list {
+  display: grid;
+  gap: 12px;
+}
+
+.list-item {
+  border: 1px solid #eee;
+  border-radius: var(--radius);
+  padding: 14px;
+}
+
+/* list page components.css */

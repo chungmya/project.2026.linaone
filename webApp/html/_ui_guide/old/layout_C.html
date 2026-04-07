@@ -1,0 +1,1480 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>라이나원ONE TMR</title>
+  <!--@include-->
+  <script type="text/javascript" src="/includes/head.js"></script>
+  <!-- <link rel="stylesheet" href="/assets/css/components/components.css"> -->
+  <link rel="stylesheet" href="/assets/css/layout_B.css">
+
+  <style>
+    /* ============================================================
+   VARIABLES
+    ============================================================ */
+    :root {
+      --c-primary: #162b20;
+      --c-primary-md: #2b5240;
+      --c-accent: #ff0000;
+      --c-accent-lt: #e8cfa0;
+      --c-white: #ffffff;
+      --c-bg: #faf9f6;
+      --c-bg-alt: #f2f0e8;
+      --c-bg-dark: #0e1e15;
+      --c-text: #1c1c1c;
+      --c-text-md: #555550;
+      --c-line: #ddd8cc;
+      --nav-w: 40rem;
+      --ease-out: cubic-bezier(.16, 1, .3, 1);
+    }
+
+    body {
+      min-height: 100vh;
+      font-family:
+        Pretendard,
+        -apple-system,
+        BlinkMacSystemFont,
+        'Segoe UI',
+        Roboto,
+        'Noto Sans KR',
+        sans-serif;
+      font-size: 1.6rem;
+      line-height: 1.5;
+      color: #4a5565;
+      background-color: #fff;
+      word-break: keep-all;
+    }
+
+    /* ============================================================
+   SIDE NAV (GNB)
+============================================================ */
+    .gnb {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: var(--nav-w);
+      height: 100vh;
+      z-index: 900;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 3.2rem 0 2.8rem 8rem;
+      background-color: rgba(255, 255, 255, .3);
+    }
+
+    /* 로고 */
+    .gnb__logo {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .8rem;
+      color: var(--c-accent);
+      margin-bottom: 4.8rem;
+      background: url("/assets/images/dummy/logo_mark.png") no-repeat;
+      background-size: contain;
+      display: block;
+      width: 24rem;
+      height: 2.8rem;
+    }
+
+    .gnb__logo:hover .gnb__logo-mark {
+      background: rgba(200, 169, 110, .15);
+    }
+
+    .gnb__logo:hover .gnb__logo-mark span {
+      transform: scale(1.3);
+    }
+
+    .gnb__logo-text {
+      font-size: .9rem;
+      font-weight: 700;
+      letter-spacing: .2em;
+    }
+
+    /* 메뉴 */
+    .gnb__menu {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .gnb__link {
+      display: block;
+      font-size: 1.0rem;
+      font-weight: 500;
+      letter-spacing: .14em;
+      color: #0e1e15;
+      padding: 1.8rem .6rem;
+      transition: color .3s;
+      position: relative;
+    }
+
+    .gnb__link::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      transform: translateX(-50%);
+      width: 1px;
+      height: 0;
+      background: var(--c-accent);
+      transition: height .35s;
+    }
+
+    .gnb__link:hover,
+    .gnb__link.is-active {
+      color: var(--c-accent);
+    }
+
+    .gnb__link.is-active::after {
+      height: 75%;
+    }
+
+    /* ── 섹션 인디케이터 : 세로 바 형태, nav 하단 ── */
+    .section-nav {
+      margin-top: 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .7rem;
+    }
+
+    .section-nav__bar {
+      display: block;
+      width: 2px;
+      height: 18px;
+      background: orange;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: background .3s, height .35s var(--ease-out);
+      position: relative;
+    }
+
+    /* 클릭 영역 확장 */
+    .section-nav__bar::before {
+      content: '';
+      position: absolute;
+      inset: -6px -9px;
+    }
+
+    .section-nav__bar.is-active {
+      height: 38px;
+      background: var(--c-accent);
+    }
+
+    .section-nav__bar:hover:not(.is-active) {
+      background: rgba(214, 123, 123, 0.55);
+    }
+
+    /* 언어 */
+    .gnb__lang {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .4rem;
+    }
+
+    .gnb__lang a {
+      font-size: .9rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      color: orange;
+      transition: color .3s;
+    }
+
+    .gnb__lang a:hover {
+      color: var(--c-accent);
+    }
+
+    .gnb__lang-div {
+      display: block;
+      width: 1px;
+      height: 12px;
+      background: orange;
+    }
+
+    /* ============================================================
+   MAIN WRAP
+============================================================ */
+    .main-wrap {
+      /* margin-left: var(--nav-w); */
+    }
+
+    /* ============================================================
+   SECTION BASE
+============================================================ */
+    .section {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .section+.section {
+      margin-top: 0;
+    }
+
+    .section.sec-about,
+    .section.sec-program,
+    .section.sec-gallery {
+      padding: 20rem 0 20rem 48.5rem;
+    }
+
+    @media screen and (max-width: 768px) {
+
+      .section.sec-about,
+      .section.sec-program,
+      .section.sec-gallery {
+        padding-left: 0;
+      }
+    }
+
+    /* ============================================================
+   공통 타이포
+============================================================ */
+    .sec-main-lg {
+      font-size: 6rem;
+      font-weight: 700;
+      line-height: 140%;
+    }
+
+    .sec-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 1.2rem;
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--c-accent);
+      margin-bottom: 2rem;
+    }
+
+    .sec-label::before {
+      content: '';
+      width: 2.4rem;
+      height: 1px;
+      background: currentColor;
+      flex-shrink: 0;
+    }
+
+    .sec-label--lt {
+      color: var(--c-accent-lt);
+    }
+
+    .sec-title {
+      font-size: clamp(3.2rem, 4.5vw, 5.6rem);
+      font-weight: 400;
+      line-height: 1.25;
+      margin-bottom: 2rem;
+      color: var(--c-text);
+    }
+
+    .sec-title strong {
+      font-weight: 600;
+    }
+
+    .sec-title em {
+      color: var(--c-accent);
+    }
+
+    .sec-title--inv {
+      color: var(--c-white);
+    }
+
+    .sec-desc {
+      font-size: 1.5rem;
+      color: var(--c-text-md);
+      line-height: 1.9;
+    }
+
+    .sec-desc--inv {
+      color: rgba(255, 255, 255, .55);
+    }
+
+    /* 버튼 */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      height: 5.2rem;
+      padding: 0 3.2rem;
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      transition: all .3s;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .btn--ghost-wh {
+      color: var(--c-white);
+      border-color: rgba(255, 255, 255, .5);
+    }
+
+    .btn--ghost-wh:hover {
+      background: var(--c-accent);
+      border-color: var(--c-accent);
+      color: var(--c-primary);
+    }
+
+    .btn--solid {
+      background: var(--c-primary);
+      color: var(--c-white);
+      border-color: var(--c-primary);
+    }
+
+    .btn--solid:hover {
+      background: var(--c-primary-md);
+      border-color: var(--c-primary-md);
+    }
+
+    .btn--outline {
+      color: var(--c-primary);
+      border-color: var(--c-primary);
+    }
+
+    .btn--outline:hover {
+      background: var(--c-primary);
+      color: var(--c-white);
+    }
+
+    @media screen and (max-width: 768px) {
+      .sec-main-lg {
+        font-size: 2.8rem;
+      }
+    }
+
+    /* ============================================================
+   SEC 01 · HERO — 풀 이미지 (슬라이드 없음)
+============================================================ */
+    .sec-hero {
+      display: flex;
+      align-items: center;
+    }
+
+    .hero__bg {
+      position: absolute;
+      inset: 0;
+      background: url("/assets/images/dummy/layout_C_sec01.jpg") no-repeat;
+      background-size: cover;
+      background-position: center;
+      transform: scale(1.06);
+      animation: heroZoom 12s ease-in-out infinite alternate;
+    }
+
+    @keyframes heroZoom {
+      from {
+        transform: scale(1.06);
+      }
+
+      to {
+        transform: scale(1.12);
+      }
+    }
+
+    .hero__dim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(100deg,
+          rgba(10, 26, 16, .84) 0%,
+          rgba(10, 26, 16, .5) 55%,
+          rgba(10, 26, 16, .15) 100%);
+    }
+
+    .hero__cont {
+      position: relative;
+      z-index: 1;
+      padding: 0 8rem 8rem 48.3rem;
+      max-width: 126rem;
+    }
+
+    .hero__eyebrow {
+      font-size: 2rem;
+      font-style: italic;
+      color: var(--c-accent);
+      letter-spacing: .06em;
+      margin-bottom: 2rem;
+      opacity: 0;
+      animation: fadeUp .9s .2s var(--ease-out) forwards;
+    }
+
+    .hero__title {
+      font-size: clamp(2.8rem, 4.1vw, 6rem);
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--c-primary);
+      margin-bottom: 2.8rem;
+      opacity: 0;
+      animation: fadeUp .9s .4s var(--ease-out) forwards;
+    }
+
+    .hero__title strong {
+      display: block;
+      font-weight: 700;
+      color: var(--c-accent);
+    }
+
+    .hero__desc {
+      font-size: 1.6rem;
+      color: #000;
+      line-height: 1.85;
+      margin-bottom: 4.8rem;
+      opacity: 0;
+      animation: fadeUp .9s .6s var(--ease-out) forwards;
+    }
+
+    .hero__actions {
+      display: flex;
+      gap: 1.6rem;
+      opacity: 0;
+      animation: fadeUp .9s .8s var(--ease-out) forwards;
+    }
+
+    /* 스크롤 힌트 */
+    .hero__scroll {
+      position: absolute;
+      bottom: 4rem;
+      right: 5.6rem;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .8rem;
+    }
+
+    .hero__scroll-line {
+      display: block;
+      width: 1px;
+      height: 6rem;
+      background: rgba(255, 255, 255, .3);
+      transform-origin: top;
+      animation: scrollDrop 2.2s ease-in-out infinite;
+    }
+
+    @keyframes scrollDrop {
+      0% {
+        transform: scaleY(0);
+        opacity: 1;
+      }
+
+      60% {
+        transform: scaleY(1);
+        opacity: 1;
+      }
+
+      100% {
+        transform: scaleY(1);
+        opacity: 0;
+      }
+    }
+
+    .hero__scroll-txt {
+      font-size: .95rem;
+      letter-spacing: .22em;
+      color: rgba(255, 255, 255, .32);
+      writing-mode: vertical-rl;
+    }
+
+    /* ============================================================
+   SEC 02 · ABOUT — 텍스트 + 이미지 패럴랙스 스크롤링
+============================================================ */
+    .sec-about {
+      position: relative;
+      height: 220vh;
+      padding-top: 20rem;
+      /* 기존 .section 규칙 유지 */
+      background: var(--c-bg);
+    }
+
+    .sec-about__sticky {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .sec-about .about__item {
+      position: absolute;
+      top: 20rem;
+      left: 48.5rem;
+      width: 100%;
+      max-width: 95.2rem;
+
+      opacity: 0;
+      visibility: hidden;
+      transform: translateX(-50%) translateY(6rem) scale(0.98);
+      transition:
+        opacity 0.6s ease,
+        visibility 0.6s ease,
+        transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
+    .sec-about .about__item.is-active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(0) scale(1);
+    }
+
+    .sec-about .about__item img {
+      display: block;
+      width: 100%;
+      height: auto;
+      /* 중요: 높이 다른 이미지 대응 */
+    }
+
+    .sec-about .about__img-list {
+      display: flex;
+      gap: 1.6rem;
+      flex: wrap;
+      ;
+    }
+
+    .sec-about .about__item .about-tit {
+      font-size: 6rem;
+      line-height: 1.3;
+      font-weight: 700;
+    }
+
+    .sec-about .about__img-list li {
+      max-width: 22.6rem;
+      width: 100%;
+      height: 34.3rem;
+    }
+
+
+    /* tablet */
+    @media (max-width: 1024px) {
+      .sec-about {
+        height: 190vh;
+        padding-top: 16rem;
+      }
+
+      .sec-about .about__item {
+        top: 16rem;
+        max-width: 72rem;
+      }
+    }
+
+    /* mobile */
+    @media (max-width: 768px) {
+      .sec-about {
+        height: 170vh;
+        padding-top: 12rem;
+      }
+
+      .sec-about__sticky {
+        height: 100svh;
+      }
+
+      .sec-about .about__item {
+        top: 12rem;
+        max-width: 95.2rem;
+        transform: translateX(-50%) translateY(3rem) scale(0.99);
+      }
+
+      .sec-about .about__item.is-active {
+        transform: translateX(-50%) translateY(0) scale(1);
+      }
+    }
+
+    /* ============================================================
+   SEC 03 · PROGRAM — 다크 배경 + 카드 그리드
+============================================================ */
+    .sec-program {
+      background: var(--c-bg-dark);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 7.2rem 8rem;
+    }
+
+    .sec-program::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 8% 88%, rgba(200, 169, 110, .1) 0%, transparent 48%),
+        radial-gradient(ellipse at 88% 12%, rgba(43, 82, 64, .35) 0%, transparent 52%);
+      pointer-events: none;
+    }
+
+    .program__head {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 5.6rem;
+    }
+
+    .program-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+    }
+
+    .program-card {
+      padding: 4rem 3.2rem;
+      border: 1px solid rgba(255, 255, 255, .08);
+      background: rgba(255, 255, 255, .03);
+      transition: background .4s, transform .4s var(--ease-out);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .program-card::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: var(--c-accent);
+      transition: width .5s var(--ease-out);
+    }
+
+    .program-card:hover {
+      background: rgba(255, 255, 255, .065);
+      transform: translateY(-6px);
+    }
+
+    .program-card:hover::after {
+      width: 100%;
+    }
+
+    .program-card__num {
+      font-size: 1.2rem;
+      color: var(--c-accent);
+      letter-spacing: .18em;
+      margin-bottom: 3.2rem;
+    }
+
+    .program-card__ico {
+      width: 4rem;
+      height: 4rem;
+      color: rgba(255, 255, 255, .5);
+      margin-bottom: 2.4rem;
+    }
+
+    .program-card__ico svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .program-card__title {
+      font-size: 2rem;
+      font-weight: 400;
+      color: var(--c-white);
+      line-height: 1.4;
+      margin-bottom: 1.4rem;
+    }
+
+    .program-card__desc {
+      font-size: 1.35rem;
+      color: rgba(255, 255, 255, .42);
+      line-height: 1.8;
+    }
+
+    /* ============================================================
+   SEC 04 · GALLERY — 텍스트 + 이미지 그리드
+============================================================ */
+    .sec-gallery {
+      display: flex;
+      background: var(--c-bg-alt);
+    }
+
+    .gallery__left {
+      flex: 0 0 40%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 8rem;
+    }
+
+    .gallery__right {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 4px;
+    }
+
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .gallery-item:first-child {
+      grid-row: span 2;
+    }
+
+    .gallery-item__img {
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+      transition: transform .7s var(--ease-out);
+    }
+
+    /* ★ placeholder 색상 — 실제 이미지로 교체 */
+    .gallery-item:nth-child(1) .gallery-item__img {
+      background: linear-gradient(160deg, #1a3828, #4a8c68);
+    }
+
+    .gallery-item:nth-child(2) .gallery-item__img {
+      background: linear-gradient(160deg, #8c6a2d, #c8a96e);
+    }
+
+    .gallery-item:nth-child(3) .gallery-item__img {
+      background: linear-gradient(160deg, #2d4a5c, #4a7a8c);
+    }
+
+    .gallery-item:nth-child(4) .gallery-item__img {
+      background: linear-gradient(160deg, #3d3d5c, #6a6a8c);
+    }
+
+    .gallery-item__dim {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0);
+      transition: background .4s;
+    }
+
+    .gallery-item__caption {
+      position: absolute;
+      left: 2.4rem;
+      bottom: 2.4rem;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity .4s, transform .4s;
+    }
+
+    .gallery-item__tag {
+      display: block;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: .16em;
+      color: var(--c-accent);
+      margin-bottom: .4rem;
+    }
+
+    .gallery-item__name {
+      font-size: 1.8rem;
+      color: var(--c-white);
+      line-height: 1.3;
+    }
+
+    .gallery-item:hover .gallery-item__img {
+      transform: scale(1.06);
+    }
+
+    .gallery-item:hover .gallery-item__dim {
+      background: rgba(0, 0, 0, .45);
+    }
+
+    .gallery-item:hover .gallery-item__caption {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .gallery__cta {
+      margin-top: 4rem;
+    }
+
+    /* ============================================================
+   SEC 05 · CONTACT + FOOTER
+============================================================ */
+    .sec-contact {
+      display: flex;
+      flex-direction: column;
+      background: var(--c-bg);
+    }
+
+    .contact__wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      padding: 7.2rem 8rem;
+      gap: 8rem;
+    }
+
+    .contact__info {
+      flex: 0 0 44%;
+    }
+
+    .contact__dl {
+      margin-top: 4.8rem;
+      border-top: 1px solid var(--c-line);
+    }
+
+    .contact__row {
+      display: flex;
+      gap: 2.4rem;
+      padding: 1.8rem 0;
+      border-bottom: 1px solid var(--c-line);
+      font-size: 1.4rem;
+    }
+
+    .contact__dt {
+      flex: 0 0 7.2rem;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--c-text-md);
+    }
+
+    .contact__dd a {
+      transition: color .3s;
+    }
+
+    .contact__dd a:hover {
+      color: var(--c-accent);
+    }
+
+    .contact__form {
+      flex: 1;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 2.8rem;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: .8rem;
+    }
+
+    .form-label {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--c-text-md);
+    }
+
+    .form-input,
+    .form-textarea {
+      width: 100%;
+      font-size: 1.5rem;
+      color: var(--c-text);
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--c-line);
+      padding: 1.2rem 0;
+      outline: none;
+      transition: border-color .3s;
+      resize: none;
+    }
+
+    .form-input::placeholder,
+    .form-textarea::placeholder {
+      color: rgba(0, 0, 0, .22);
+    }
+
+    .form-input:focus,
+    .form-textarea:focus {
+      border-bottom-color: var(--c-primary);
+    }
+
+    .site-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2rem 8rem;
+      border-top: 1px solid var(--c-line);
+    }
+
+    .site-footer__copy {
+      font-size: 1.2rem;
+      color: rgba(0, 0, 0, .32);
+    }
+
+    .site-footer__links {
+      display: flex;
+      gap: 2.4rem;
+    }
+
+    .site-footer__links a {
+      font-size: 1.2rem;
+      color: rgba(0, 0, 0, .38);
+      transition: color .3s;
+    }
+
+    .site-footer__links a:hover {
+      color: var(--c-primary);
+    }
+
+    /* ============================================================
+   SCROLL FADE ANIMATION
+============================================================ */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(28px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .js-fade {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity .75s var(--ease-out), transform .75s var(--ease-out);
+    }
+
+    .js-fade.is-shown {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .js-fade-d1 {
+      transition-delay: .1s;
+    }
+
+    .js-fade-d2 {
+      transition-delay: .22s;
+    }
+
+    .js-fade-d3 {
+      transition-delay: .34s;
+    }
+
+    .js-fade-d4 {
+      transition-delay: .46s;
+    }
+
+    /* Focus */
+    :focus-visible {
+      outline: 2px solid var(--c-accent);
+      outline-offset: 3px;
+    }
+
+    /* ============================================================
+   RESPONSIVE
+============================================================ */
+    @media (max-width: 1280px) {
+      .program-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .about__left,
+      .gallery__left {
+        padding: 6rem;
+      }
+
+      .contact__wrap {
+        padding: 6rem;
+        gap: 5.6rem;
+      }
+
+      .site-footer {
+        padding: 2rem 6rem;
+      }
+    }
+
+    @media (max-width: 1024px) {
+      :root {
+        --nav-w: 60px;
+      }
+
+      .hero__cont {
+        padding: 0 6rem;
+      }
+
+      .sec-program {
+        padding: 6rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      :root {
+        --nav-w: 0px;
+      }
+
+      .gnb {
+        width: 100%;
+        height: 5.6rem;
+        flex-direction: row;
+        top: auto;
+        bottom: 0;
+        padding: 0 2rem;
+        justify-content: space-between;
+        border-top: 1px solid rgba(255, 255, 255, .07);
+        border-right: none;
+      }
+
+      .gnb__menu {
+        flex-direction: row;
+        flex: none;
+      }
+
+      .gnb__link {
+        writing-mode: horizontal-tb;
+        font-size: .85rem;
+        padding: .8rem;
+      }
+
+      .gnb__link::after {
+        display: none;
+      }
+
+      .gnb__logo {
+        margin-bottom: 0;
+      }
+
+      .section-nav {
+        display: none;
+      }
+
+      .gnb__lang {
+        flex-direction: row;
+        margin-top: 0;
+      }
+
+      .gnb__lang-div {
+        width: 12px;
+        height: 1px;
+      }
+
+      .main-wrap {
+        margin-left: 0;
+        padding-bottom: 5.6rem;
+      }
+
+      .section {
+        height: auto;
+        min-height: 100vh;
+      }
+
+      .hero__cont {
+        padding: 6rem 2.4rem;
+      }
+
+      .hero__scroll {
+        display: none;
+      }
+
+      .sec-about {
+        flex-direction: column;
+      }
+
+      .about__left {
+        padding: 5.6rem 2.4rem;
+        flex: none;
+      }
+
+      .about__right {
+        height: 50vw;
+        flex: none;
+      }
+
+      .sec-program {
+        padding: 5.6rem 2.4rem;
+      }
+
+      .program-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .program__head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2.4rem;
+      }
+
+      .sec-gallery {
+        flex-direction: column;
+      }
+
+      .gallery__left {
+        padding: 5.6rem 2.4rem;
+        flex: none;
+      }
+
+      .gallery__right {
+        height: 80vw;
+      }
+
+      .contact__wrap {
+        flex-direction: column;
+        padding: 5.6rem 2.4rem;
+        gap: 4rem;
+      }
+
+      .contact__info {
+        flex: none;
+      }
+
+      .site-footer {
+        flex-direction: column;
+        gap: 1.2rem;
+        padding: 2rem 2.4rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- <a href="#contents" class="skip-nav">본문 바로가기</a> -->
+  <div class="wrap" id="wrap">
+    <nav class="gnb" id="gnb" role="navigation" aria-label="전체 메뉴">
+
+      <a class="gnb__logo" href="#sec-hero" aria-label="홈으로 이동">
+        <span class="gnb__logo-text blind" aria-hidden="true">라이나원</span>
+      </a>
+
+      <ul class="gnb__menu" role="list">
+        <li><a class="gnb__link" href="#sec-hero">라이나TMR</a></li>
+        <li><a class="gnb__link" href="#sec-about">지원사격</a></li>
+        <li><a class="gnb__link" href="#sec-program">TMR이야기</a></li>
+        <li><a class="gnb__link" href="#sec-gallery">지원방법</a></li>
+      </ul>
+
+      <!-- 섹션 인디케이터 — 세로 바 형태, GNB 하단 -->
+      <nav class="section-nav" id="sectionNav" aria-label="섹션 인디케이터">
+        <button class="section-nav__bar is-active" data-sec="sec-hero" type="button" aria-label="섹션 1로 이동"></button>
+        <button class="section-nav__bar" data-sec="sec-about" type="button" aria-label="섹션 2로 이동"></button>
+        <button class="section-nav__bar" data-sec="sec-program" type="button" aria-label="섹션 3로 이동"></button>
+        <button class="section-nav__bar" data-sec="sec-gallery" type="button" aria-label="섹션 4로 이동"></button>
+        <button class="section-nav__bar" data-sec="sec-contact" type="button" aria-label="섹션 5로 이동"></button>
+      </nav>
+
+      <div class="gnb__lang">
+        <a href="#" lang="ko">KR</a>
+        <span class="gnb__lang-div" aria-hidden="true"></span>
+        <a href="#" lang="en">EN</a>
+      </div>
+    </nav>
+
+    <main class="main-wrap" id="mainContent">
+      <!-- ======================================================
+               SEC 01 · HERO — 풀 이미지
+          ======================================================= -->
+      <section class="section sec-hero" id="sec-hero" aria-label="메인 히어로">
+        <div class="hero__bg" role="img" aria-label="메인 배경 이미지"></div>
+
+        <div class="hero__cont">
+          <p class="hero__eyebrow">Welcome to linaone</p>
+          <h1 class="hero__title">
+            경험이 없어도<br>
+            라이나에는 성공의 기회가<br> 열려 있습니다.
+          </h1>
+          <p class="hero__desc">
+            연령 성별 학력 상관 없이
+            누구나 시작할 수 있지만 아무나 성공할 수는 없는 TM 영업,
+            라이나에서 시작하면 다릅니다!
+          </p>
+          <div class="hero__actions">
+            <a class="btn btn--ghost-wh" href="#sec-about">브랜드 소개</a>
+            <a class="btn btn--ghost-wh" href="#sec-program">프로그램 보기</a>
+          </div>
+        </div>
+
+        <div class="hero__scroll" aria-hidden="true">
+          <span class="hero__scroll-line"></span>
+          <span class="hero__scroll-txt">Scroll</span>
+        </div>
+
+      </section>
+
+
+      <!-- ======================================================
+               SEC 02 패럴랙스 스크롤링
+          ======================================================= -->
+      <section class="section sec-about" id="sec-about" aria-label="브랜드 소개">
+        <div class="sec-about__sticky">
+          <div class="about__first about__item is-active">
+            <p class="about-tit">라이나 TMR은<br> 이렇게 하고 있어요</p>
+            <ul class="about__img-list" role="list">
+              <li><img src="/assets/images/dummy/sec-about-01_item_01.png" alt="브랜드 소개 이미지 1"></li>
+              <li><img src="/assets/images/dummy/sec-about-01_item_02.png" alt="브랜드 소개 이미지 1"></li>
+              <li><img src="/assets/images/dummy/sec-about-01_item_03.png" alt="브랜드 소개 이미지 1"></li>
+              <li><img src="/assets/images/dummy/sec-about-01_item_04.png" alt="브랜드 소개 이미지 1"></li>
+            </ul>
+          </div>
+          <div class="about__second about__item">
+            <p class="about-tit">하루 4시간,<br>
+              얼마나 벌 수 있을까?</p>
+            <img src="/assets/images/dummy/sec-about-02.png" alt="브랜드 소개 이미지 2">
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ======================================================
+               SEC 03 · PROGRAM — 다크 배경 + 4 카드
+          ======================================================= -->
+      <section class="section sec-program" id="sec-program" aria-label="프로그램">
+
+        <div class="program__head">
+          <div>
+            <p class="sec-label sec-label--lt js-fade">Programs</p>
+            <h2 class="sec-title sec-title--inv js-fade js-fade-d1">
+              특별한 경험을<br><em>직접 만나보세요</em>
+            </h2>
+          </div>
+          <a class="btn btn--ghost-wh js-fade js-fade-d2" href="#">전체 프로그램 →</a>
+        </div>
+
+        <ul class="program-grid" role="list">
+
+          <li class="program-card js-fade js-fade-d1" role="listitem">
+            <p class="program-card__num">01</p>
+            <div class="program-card__ico" aria-hidden="true">
+              <svg viewBox="0 0 40 40" fill="none">
+                <circle cx="20" cy="20" r="17" stroke="currentColor" stroke-width="1.2" />
+                <path d="M20 6c0 0-9 11-9 17a9 9 0 0018 0c0-6-9-17-9-17z" stroke="currentColor" stroke-width="1.2" />
+              </svg>
+            </div>
+            <h3 class="program-card__title">해녀 문화 체험</h3>
+            <p class="program-card__desc">전통 해녀 문화를 직접 체험하며 바다와 교감하는 특별한 시간을 경험하세요.</p>
+          </li>
+
+          <li class="program-card js-fade js-fade-d2" role="listitem">
+            <p class="program-card__num">02</p>
+            <div class="program-card__ico" aria-hidden="true">
+              <svg viewBox="0 0 40 40" fill="none">
+                <circle cx="20" cy="20" r="17" stroke="currentColor" stroke-width="1.2" />
+                <path d="M8 28L16 16l8 6 8-10" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+              </svg>
+            </div>
+            <h3 class="program-card__title">오름 트레킹</h3>
+            <p class="program-card__desc">화산 지형이 만들어낸 아름다운 오름을 따라 걸으며 자연의 신비를 탐험합니다.</p>
+          </li>
+
+          <li class="program-card js-fade js-fade-d3" role="listitem">
+            <p class="program-card__num">03</p>
+            <div class="program-card__ico" aria-hidden="true">
+              <svg viewBox="0 0 40 40" fill="none">
+                <circle cx="20" cy="20" r="17" stroke="currentColor" stroke-width="1.2" />
+                <path d="M12 28s2-7 8-7 8 7 8 7" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+                <circle cx="20" cy="15" r="3" stroke="currentColor" stroke-width="1.2" />
+              </svg>
+            </div>
+            <h3 class="program-card__title">로컬 푸드 투어</h3>
+            <p class="program-card__desc">지역 주민이 직접 재배한 신선한 식재료로 만든 전통 음식을 맛보는 특별한 경험.</p>
+          </li>
+
+          <li class="program-card js-fade js-fade-d4" role="listitem">
+            <p class="program-card__num">04</p>
+            <div class="program-card__ico" aria-hidden="true">
+              <svg viewBox="0 0 40 40" fill="none">
+                <circle cx="20" cy="20" r="17" stroke="currentColor" stroke-width="1.2" />
+                <rect x="12" y="12" width="16" height="16" rx="2" stroke="currentColor" stroke-width="1.2" />
+                <path d="M16 20l3 3 5-5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h3 class="program-card__title">워케이션 스테이</h3>
+            <p class="program-card__desc">자연 속에서 일하고 쉬는 새로운 라이프스타일, 워케이션 프로그램에 참여해보세요.</p>
+          </li>
+
+        </ul>
+
+      </section>
+
+
+      <!-- ======================================================
+               SEC 04 · GALLERY — 텍스트 + 이미지 그리드
+          ======================================================= -->
+      <section class="section sec-gallery" id="sec-gallery" aria-label="갤러리">
+
+        <div class="gallery__left">
+          <p class="sec-label js-fade">Gallery</p>
+          <h2 class="sec-title js-fade js-fade-d1">
+            아름다운<br><em>순간들</em>
+          </h2>
+          <p class="sec-desc js-fade js-fade-d2">
+            자연과 문화가 어우러진<br>
+            특별한 순간을 담았습니다.
+          </p>
+          <a class="btn btn--outline gallery__cta js-fade js-fade-d3" href="#">갤러리 전체보기</a>
+        </div>
+
+        <!-- 이미지 그리드 ★ 실제: .gallery-item__img { background-image: url(...) } -->
+        <div class="gallery__right" role="list">
+
+          <div class="gallery-item" role="listitem">
+            <div class="gallery-item__img" role="img" aria-label="바다와 오름의 조화"></div>
+            <div class="gallery-item__dim" aria-hidden="true"></div>
+            <div class="gallery-item__caption" aria-hidden="true">
+              <span class="gallery-item__tag">자연</span>
+              <p class="gallery-item__name">바다와 오름의 조화</p>
+            </div>
+          </div>
+
+          <div class="gallery-item" role="listitem">
+            <div class="gallery-item__img" role="img" aria-label="해녀삼춘의 숨비소리"></div>
+            <div class="gallery-item__dim" aria-hidden="true"></div>
+            <div class="gallery-item__caption" aria-hidden="true">
+              <span class="gallery-item__tag">문화</span>
+              <p class="gallery-item__name">해녀삼춘의 숨비소리</p>
+            </div>
+          </div>
+
+          <div class="gallery-item" role="listitem">
+            <div class="gallery-item__img" role="img" aria-label="사계절 아름다운 풍경"></div>
+            <div class="gallery-item__dim" aria-hidden="true"></div>
+            <div class="gallery-item__caption" aria-hidden="true">
+              <span class="gallery-item__tag">계절</span>
+              <p class="gallery-item__name">사계절 아름다운 풍경</p>
+            </div>
+          </div>
+
+          <div class="gallery-item" role="listitem">
+            <div class="gallery-item__img" role="img" aria-label="지역민과 함께하는 시간"></div>
+            <div class="gallery-item__dim" aria-hidden="true"></div>
+            <div class="gallery-item__caption" aria-hidden="true">
+              <span class="gallery-item__tag">체험</span>
+              <p class="gallery-item__name">지역민과 함께하는 시간</p>
+            </div>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- ======================================================
+                   SEC 05 · CONTACT + FOOTER
+              ======================================================= -->
+      <section class="section sec-contact" id="sec-contact" aria-label="문의">
+
+        <div class="contact__wrap">
+
+          <div class="contact__info">
+            <p class="sec-label js-fade">Contact Us</p>
+            <h2 class="sec-title js-fade js-fade-d1">
+              함께 시작하는<br><em>새로운 여정</em>
+            </h2>
+            <p class="sec-desc js-fade js-fade-d2">궁금한 점이 있으시면 언제든지 문의해 주세요.</p>
+
+            <dl class="contact__dl js-fade js-fade-d3">
+              <div class="contact__row">
+                <dt class="contact__dt">Address</dt>
+                <dd class="contact__dd">제주특별자치도 제주시 구좌읍 000로 000</dd>
+              </div>
+              <div class="contact__row">
+                <dt class="contact__dt">Tel</dt>
+                <dd class="contact__dd"><a href="tel:064-000-0000">064-000-0000</a></dd>
+              </div>
+              <div class="contact__row">
+                <dt class="contact__dt">Email</dt>
+                <dd class="contact__dd"><a href="mailto:info@brand.com">info@brand.com</a></dd>
+              </div>
+              <div class="contact__row">
+                <dt class="contact__dt">Hours</dt>
+                <dd class="contact__dd">평일 09:00 – 18:00</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="contact__form js-fade js-fade-d2">
+            <form class="contact-form" id="contactForm" novalidate aria-label="문의 양식">
+              <div class="form-field">
+                <label class="form-label" for="fName">이름</label>
+                <input class="form-input" type="text" id="fName" name="name" placeholder="이름을 입력해주세요"
+                  autocomplete="name" required>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="fEmail">이메일</label>
+                <input class="form-input" type="email" id="fEmail" name="email" placeholder="이메일을 입력해주세요"
+                  autocomplete="email" required>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="fTel">연락처</label>
+                <input class="form-input" type="tel" id="fTel" name="tel" placeholder="연락처를 입력해주세요" autocomplete="tel">
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="fMsg">문의 내용</label>
+                <textarea class="form-textarea" id="fMsg" name="message" placeholder="문의 내용을 입력해주세요" rows="4"
+                  required></textarea>
+              </div>
+              <button class="btn btn--solid" type="submit">문의하기</button>
+            </form>
+          </div>
+
+        </div>
+
+        <footer class="site-footer" role="contentinfo">
+          <small class="site-footer__copy">© 2025 Brand Name. All Rights Reserved.</small>
+          <ul class="site-footer__links" role="list">
+            <li><a href="#">개인정보처리방침</a></li>
+            <li><a href="#">이용약관</a></li>
+            <li><a href="#">사이트맵</a></li>
+          </ul>
+        </footer>
+
+      </section>
+    </main>
+
+  </div>
+
+  <!-- <script src="/assets/js/common.js"></script> -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      console.log('common loaded');
+
+      initAboutScrollSwap();
+    });
+
+    function initAboutScrollSwap() {
+      function initAboutScrollSwap() {
+        const aboutSection = document.getElementById('sec-about');
+
+        if (!aboutSection) return;
+
+        const firstItem = aboutSection.querySelector('.about__item--first');
+        const secondItem = aboutSection.querySelector('.about__item--second');
+
+        if (!firstItem || !secondItem) return;
+
+        function updateAboutSection() {
+          const rect = aboutSection.getBoundingClientRect();
+          const sectionHeight = aboutSection.offsetHeight;
+          const winH = window.innerHeight;
+
+          // 섹션이 화면 안에 없으면 계산 생략
+          if (rect.bottom <= 0 || rect.top >= winH) return;
+
+          // sec-about 내부에서의 진행률 계산
+          const maxScroll = sectionHeight - winH;
+          let progress = -rect.top / maxScroll;
+
+          progress = Math.max(0, Math.min(progress, 1));
+
+          // 0 ~ 0.5: 첫 번째
+          // 0.5 ~ 1: 두 번째
+          if (progress < 0.5) {
+            firstItem.classList.add('is-active');
+            secondItem.classList.remove('is-active');
+          } else {
+            firstItem.classList.remove('is-active');
+            secondItem.classList.add('is-active');
+          }
+        }
+
+        window.addEventListener('scroll', updateAboutSection, { passive: true });
+        window.addEventListener('resize', updateAboutSection);
+        updateAboutSection();
+      }
+
+      document.addEventListener('DOMContentLoaded', initAboutScrollSwap);
+    }
+  </script>
+</body>
+
+</html>

@@ -11,8 +11,6 @@ document.addEventListener('DOMContentLoaded', function () {
   initFloatingCta();
   initTermsAccordion();
   initAbTest();
-  initBackgroundGraphic();
-  initContentReveal();
 });
 
 // 현재 스크롤 위치 구하기
@@ -331,51 +329,76 @@ function initInputClear() {
   });
 }
 
-// ****floating button****
-// function initFloatingButton() {
-//   const floating = document.getElementById('floating-area');
-//   if (!floating) return;
-
-//   window.addEventListener('scroll', () => {
-//     const scrollY = window.scrollY;
-
-//     if (scrollY > 0) {
-//       floating.classList.add('is-show');
-//     } else {
-//       floating.classList.remove('is-show');
-//     }
-//   });
-// }
-
-// ****floating cta  scroll hidden****
+// ****floating cta ****
 function initFloatingCta() {
   const hero = document.querySelector('.hero');
   const heroCta = document.querySelector('.hero__cta');
   const floating = document.getElementById('floating-cta');
-  const scrollbtn = document.querySelector('.scroll-down');
+  const footer = document.querySelector('.footer');
+  const scrollBtn = document.querySelector('.scroll-down');
 
   if (!hero || !heroCta || !floating) return;
 
-  function toggleFloatingCta() {
-    const heroBottom = hero.getBoundingClientRect().bottom;
-    const triggerPoint = window.innerHeight * 0.6;
+  const SCROLL_SHRINK_OFFSET = 120; // floating 노출 후 추가로 얼마나 스크롤하면 축소할지
 
-    if (heroBottom <= triggerPoint) {
+  function toggleFloatingCta() {
+    const heroRect = hero.getBoundingClientRect();
+    const footerRect = footer ? footer.getBoundingClientRect() : null;
+
+    const heroBottom = heroRect.bottom;
+    const floatingHeight = floating.offsetHeight || 80;
+    const defaultBottom = window.innerWidth <= 767 ? 20 : 60;
+
+    /* 1) hero가 화면 아래로 완전히 벗어나면 floating 노출 */
+    const isHeroOut = heroBottom <= 0;
+
+    if (isHeroOut) {
       heroCta.classList.add('is-hidden');
       floating.classList.add('is-active');
-      scrollbtn.classList.add('is-hidden');
       floating.setAttribute('aria-hidden', 'false');
+      scrollBtn?.classList.add('is-hidden');
     } else {
       heroCta.classList.remove('is-hidden');
       floating.classList.remove('is-active');
+      floating.style.bottom = `${defaultBottom}px`;
       floating.setAttribute('aria-hidden', 'true');
-      scrollbtn.classList.remove('is-hidden');
+      scrollBtn?.classList.remove('is-hidden');
+      return;
+    }
+
+    /* 2) hero를 벗어난 뒤 조금 더 스크롤하면 축소 */
+    if (Math.abs(heroBottom) > SCROLL_SHRINK_OFFSET) {
+    } else {
+      floating.classList.remove('is-scroll');
+    }
+
+    /* 3) footer와 겹치지 않게 위로 밀기 */
+    if (footerRect) {
+      const overlap = window.innerHeight - footerRect.top + defaultBottom;
+
+      if (overlap > 0) {
+        floating.style.bottom = `${defaultBottom + overlap}px`;
+      } else {
+        floating.style.bottom = `${defaultBottom}px`;
+      }
+    }
+  }
+
+  let ticking = false;
+
+  function onScrollOrResize() {
+    if (!ticking) {
+      window.requestAnimationFrame(() => {
+        toggleFloatingCta();
+        ticking = false;
+      });
+      ticking = true;
     }
   }
 
   toggleFloatingCta();
-  window.addEventListener('scroll', toggleFloatingCta);
-  window.addEventListener('resize', toggleFloatingCta);
+  window.addEventListener('scroll', onScrollOrResize, { passive: true });
+  window.addEventListener('resize', onScrollOrResize);
 }
 
 // ****initTermsAccordion****
@@ -547,121 +570,3 @@ function initAbTest() {
 
   renderQuestion();
 }
-
-// ****initBackgroundGraphic****
-function initBackgroundGraphic() {
-  const bgGraphic = document.getElementById('bg-graphic');
-  const footerGraphic = document.getElementById('footer-graphic');
-  const footer = document.getElementById('footer');
-
-  if (!bgGraphic || !footerGraphic || !footer) return;
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          bgGraphic.classList.add('is-footer-visible');
-          footerGraphic.classList.add('is-visible');
-        } else {
-          bgGraphic.classList.remove('is-footer-visible');
-          footerGraphic.classList.remove('is-visible');
-        }
-      });
-    },
-    {
-      root: null,
-      threshold: 0.1,
-      rootMargin: '0px 0px 30% 0px',
-    }
-  );
-
-  observer.observe(footer);
-}
-
-// ****initContentReveal****
-function initContentReveal() {
-  const revealItems = document.querySelectorAll('.scroll-reveal');
-
-  if (!revealItems.length) return;
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-active');
-        } else {
-          entry.target.classList.remove('is-active');
-        }
-      });
-    },
-    {
-      root: null,
-      threshold: 0.15,
-      rootMargin: '0px 0px -10% 0px',
-    }
-  );
-
-  revealItems.forEach((item) => observer.observe(item));
-}
-
-// 헤더 배경색 변화용 스크롤 위치 반환 함수
-function initStickyHeader() {
-  const headerEl = document.querySelector('.header'); // 필요하면 클래스명 바꿔
-  const threshold = 80;
-
-  if (!headerEl) return;
-
-  function updateHeader() {
-    if (getScrollY() > threshold) {
-      headerEl.classList.add('is-scrolled');
-    } else {
-      headerEl.classList.remove('is-scrolled');
-    }
-  }
-
-  window.addEventListener('scroll', updateHeader, { passive: true });
-  updateHeader();
-}
-
-// contets위치 hero 흐리게 조정
-function initHeroFadeOnContentScroll() {
-  const heroContentEl = document.querySelector('.hero__content');
-  const contentEl = document.querySelector('.content');
-
-  if (!heroContentEl || !contentEl) return;
-
-  function updateHeroFade() {
-    const contentRect = contentEl.getBoundingClientRect();
-    const winH = window.innerHeight;
-
-    /*
-      content가 화면 아래에 있으면 progress = 0
-      content가 위로 올라와서 hero를 덮기 시작하면 progress 증가
-      content top이 화면 높이에서 0까지 오는 동안 0 ~ 1 계산
-    */
-    const start = winH * 0.8; // 화면 아래에서 시작
-    const end = winH * 0.3; // 화면 상단까지 올라오면 최대
-
-    let progress = (start - contentRect.top) / (start - end);
-
-    // 0 ~ 1로 제한
-    progress = Math.max(0, Math.min(progress, 1));
-
-    // hero 전체를 서서히 흐리게
-    // 1 → 0.2 정도까지 줄임
-    const opacity = 1 - progress * 1;
-    heroContentEl.style.opacity = opacity;
-  }
-
-  window.addEventListener('scroll', updateHeroFade, { passive: true });
-  window.addEventListener('resize', updateHeroFade);
-  updateHeroFade();
-}
-
-/* ------------------------------------------
- * 실행
- * ---------------------------------------- */
-document.addEventListener('DOMContentLoaded', function () {
-  initStickyHeader();
-  initHeroFadeOnContentScroll();
-});
