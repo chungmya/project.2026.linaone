@@ -225,10 +225,16 @@ function initMobileMenu() {
   const mobileMenu = document.querySelector('.mobile-menu');
   const mobileMenuClose = document.querySelector('.mobile-menu__close');
   const mobileMenuDim = document.querySelector('.mobile-menu__dim');
+  const mobileMenuPanel = document.querySelector('.mobile-menu__panel');
 
-  if (!menuBtn || !mobileMenu) return;
+  if (!menuBtn || !mobileMenu || !mobileMenuPanel) return;
+
+  let isAnimating = false;
 
   const openMenu = () => {
+    if (isAnimating) return;
+
+    mobileMenu.classList.remove('is-closing');
     mobileMenu.classList.add('is-open');
     menuBtn.setAttribute('aria-expanded', 'true');
     mobileMenu.setAttribute('aria-hidden', 'false');
@@ -236,11 +242,27 @@ function initMobileMenu() {
   };
 
   const closeMenu = () => {
-    mobileMenu.classList.remove('is-open');
+    if (isAnimating || !mobileMenu.classList.contains('is-open')) return;
+
+    isAnimating = true;
+    mobileMenu.classList.add('is-closing');
     menuBtn.setAttribute('aria-expanded', 'false');
-    mobileMenu.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
-    menuBtn.focus();
+
+    const handleTransitionEnd = (e) => {
+      if (e.target !== mobileMenuPanel) return;
+      if (e.propertyName !== 'transform') return;
+
+      mobileMenu.classList.remove('is-open');
+      mobileMenu.classList.remove('is-closing');
+      mobileMenu.setAttribute('aria-hidden', 'true');
+      menuBtn.focus();
+
+      isAnimating = false;
+      mobileMenuPanel.removeEventListener('transitionend', handleTransitionEnd);
+    };
+
+    mobileMenuPanel.addEventListener('transitionend', handleTransitionEnd);
   };
 
   menuBtn.addEventListener('click', openMenu);

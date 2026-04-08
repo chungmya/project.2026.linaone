@@ -28,6 +28,12 @@
   --color-text-success: #00a155;
   --color-text-danger: #e41913;
 
+  /* font */
+  --font-family-base:
+    'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  --font-family-point:
+    'Jalnan2', 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+
   /* Font Weight */
   --font-weight-medium: 500;
   --font-weight-extrabold: 700;
@@ -88,54 +94,13 @@ html {
 /* body base */
 body {
   min-height: 100vh;
-  font-family:
-    -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo',
-    'Pretendard Variable', Pretendard, Roboto, 'Noto Sans KR', 'Segoe UI',
-    'Malgun Gothic', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
-    sans-serif;
+  font-family: var(--font-family-base); /* pretendard*/
   font-size: 1.8rem;
   font-weight: 400;
   line-height: 1.5;
   word-break: keep-all;
   color: var(--color-text-body);
 }
-
-/* Pretendard Regular */
-@font-face {
-  font-family: 'Pretendard';
-  src: url('assets/fonts/Pretendard-Regular.woff2') format('woff2');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-/* Medium */
-@font-face {
-  font-family: 'Pretendard';
-  src: url('assets/fonts/Pretendard-Medium.woff2') format('woff2');
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-
-/* Bold */
-@font-face {
-  font-family: 'Pretendard';
-  src: url('assets/fonts/Pretendard-Bold.woff2') format('woff2');
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-
-/* ExtraBold */
-@font-face {
-  font-family: 'Pretendard';
-  src: url('assets/fonts/Pretendard-ExtraBold.woff2') format('woff2');
-  font-weight: 800;
-  font-style: normal;
-  font-display: swap;
-}
-
 /* 보더박스 */
 *,
 *::before,
@@ -200,10 +165,83 @@ a:focus {
   width: auto;
   height: auto;
 }
+.pc-only {
+  display: block;
+}
+.mo-only {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .mo-only {
+    display: block;
+  }
+}
+
+@media (max-width: 767px) {
+  .pc-only {
+    display: none;
+  }
+  .mo-only {
+    display: block;
+  }
+}
 
 /* =========================================================
 TYPOGRAPHY
 ========================================================= */
+/* Pretendard Regular */
+@font-face {
+  font-family: 'Pretendard';
+  src: url('assets/fonts/Pretendard/Pretendard-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Medium */
+@font-face {
+  font-family: 'Pretendard';
+  src: url('assets/fonts/Pretendard/Pretendard-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Bold */
+@font-face {
+  font-family: 'Pretendard';
+  src: url('assets/fonts/Pretendard/Pretendard-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ExtraBold */
+@font-face {
+  font-family: 'Pretendard';
+  src: url('assets/fonts/Pretendard/Pretendard-ExtraBold.woff2') format('woff2');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Jalnan2';
+  src:
+    url('/assets/fonts/Jalnan2/Jalnan2.otf') format('opentype'),
+    url('/assets/fonts/Jalnan2/Jalnan2TTF.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+.main__title,
+.section-head__title,
+.benefit-card__title {
+  font-family: 'Jalnan2', 'Pretendard', sans-serif;
+  font-weight: 400;
+}
+
 /* prettier-ignore */
 h1, h2, h3, h4, h5, h6 { font-weight: 400; }
 

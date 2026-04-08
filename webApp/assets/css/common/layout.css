@@ -48,11 +48,11 @@ floating-btn
 }
 
 /* 축소 상태 */
-.floating-cta.is-scroll .floating-cta__btn {
+/* .floating-cta.is-scroll .floating-cta__btn {
   width: 6rem;
   height: 6rem;
   border-radius: 50%;
-}
+} */
 
 .floating-cta__btn:hover {
   background: #256ef4;
@@ -61,6 +61,18 @@ floating-btn
 .floating-cta__btn:focus-visible {
   outline: 2px solid #256ef4;
   outline-offset: 4px;
+}
+
+@media screen and (max-width: 1200px) {
+}
+
+@media screen and (max-width: 768px) {
+  .floating-cta__btn {
+    max-width: 29.9rem;
+    width: 100%;
+    height: 7.2rem;
+    border-radius: 50%;
+  }
 }
 
 /* ========================================================= 
@@ -107,7 +119,7 @@ header
 }
 
 #header .logo a:focus-visible {
-  outline: 1px dotted #256ef4;
+  outline: 1px dotted #000;
   /* outline-offset: 1px; */
 }
 
@@ -124,93 +136,153 @@ header
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 5.4rem;
+  gap: 5.6rem;
   height: 100%;
 }
-
 #header .gnb-list a {
   display: flex;
   align-items: center;
-  height: 5.5rem;
-  padding: 1rem;
+  padding: 1rem 0 1.6rem;
   font-size: 2rem;
   color: #1e2124;
   text-decoration: none;
   position: relative;
+  font-family: var(--font-family-point);
+  transition: color 0.2s ease;
+}
+#header .gnb-list li:hover a {
+  color: var(--color-text-highlighted);
 }
 
-#header .gnb-list a::after {
+/* hover */
+#header .gnb-list a:hover {
+  color: var(--color-text-highlighted);
+}
+
+/* 키보드 포커스 */
+#header .gnb-list a:focus-visible {
+  color: var(--color-text-highlighted);
+  outline: 1px dotted #256ef4;
+  outline-offset: 3px;
+}
+
+#header .gnb-list a:focus-visible {
+  color: var(--color-text-highlighted);
+  outline: 1px dotted #256ef4;
+  outline-offset: 3px;
+}
+
+/* .active */
+#header .gnb-list a:active {
+  color: var(--color-text-highlighted);
+}
+#header .gnb-list .active > a {
+  color: var(--color-text-highlighted);
+}
+
+/* 점 표시: 현재 페이지 / 키보드 포커스 / 클릭 중 */
+#header .gnb-list .active > a::after {
   content: '';
   position: absolute;
+  left: 50%;
   bottom: 0;
-  left: 0;
-  width: 0;
-  height: 2px;
-  background: #000;
-  transition: width 0.25s ease;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  background-color: var(--color-text-highlighted);
+  transform: translateX(-50%);
 }
 
-#header .gnb-list a:hover::after,
-#header .gnb-list a:focus-visible::after {
-  width: 100%;
-}
-#header .gnb-list a:focus {
-  outline: 1px dotted #000;
-}
-#header .gnb .gnb-list a:focus-visible {
-  outline: 1px dotted #256ef4;
-  outline-offset: 1px;
-}
+/* =====================
+모바일 메뉴  
+=====================*/
 
-/* 모바일 메뉴 버튼 */
+/* 햄버거 아이콘 */
 #header .m_btn_menu {
   display: none;
   background: url(/assets/images/common/icon_menu.svg) no-repeat center /
     contain;
-  padding: 1rem;
-  width: 4rem;
-  height: 4rem;
-  background-size: 2rem;
+  width: 2.4rem;
+  height: 2.4rem;
+  background-size: 2.4rem;
   cursor: pointer;
 }
-
+.mobile-menu__head {
+  padding: 0 2rem;
+  height: 6.4rem;
+}
+.mobile-menu__logo {
+  background: url(/assets/images/common/mobile-menu_logo.png) no-repeat center /
+    contain;
+  width: 19.6rem;
+  height: 2.4rem;
+}
+/* 모바일 메뉴 */
 .mobile-menu {
   position: fixed;
   inset: 0;
   z-index: 1200;
   pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
 }
 .mobile-menu__dim {
-  position: fixed;
+  position: absolute;
+  background: rgba(0, 0, 0, 0.3);
+  transition: opacity 0.4s ease;
   inset: 0;
-  background: rgba(0, 0, 0, 0.45);
   opacity: 0;
   transition: opacity 0.4s ease;
 }
+
+/* 기본 열릴때 */
 .mobile-menu__panel {
   position: absolute;
   top: 0;
   right: 0;
   background: #fff;
-  padding: 1rem 1.6rem 3rem 1.6rem;
+  padding: 0 0 2rem 0;
   width: 100%;
   max-width: 60rem;
   height: 100vh;
-  /* box-shadow: -8px 0 20px rgba(0, 0, 0, 0.08); */
   overflow-y: auto;
 
   transform: translateX(100%);
-  transition: transform 0.3s ease;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
+
+/* 열림 싱태 */
 .mobile-menu.is-open {
   pointer-events: auto;
+  visibility: visible;
+  opacity: 1;
+  transition:
+    opacity 0.3s ease,
+    visibility 0s linear 0s;
 }
+
 .mobile-menu.is-open .mobile-menu__dim {
   opacity: 1;
 }
 .mobile-menu.is-open .mobile-menu__panel {
   transform: translateX(0);
 }
+
+/* 닫힐 때 */
+.mobile-menu.is-closing {
+  pointer-events: none;
+}
+.mobile-menu.is-closing {
+  pointer-events: none;
+}
+.mobile-menu.is-closing .mobile-menu__dim {
+  opacity: 0;
+}
+.mobile-menu.is-closing .mobile-menu__panel {
+  transform: translateX(100%);
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
 .mobile-menu__head {
   display: flex;
   align-items: center;
@@ -242,20 +314,51 @@ header
   height: 4rem;
   background-size: 2rem;
 }
-
-.mobile-gnb__list a {
+.mobile-gnb {
+  padding: 0.8rem 0 3.2rem 0;
+}
+.mobile-gnb__list li {
+  border-bottom: 1px solid #e2e8f0;
+}
+.mobile-gnb__list li a {
+  font-family: var(--font-family-point);
   display: block;
-  padding: 1.6rem 0;
-  font-size: 1.8rem;
+  padding: 2.4rem 3.2rem;
+  font-size: 2rem;
   font-weight: 700;
   color: #1e2124;
 }
 
-.mobile-gnb__list a:focus-visible,
-.mobile-menu__close:focus-visible,
-.btn-menu:focus-visible {
-  outline: 2px solid #256ef4;
-  outline-offset: 2px;
+/* 현재 페이지 */
+.mobile-gnb__list .active > a {
+  color: var(--color-text-highlighted);
+}
+
+/* 점 표시 */
+.mobile-gnb__list .active > a::after {
+  content: '';
+  display: inline-block;
+  width: 1.2rem;
+  height: 1.2rem;
+  margin-left: 1.2rem;
+  border-radius: 50%;
+  background-color: var(--color-text-highlighted);
+  flex: 0 0 auto;
+}
+
+/* 접근성 */
+.mobile-gnb__list a:focus {
+  outline: none;
+}
+
+.mobile-gnb__list a:focus-visible {
+  outline: 2px solid #000;
+  outline-offset: -2px;
+}
+
+/* 눌렀을 때 */
+.mobile-gnb__list a:active {
+  color: var(--color-text-highlighted);
 }
 
 @media screen {
@@ -267,7 +370,7 @@ header
 
   @media (max-width: 768px) {
     #header {
-      height: 6rem;
+      height: 6.8rem;
     }
 
     #header .header-inner {
@@ -276,6 +379,11 @@ header
 
     #header .logo {
       min-width: 3.2rem;
+      width: 3.2rem;
+      height: 3.2rem;
+    }
+    #header .logo a {
+      display: block;
       width: 3.2rem;
       height: 3.2rem;
     }
