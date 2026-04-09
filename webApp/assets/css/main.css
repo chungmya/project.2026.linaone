@@ -764,7 +764,6 @@ s .income-chart__label-top--highlight {
   display: block;
   margin-bottom: 1.6rem;
   font-size: 3rem;
-  font-weight: var(--font-weight-extrabold);
   line-height: 1.36;
   color: var(--color-text-title);
 }
