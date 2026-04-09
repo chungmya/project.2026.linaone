@@ -230,16 +230,8 @@ TYPOGRAPHY
   src:
     url('/assets/fonts/Jalnan2/Jalnan2.otf') format('opentype'),
     url('/assets/fonts/Jalnan2/Jalnan2TTF.ttf') format('truetype');
-  font-weight: 400;
   font-style: normal;
   font-display: swap;
-}
-
-.main__title,
-.section-head__title,
-.benefit-card__title {
-  font-family: 'Jalnan2', 'Pretendard', sans-serif;
-  font-weight: 400;
 }
 
 /* prettier-ignore */
