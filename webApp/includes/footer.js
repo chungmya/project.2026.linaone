@@ -1,9 +1,20 @@
 (function () {
   const str = `
-              <div class="footer-inner">
-        <div class="footer-left">
-          <div class="logo"><span class="blind">라이나원</span></div>
+                    <div class="footer-inner">
+        <div class="footer-top">
+          <div class="footer-logo"><span class="blind">라이나원</span></div>
+          <ul class="notice">
+            <li class="number">
 
+              <p><span>Tel.</span>1566-0865</p>
+            </li>
+            <li class="fax">
+
+              <p><span>Fax.</span>02-6363-9099</p>
+            </li>
+          </ul>
+        </div>
+        <div class="footer-middle">
           <div class="list_priv">
             <a href="#none" id="openPopup_1">개인정보처리방침</a>
             <a href="#none" id="openPopup_2">이메일무단수집거부</a>
@@ -12,7 +23,8 @@
             <a href="#none" id="openPopup_5">보험대리점등록증</a>
             <a href="#none" id="openPopup_6">부당/과장광고 신고센터</a>
           </div>
-
+        </div>
+        <div class="footer-bottom">
           <div class="list_corp">
             <ul>
               <li>서울특별시 종로구 삼봉로 48(청진동 188) 라이나타워</li>
@@ -26,14 +38,6 @@
             </ul>
             <p>© LINA One Co., Ltd. All Rights Reserved.</p>
           </div>
-        </div>
-
-        <div class="footer-right">
-          <div class="notice">
-            <p class="number">1566-0865</p>
-            <p class="time">평일 09:00 ~ 17:00 (토요일/공휴일 휴무)</p>
-          </div>
-
           <div class="family_site" data-dropdown>
             <button type="button" class="family_site__btn" aria-expanded="false" aria-controls="familySiteList">
               그룹사 바로가기

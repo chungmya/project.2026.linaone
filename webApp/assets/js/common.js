@@ -594,6 +594,10 @@ function initAbTest() {
   renderQuestion();
 }
 
+/* ========================================================================================
+애니메이션
+=========================================================================================== */
+
 /* 막대 그래프 스크롤 진입 애니메이션  */
 function graphBarAni() {
   const bars = document.querySelectorAll('.income-chart__bar');
@@ -616,3 +620,47 @@ function graphBarAni() {
 
   observer.observe(document.querySelector('.income-chart'));
 }
+
+//*** 애니메이션 *****
+function initScrollMotion() {
+  const motionEls = document.querySelectorAll('.motion');
+  const motionGroups = document.querySelectorAll('.motion-group.stagger');
+
+  if (!motionEls.length && !motionGroups.length) return;
+
+  const observerOptions = {
+    root: null,
+    rootMargin: '0px 0px -10% 0px',
+    threshold: 0.15,
+  };
+
+  const observer = new IntersectionObserver((entries, obs) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+
+      entry.target.classList.add('is-show');
+      obs.unobserve(entry.target);
+    });
+  }, observerOptions);
+
+  motionEls.forEach((el) => {
+    observer.observe(el);
+  });
+
+  motionGroups.forEach((group) => {
+    const items = group.querySelectorAll('.motion-item');
+
+    const groupObserver = new IntersectionObserver((entries, obs) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+
+        items.forEach((item) => item.classList.add('is-show'));
+        obs.unobserve(entry.target);
+      });
+    }, observerOptions);
+
+    groupObserver.observe(group);
+  });
+}
+
+document.addEventListener('DOMContentLoaded', initScrollMotion);

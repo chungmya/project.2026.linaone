@@ -403,4 +403,126 @@ td {
   padding: 14px;
 }
 
-/* list page components.css */
+/* =========================================================
+   motion
+========================================================= */
+:root {
+  --motion-duration: 1s;
+  --motion-duration-late: 2s;
+  --motion-duration-fast: 0.5s;
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-distance-sm: 2rem;
+  --motion-distance-md: 4rem;
+  --motion-distance-lg: 10rem;
+  --motion-scale-sm: 0.96;
+  --motion-delay-step: 0.12s;
+}
+
+/* 모션 공통 */
+.motion,
+.motion-item {
+  opacity: 0;
+  will-change: transform, opacity;
+  transition:
+    opacity var(--motion-duration) var(--motion-ease),
+    transform var(--motion-duration) var(--motion-ease);
+}
+
+.motion--late {
+  transition-duration: var(--motion-duration-late);
+}
+
+/* 등장 완료 */
+.motion.is-show,
+.motion-item.is-show {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* fade up */
+.fade-up {
+  transform: translate3d(0, var(--motion-distance-md), 0);
+}
+
+.fade-up--lg {
+  transform: translate3d(0, var(--motion-distance-lg), 0);
+}
+
+/* fade in */
+.fade-in {
+  transform: translate3d(0, 0, 0);
+}
+
+/* scale in */
+.scale-in {
+  transform: scale(var(--motion-scale-sm));
+}
+
+/* slide left */
+.slide-left {
+  transform: translate3d(var(--motion-distance-md), 0, 0);
+}
+
+/* slide right */
+.slide-right {
+  transform: translate3d(calc(var(--motion-distance-md) * -1), 0, 0);
+}
+
+/* 약하게 빠른 버전 */
+.motion--fast,
+.motion--fast.motion-item {
+  transition-duration: var(--motion-duration-fast);
+}
+
+/* delay 유틸 */
+.delay-1 {
+  transition-delay: 0.1s;
+}
+.delay-2 {
+  transition-delay: 0.2s;
+}
+.delay-3 {
+  transition-delay: 0.3s;
+}
+.delay-4 {
+  transition-delay: 0.4s;
+}
+.delay-5 {
+  transition-delay: 0.5s;
+}
+
+/* stagger 그룹 */
+.motion-group.stagger .motion-item:nth-child(1) {
+  transition-delay: calc(var(--motion-delay-step) * 0);
+}
+.motion-group.stagger .motion-item:nth-child(2) {
+  transition-delay: calc(var(--motion-delay-step) * 1);
+}
+.motion-group.stagger .motion-item:nth-child(3) {
+  transition-delay: calc(var(--motion-delay-step) * 2);
+}
+.motion-group.stagger .motion-item:nth-child(4) {
+  transition-delay: calc(var(--motion-delay-step) * 3);
+}
+.motion-group.stagger .motion-item:nth-child(5) {
+  transition-delay: calc(var(--motion-delay-step) * 4);
+}
+.motion-group.stagger .motion-item:nth-child(6) {
+  transition-delay: calc(var(--motion-delay-step) * 5);
+}
+.motion-group.stagger .motion-item:nth-child(7) {
+  transition-delay: calc(var(--motion-delay-step) * 6);
+}
+.motion-group.stagger .motion-item:nth-child(8) {
+  transition-delay: calc(var(--motion-delay-step) * 7);
+}
+
+/* 접근성 - 모션 최소화 */
+@media (prefers-reduced-motion: reduce) {
+  .motion,
+  .motion-item {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
