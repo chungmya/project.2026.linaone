@@ -352,6 +352,26 @@ function initInputClear() {
   });
 }
 
+// *** select completed ***
+function selectComplete() {
+  const selects = document.querySelectorAll('select');
+
+  selects.forEach((sel) => {
+    // 초기 상태 체크
+    if (sel.value) {
+      sel.classList.add('is-selected');
+    }
+
+    sel.addEventListener('change', () => {
+      if (sel.value) {
+        sel.classList.add('is-selected');
+      } else {
+        sel.classList.remove('is-selected');
+      }
+    });
+  });
+}
+
 // ****floating cta ****
 function initFloatingCta() {
   const hero = document.querySelector('.hero');

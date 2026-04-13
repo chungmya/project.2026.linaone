@@ -327,6 +327,7 @@
   padding: 0 2rem;
 }
 .section--align {
+  text-align: center;
 }
 .section + .section {
   margin-top: 16rem;

@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>라이나원ONE TMR</title>
+  <!--@include-->
+  <script type="text/javascript" src="/includes/head.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      POPUP.modal.open({ id: 'typeTest_modal' })
+    });
+  </script>
+</head>
+
+<body>
+  <a href="#contents" class="skip-nav">본문 바로가기</a>
+  <div class="wrap" id="wrap">
+    <header id="header">
+      <!-- @include -->
+      <script type="text/javascript" src="/includes/header.js"></script>
+    </header>
+
+    <body>
+      <div class="wrap" id="wrap">
+        <header id="header">
+          <!-- @include -->
+          <script type="text/javascript" src="/includes/header.js"></script>
+        </header>
+        <main id="main" class="page-main">
+          <div id="contents" class="page-content">
+            <div class="page-content__inner">
+              <section class="section section--align">
+                <h3 class="blind">상담 신청</h3>
+                <button class="btn lg" type="button" onclick="POPUP.modal.open({id:'apply_Modal'})">신청하기</button>
+              </section>
+            </div>
+          </div>
+
+          <!-- modal -->
+          <div class="modal is-open" data-modal>
+            <div class="modal-dim" data-modal-dim></div>
+            <div class="modal-wrap" id="apply_Modal" role="dialog" aria-modal="true" aria-labelledby="SampleModal_title"
+              aria-describedby="SampleModal_desc">
+
+              <div class="modal-dialog">
+                <div class="modal-content">
+
+                  <div class="modal-header">
+                    <h1 class="modal-title" id="apply_Modal_title">상담 신청</h1>
+                  </div>
+
+                  <div class="modal-body">
+                    <div class="modal-body-wrap">
+                      <div class="form-list">
+                        <p class="form-tit"><strong class="essential">이름</strong></p>
+                        <div class="form-input clear">
+                          <input type="text" placeholder="이름을 입력해 주세요" />
+                          <button type="button" class="btn-clear" aria-label="입력값 삭제"></button>
+                        </div>
+                      </div>
+                      <div class="form-list">
+                        <p class="form-tit"><strong class="essential">연락처</strong></p>
+                        <div class="form-input form-hp">
+                          <input type="text" placeholder="‘-’ 없이 입력" inputmode="numeric"
+                            oninput="this.value=this.value.replace(/[^0-9]/g,'')" />
+                        </div>
+                      </div>
+                      <div class="form-list">
+                        <p class="form-tit"><strong class="essential">성별</strong></p>
+                        <div class="form-input">
+                          <div class="group-check square">
+                            <input type="radio" name="opt" id="opt01" checked>
+                            <label for="opt01">여자</label>
+                          </div>
+                          <div class="group-check square">
+                            <input type="radio" name="opt" id="opt02">
+                            <label for="opt02">남자</label>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="form-list">
+                        <p class="form-tit"><strong class="essential">연령대</strong></p>
+                        <div class="form-input">
+                          <select aria-label="연령대">
+                            <option value="">선택</option>
+                            <option value="20대" selected>20대</option>
+                            <option value="30대">30대</option>
+                            <option value="40대">40대</option>
+                            <option value="50대">50대</option>
+                            <option value="60대 이상">60대 이상</option>
+                          </select>
+                        </div>
+                      </div>
+                      <div class="form-list">
+                        <p class="form-tit"><strong class="essential">희망 근무 지역</strong></p>
+                        <div class="form-input form-area">
+                          <select class="sm" aria-label="거주지역">
+                            <option>시/도</option>
+                            <option>서울</option>
+                            <option>부산</option>
+                            <option>대구</option>
+                            <option>인천</option>
+                            <option>광주</option>
+                          </select>
+                          <select class="sm" aria-label="시/군/구">
+                            <option>시/군/구</option>
+                          </select>
+                        </div>
+                      </div>
+
+                      <div class="form-list">
+                        <p class="form-tit"><strong>추천인 연락처</strong></p>
+                        <div class="form-input form-hp">
+                          <input type="text" placeholder="‘-’ 없이 입력" inputmode="numeric"
+                            oninput="this.value=this.value.replace(/[^0-9]/g,'')" />
+                        </div>
+                      </div>
+                      <div class="terms-check-item">
+                        <div class="terms-check-head">
+                          <div class="chk">
+                            <input type="checkbox" id="chk-apply" name="chk-apply" />
+                            <label for="chk-apply"></label>
+                          </div>
+                          <div class="privacyChk">
+                            <p>(필수) 개인(신용)정보 처리 동의</p>
+                            <button type="button" class="terms-toggle" aria-expanded="false"
+                              aria-controls="terms-panel-1">
+                              <span class="blind">개인정보 처리 동의 내용 펼치기</span>
+                              <span class="icon-arrow" aria-hidden="true"></span>
+                            </button>
+                          </div>
+                        </div>
+                        <div class="terms-accordion-collapse" id="terms-panel-1" hidden>
+                          <div class="terms-accordion-body">
+                            <ul>
+                              <li>
+                                <div class="accordion-text-title">1. 수집·이용목적</div>
+                                <div class="accordion-text-title-sub">
+                                  ① 수집한 개인정보를 바탕으로 모집 지원자에 대한 <br>
+                                  지원 문의 관련 답변
+                                </div>
+                                <div class="accordion-text-title-sub">
+                                  ② 지원자의 교육 입소에 대한 안내사항 및 기타 <br>
+                                  고지사항의 전달 등을 위함
+                                </div>
+                              </li>
+                            </ul>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="modal-footer">
+                    <div class="btn-area">
+                      <div>
+                        <button type="button" class="btn full"
+                          onclick="POPUP.modal.close({id:'apply_Modal'}); location.href='/'">
+                          <span>나도 지원하기</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                  <button type="button" class="modal-close" onclick="POPUP.modal.close({id:'apply_Modal'})"><span
+                      class="blind">닫기</span></button>
+                  <!-- <button type="button" class="modal-close" onclick="POPUP.modal.close({id:'confiremModal'})"><span
+                              class="blind">닫기</span></button> -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </main>
+        <footer id="footer" class="footer">
+          <!-- @include -->
+          <script type="text/javascript" src="/includes/footer.js"></script>
+        </footer>
+      </div>
+
+      <script src="/assets/js/common.js"></script>
+    </body>
+    </main>
+    <footer id="footer" class="footer">
+      <!-- @include -->
+      <script type="text/javascript" src="/includes/footer.js"></script>
+    </footer>
+  </div>
+
+  <script src="/assets/js/common.js"></script>
+</body>
+
+</html>

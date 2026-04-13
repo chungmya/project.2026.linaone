@@ -11,6 +11,7 @@
   --color-bg-gradient-start: #e3ecff;
   --color-bg-gradient-end: #edf0f6;
   --color-bg-topNavi: rgba(227, 236, 255, 0.9);
+  --color-surface-secondary: #150f96;
 
   /* surface */
   --color-surface-card-white: #e3ecff;
@@ -27,6 +28,7 @@
   --color-text-warning: #ffb617;
   --color-text-success: #00a155;
   --color-text-danger: #e41913;
+  --color-icon-point: #ff0198;
 
   /* font */
   --font-family-base:
@@ -74,8 +76,10 @@
   --p-mo: 1.6rem;
   --font-size-h3-pc: 2.8rem;
   --font-size-h3-mo: 2rem;
-  --font-size-h3-pc: 2.4rem;
-  --font-size-h3-mo: 1.6rem;
+  --font-size-h4-pc: 2.6rem;
+  --font-size-h4-mo: 1.8rem;
+  --font-size-h5-pc: 2.4rem;
+  --font-size-h5-mo: 1.8rem;
 
   /* shadow */
   --color-shadow-20: rgb(227, 236, 255);
@@ -314,93 +318,6 @@ th,
 td {
   text-align: left;
   vertical-align: middle;
-}
-
-/* =========================================================
-   modal, popup
-========================================================= */
-
-/* popup page */
-.modal {
-  position: fixed;
-  inset: 0;
-  display: none;
-}
-
-.modal.is-open {
-  display: block;
-}
-
-.modal__dim {
-  position: absolute;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.5);
-}
-
-.modal__panel {
-  position: relative;
-  width: min(92vw, 520px);
-  margin: 10vh auto 0;
-  background: #fff;
-  border-radius: var(--radius);
-  padding: 16px;
-}
-
-@media (min-width: 768px) {
-  .modal__panel {
-    padding: 24px;
-  }
-}
-
-/* tab page components.css */
-.tabs__list {
-  display: flex;
-  gap: 8px;
-  overflow-x: auto;
-}
-
-.tabs__btn {
-  white-space: nowrap;
-  padding: 10px 12px;
-  border: 1px solid #ddd;
-  border-radius: 999px;
-}
-
-.tabs__btn.is-active {
-  border-color: #000;
-}
-
-.tabs__panel {
-  display: none;
-  padding-top: 16px;
-}
-
-.tabs__panel.is-active {
-  display: block;
-}
-
-/* list page components.css */
-.filterbar {
-  display: grid;
-  gap: 12px;
-}
-
-@media (min-width: 768px) {
-  .filterbar {
-    grid-template-columns: 1fr auto;
-    align-items: end;
-  }
-}
-
-.list {
-  display: grid;
-  gap: 12px;
-}
-
-.list-item {
-  border: 1px solid #eee;
-  border-radius: var(--radius);
-  padding: 14px;
 }
 
 /* =========================================================
