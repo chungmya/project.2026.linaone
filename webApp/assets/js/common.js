@@ -1,7 +1,7 @@
 // common JS
+
 document.addEventListener('DOMContentLoaded', function () {
   console.log('common loaded');
-
   initAccordion();
   initTabs();
   initMobileMenu();
@@ -12,6 +12,9 @@ document.addEventListener('DOMContentLoaded', function () {
   initTermsAccordion();
   initAbTest();
   graphBarAni();
+  selectComplete();
+  initScrollMotion();
+  toggleModal();
 });
 
 // 현재 스크롤 위치 구하기
@@ -354,23 +357,23 @@ function initInputClear() {
 
 // *** select completed ***
 function selectComplete() {
-  const selects = document.querySelectorAll('select');
+  const selects = document.querySelectorAll('.select-box');
 
   selects.forEach((sel) => {
-    // 초기 상태 체크
-    if (sel.value) {
-      sel.classList.add('is-selected');
-    }
-
-    sel.addEventListener('change', () => {
+    const updateState = () => {
       if (sel.value) {
         sel.classList.add('is-selected');
       } else {
         sel.classList.remove('is-selected');
       }
-    });
+    };
+
+    updateState();
+    sel.addEventListener('change', updateState);
   });
 }
+
+document.addEventListener('DOMContentLoaded', selectComplete);
 
 // ****floating cta ****
 function initFloatingCta() {
@@ -444,58 +447,47 @@ function initFloatingCta() {
   window.addEventListener('resize', onScrollOrResize);
 }
 
-// ****initTermsAccordion****
+// ****initTermsAccordion 약관 동의****
 function initTermsAccordion() {
-  const items = document.querySelectorAll('.terms-check-item');
+  const toggleButtons = document.querySelectorAll('.terms-toggle');
 
-  items.forEach((item) => {
-    const head = item.querySelector('.terms-check-head');
-    const toggleBtn = item.querySelector('.terms-toggle');
-    const checkbox = item.querySelector('input[type="checkbox"]');
-    const label = item.querySelector('label');
-    const panelId = toggleBtn?.getAttribute('aria-controls');
-    const panel = panelId ? document.getElementById(panelId) : null;
+  toggleButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const isExpanded = button.getAttribute('aria-expanded') === 'true';
+      const panelId = button.getAttribute('aria-controls');
+      const panel = document.getElementById(panelId);
 
-    if (!head || !toggleBtn || !panel) return;
-
-    function openAccordion() {
-      item.classList.add('is-open');
-      toggleBtn.classList.add('is-open');
-      toggleBtn.setAttribute('aria-expanded', 'true');
-      panel.hidden = false;
-    }
-
-    function closeAccordion() {
-      item.classList.remove('is-open');
-      toggleBtn.classList.remove('is-open');
-      toggleBtn.setAttribute('aria-expanded', 'false');
-      panel.hidden = true;
-    }
-
-    function toggleAccordion() {
-      const isExpanded = toggleBtn.getAttribute('aria-expanded') === 'true';
-      if (isExpanded) closeAccordion();
-      else openAccordion();
-    }
-
-    // 화살표 버튼 클릭
-    toggleBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      toggleAccordion();
-    });
-
-    // 헤더 전체 클릭
-    head.addEventListener('click', (e) => {
-      const isCheckbox = checkbox && checkbox.contains(e.target);
-      const isLabel = label && label.contains(e.target);
-      const isButton = toggleBtn.contains(e.target);
-
-      // 체크박스/라벨/버튼은 각자 동작하게 두기
-      if (isCheckbox || isLabel || isButton) return;
-
-      toggleAccordion();
+      button.setAttribute('aria-expanded', isExpanded ? 'false' : 'true');
+      panel.hidden = isExpanded;
     });
   });
+}
+
+// modal 바닥 페이지 스크롤 막기
+function toggleModal(modal, isOpen) {
+  if (isOpen) {
+    scrollY = window.scrollY;
+
+    document.body.classList.add('modal-open');
+    document.documentElement.classList.add('modal-open');
+
+    document.body.style.position = 'fixed';
+    document.body.style.top = `-${scrollY}px`;
+    document.body.style.width = '100%';
+
+    modal.classList.add('is-open');
+  } else {
+    document.body.classList.remove('modal-open');
+    document.documentElement.classList.remove('modal-open');
+
+    document.body.style.position = '';
+    document.body.style.top = '';
+    document.body.style.width = '';
+
+    window.scrollTo(0, scrollY);
+
+    modal.classList.remove('is-open');
+  }
 }
 
 // ****ab test page****
@@ -682,5 +674,3 @@ function initScrollMotion() {
     groupObserver.observe(group);
   });
 }
-
-document.addEventListener('DOMContentLoaded', initScrollMotion);

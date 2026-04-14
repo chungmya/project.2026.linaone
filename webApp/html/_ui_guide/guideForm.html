@@ -113,15 +113,13 @@
                   <table class="table">
                     <colgroup>
                       <col width="20%" />
-                      <col width="26.5%" />
-                      <col width="26.5%" />
-                      <col width="27%" />
+                      <col width="auto" />
+                      <col width="40%" />
                     </colgroup>
                     <thead>
                       <tr>
                         <th scope="col" class="border-right">구분</th>
                         <th scope="col">input</th>
-                        <th scope="col">textarea</th>
                         <th scope="col">select</th>
                       </tr>
                     </thead>
@@ -131,19 +129,16 @@
                         <td>
                           <p class="form-tit"><strong class="essential">이름</strong></p>
                           <div class="form-input clear"><input type="text" placeholder="이름을 입력해 주세요" /></div>
-
                         </td>
                         <td>
-                          <textarea placeholder="내용 입력"></textarea>
-
-                        </td>
-                        <td>
-                          <select>
-                            <option>선택</option>
-                            <option>선택1</option>
-                            <option>선택2</option>
-                            <option>선택3</option>
-                          </select>
+                          <div class="select-box">
+                            <select>
+                              <option>선택</option>
+                              <option>선택1</option>
+                              <option>선택2</option>
+                              <option>선택3</option>
+                            </select>
+                          </div>
                         </td>
                       </tr>
                       <tr>
@@ -151,19 +146,16 @@
                         <td>
                           <p class="form-tit"><strong class="essential">이름</strong></p>
                           <input type="text" placeholder="텍스트" value="텍스트" />
-
                         </td>
                         <td>
-                          <textarea placeholder="내용 입력">내용 입력</textarea>
-
-                        </td>
-                        <td>
-                          <select>
-                            <option>선택</option>
-                            <option>선택1</option>
-                            <option>선택2</option>
-                            <option>선택3</option>
-                          </select>
+                          <div class="select-box">
+                            <select>
+                              <option>선택</option>
+                              <option>선택1</option>
+                              <option>선택2</option>
+                              <option>선택3</option>
+                            </select>
+                          </div>
                         </td>
                       </tr>
                       <tr>
@@ -175,30 +167,24 @@
 
                         </td>
                         <td>
-                          <div class="form-textarea focused">
-                            <textarea placeholder="내용 입력"></textarea>
-                            <p class="msg-box success"><span>메세지를 입력해 주세요.</span></p>
+                          <div class="select-box">
+                            <select class="focused">
+                              <option>선택</option>
+                            </select>
                           </div>
-                        </td>
-                        <td>
-                          <select class="focused">
-                            <option>선택</option>
-                          </select>
                         </td>
                       </tr>
                       <tr>
                         <th scope="row" class="border-right">Disabled</th>
                         <td>
                           <input type="text" value="텍스트" disabled />
-
                         </td>
                         <td>
-                          <textarea placeholder="내용 입력" disabled></textarea>
-                        </td>
-                        <td>
-                          <select disabled>
-                            <option>선택</option>
-                          </select>
+                          <div class="select-box">
+                            <select disabled>
+                              <option>선택</option>
+                            </select>
+                          </div>
                         </td>
                       </tr>
                       <tr>
@@ -208,13 +194,11 @@
                           <p class="msg-box error"><span>에러메세지</span></p>
                         </td>
                         <td>
-                          <textarea placeholder="내용 입력" class="error">내용 입력</textarea>
-                          <p class="msg-box error"><span>에러메세지</span></p>
-                        </td>
-                        <td>
-                          <select class="error">
-                            <option>선택</option>
-                          </select>
+                          <div class="select-box">
+                            <select class="error">
+                              <option>선택</option>
+                            </select>
+                          </div>
                           <p class="msg-box error"><span>에러메세지</span></p>
                         </td>
                       </tr>
@@ -254,14 +238,16 @@
                         <td>
                           <div class="form-list">
                             <p class="form-tit"><strong class="essential">연락처</strong></p>
-                            <div class="form-input form-hp">
-                              <select class="sm" aria-label="전화번호 앞자리">
-                                <option>010</option>
-                                <option>011</option>
-                                <option>016</option>
-                                <option>017</option>
-                                <option>018</option>
-                              </select>
+                            <div class="form-input form-hp ">
+                              <div class="select-box">
+                                <select class="sm" aria-label="전화번호 앞자리">
+                                  <option>010</option>
+                                  <option>011</option>
+                                  <option>016</option>
+                                  <option>017</option>
+                                  <option>018</option>
+                                </select>
+                              </div>
                               <span>-</span>
                               <div class="form-input">
                                 <input type="tel" placeholder="0000" aria-label="전화번호 중간자리" class="sm" />

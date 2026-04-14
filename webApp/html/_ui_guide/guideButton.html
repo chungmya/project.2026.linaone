@@ -8,7 +8,6 @@
 
   <!--@include-->
   <script src="/includes/head.js"></script>
-  <!-- <link rel="stylesheet" href="/assets/css/components/components.css"> -->
 </head>
 
 <body>
@@ -118,43 +117,7 @@
                       </td>
                     </tr>
 
-                    <tr>
-                      <th scope="row">.outline</th>
-                      <td>
-                        <button type="button" class="btn outline"><span>버튼</span></button>
-                      </td>
-                      <td>
-                        <button type="button" class="btn outline hover"><span>버튼</span></button>
-                      </td>
-                      <td>
-                        <button type="button" class="btn outline active"><span>버튼</span></button>
-                      </td>
-                      <td>
-                        <button type="button" class="btn outline" disabled><span>버튼</span></button>
-                      </td>
-                      <td>
-                        <button type="button" class="btn outline focus"><span>버튼</span></button>
-                      </td>
-                    </tr>
 
-                    <tr>
-                      <th scope="row">.gryaFill<br />(checkbox style)</th>
-                      <td>
-                        <button type="button" class="btn gray"><span>버튼</span></button>
-                      </td>
-                      <td>
-                        <button type="button" class="btn gray hover"><span>버튼</span></button>
-                      </td>
-                      <td>
-                        <button type="button" class="btn gray active"><span>버튼</span></button>
-                      </td>
-                      <td>
-                        <button type="button" class="btn blgrayack" disabled><span>버튼</span></button>
-                      </td>
-                      <td>
-                        <button type="button" class="btn gray focus"><span>버튼</span></button>
-                      </td>
-                    </tr>
                   </tbody>
                 </table>
               </div>
@@ -171,51 +134,41 @@
                   <thead>
                     <tr>
                       <th scope="col">구분</th>
-                      <th scope="col">.lg (H48)</th>
-                      <th scope="col">default / .md (H40)</th>
-                      <th scope="col">.sm (H32)</th>
-                      <th scope="col">full(H55)</th>
+                      <th scope="col">default</th>
+                      <th scope="col">single</th>
                     </tr>
                   </thead>
                   <tbody>
                     <tr>
                       <th scope="row">default(primary)</th>
                       <td>
-                        <button type="button" class="btn lg"><span>버튼</span></button>
+                        <button type="button" class="btn"><span>버튼</span></button>
                       </td>
                       <td>
-                        <button type="button" class="btn md"><span>버튼</span></button>
+                        <div class="btn-area">
+                          <button type="button" class="btn-single"><span>버튼</span></button>
+                        </div>
                       </td>
-                      <td>
-                        <button type="button" class="btn sm"><span>버튼</span></button>
-                      </td>
-                      <td><button type="button" class="btn full"><span>버튼</span></button></td>
                     </tr>
                     <tr>
                       <th scope="row">.secondary</th>
                       <td>
-                        <button type="button" class="btn secondary lg"><span>버튼</span></button>
-                      </td>
-                      <td>
                         <button type="button" class="btn secondary"><span>버튼</span></button>
                       </td>
                       <td>
-                        <button type="button" class="btn secondary sm"><span>버튼</span></button>
+                        <div class="btn-area">
+                          <button type="button" class="btn secondary btn-single"><span>버튼</span></button>
+                        </div>
                       </td>
-                      <td><button type="button" class="btn secondary full"><span>버튼</span></button></td>
                     </tr>
                     <tr>
-                      <th scope="row">.outline</th>
-                      <td>
-                        <button type="button" class="btn outline lg"><span>버튼</span></button>
+                      <th scope="row">.multiple</th>
+                      <td colspan="2">
+                        <div class="btn-area multiple">
+                          <button type="button" class="btn secondary  btn-multi"><span>버튼</span></button>
+                          <button type="button" class="btn-multi"><span>버튼</span></button>
+                        </div>
                       </td>
-                      <td>
-                        <button type="button" class="btn outline"><span>버튼</span></button>
-                      </td>
-                      <td>
-                        <button type="button" class="btn outline sm"><span>버튼</span></button>
-                      </td>
-                      <td><button type="button" class="btn outline full"><span>버튼</span></button></td>
                     </tr>
                   </tbody>
                 </table>
@@ -223,53 +176,6 @@
             </div>
           </section>
 
-          <section class="section">
-            <div class="title-area">
-              <h3 class="h3">Text Button(Link)</h3>
-            </div>
-            <div class="table-area">
-              <div class="table-wrap">
-                <table class="table">
-                  <thead>
-                    <tr>
-                      <th scope="col">구분</th>
-                      <th scope="col">Default</th>
-                      <th scope="col">Hover,Press</th>
-                      <th scope="col">Disabled</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <th scope="row"><strong>Onlytext</strong></th>
-                      <td>
-                        <a href="javascript:void(0);" class="txt-btn primary"><span>textButton</span></a>
-                      </td>
-                      <td>
-                        <a href="javascript:void(0);" class="txt-btn primary active"><span>textButton</span></a>
-                      </td>
-                      <td>
-                        <a href="javascript:void(0);" class="txt-btn disabled"
-                          aria-disabled="true"><span>textButton</span></a>
-                      </td>
-                    </tr>
-                    <tr>
-                      <th scope="row"><strong>Underline</strong></th>
-                      <td>
-                        <a href="javascript:void(0);" class="txt-btn underline"><span>textButton</span></a>
-                      </td>
-                      <td>
-                        <a href="javascript:void(0);" class="txt-btn active underline"><span>textButton</span></a>
-                      </td>
-                      <td>
-                        <a href="javascript:void(0);" class="txt-btn underline disabled"
-                          aria-disabled="true"><span>textButton</span></a>
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </section>
         </div>
         <!-- //content-wrap -->
       </div>
