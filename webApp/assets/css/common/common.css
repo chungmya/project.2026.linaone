@@ -16,6 +16,9 @@
   /* surface */
   --color-surface-card-white: #e3ecff;
 
+  /* border */
+  --color-border-focus: #150f96;
+
   /* Text Colors*/
   --color-text-white: #ffffff;
   --color-text-strong: #020618;
@@ -42,6 +45,9 @@
 
   /* Font-size */
   /* display */
+  --display-01-pc: 9.6rem;
+  --display-01-mo: 4rem;
+
   --display-large-pc: 4.8rem;
   --display-large-mo: 3.2rem;
 
@@ -49,18 +55,24 @@
   --display-small-mo: 2.8rem;
 
   /* Title */
-  --title-h1-pc: 3.2rem;
-  --title-h1-mo: 2.4rem;
+  --title-h1-pc: 5.6rem;
+  --title-h1-mo: 3.2rem;
 
-  --title-h2-pc: 2.8rem;
-  --title-h2-mo: 2rem;
+  --title-h2-pc: 4rem;
+  --title-h2-mo: 2.2rem;
 
-  --title-h3-pc: 2.4rem;
-  --title-h3-mo: 1.8rem;
+  --title-h3-pc: 3rem;
+  --title-h3-mo: 2rem;
+
+  --title-h4-pc: 2.6rem;
+  --title-h4-mo: 1.8rem;
+
+  --title-h5-pc: 2rem;
+  --title-h5-mo: 1.6rem;
 
   /* Body */
-  --body-large-pc: 2rem;
-  --body-large-mo: 1.6rem;
+  --body-large-pc: 3rem;
+  --body-large-mo: 2rem;
 
   --body-medium-pc: 1.8rem;
   --body-medium-mo: 1.6rem;
@@ -68,16 +80,19 @@
   --body-small-pc: 1.6rem;
   --body-small-mo: 1.4rem;
 
-  --caption-pc: 1.3rem;
+  --caption-pc: 1.4rem;
   --caption-mo: 1.3rem;
 
   /* Paragraph */
   --p-pc: 1.8rem;
   --p-mo: 1.6rem;
-  --font-size-h3-pc: 2.8rem;
+
+  --font-size-h3-pc: 3rem;
   --font-size-h3-mo: 2rem;
+
   --font-size-h4-pc: 2.6rem;
   --font-size-h4-mo: 1.8rem;
+
   --font-size-h5-pc: 2.4rem;
   --font-size-h5-mo: 1.8rem;
 
