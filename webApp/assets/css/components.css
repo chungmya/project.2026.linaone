@@ -856,6 +856,9 @@ body.modal-open {
 .modal-full .modal-header {
   padding: 2.65rem 2.4rem 2.65rem 3.2rem;
 }
+.modal .modal-header {
+  height: 6.4rem;
+}
 .modal-content .modal-header .modal-title,
 .modal-full .modal-header .modal-title {
   font-family: var(--font-family-point);
@@ -1001,6 +1004,9 @@ body.modal-open {
   /* 모달헤더 */
   .modal-content .modal-header {
     padding: 2rem 2rem 1.6rem 2rem;
+  }
+  .modal .modal-header {
+    height: 4.8rem;
   }
   .modal-content .modal-header .modal-title {
     font-size: var(--font-size-h4-mo, 1.8rem);
