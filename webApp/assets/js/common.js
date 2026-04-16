@@ -378,47 +378,38 @@ document.addEventListener('DOMContentLoaded', selectComplete);
 // ****floating cta ****
 function initFloatingCta() {
   const hero = document.querySelector('.hero');
-  const heroCta = document.querySelector('.hero__cta');
   const floating = document.getElementById('floating-cta');
   const footer = document.querySelector('.footer');
-  const scrollBtn = document.querySelector('.scroll-down');
 
-  if (!hero || !heroCta || !floating) return;
+  if (!hero || !floating) return;
 
-  const SCROLL_SHRINK_OFFSET = 120; // floating 노출 후 추가로 얼마나 스크롤하면 축소할지
+  const EXPAND_OFFSET = 120; // hero를 벗어난 뒤 몇 px 더 내려가면 확장할지
+  const defaultBottom = window.innerWidth <= 767 ? 20 : 60;
 
-  function toggleFloatingCta() {
+  function updateFloatingCta() {
     const heroRect = hero.getBoundingClientRect();
     const footerRect = footer ? footer.getBoundingClientRect() : null;
-
     const heroBottom = heroRect.bottom;
-    const floatingHeight = floating.offsetHeight || 80;
-    const defaultBottom = window.innerWidth <= 767 ? 20 : 60;
 
-    /* 1) hero가 화면 아래로 완전히 벗어나면 floating 노출 */
-    const isHeroOut = heroBottom <= 0;
-
-    if (isHeroOut) {
-      heroCta.classList.add('is-hidden');
-      floating.classList.add('is-active');
-      floating.setAttribute('aria-hidden', 'false');
-      scrollBtn?.classList.add('is-hidden');
-    } else {
-      heroCta.classList.remove('is-hidden');
+    /* 1. hero 안에 있으면 숨김 */
+    if (heroBottom > 0) {
       floating.classList.remove('is-active');
+      floating.classList.remove('is-expand');
       floating.style.bottom = `${defaultBottom}px`;
-      floating.setAttribute('aria-hidden', 'true');
-      scrollBtn?.classList.remove('is-hidden');
       return;
     }
 
-    /* 2) hero를 벗어난 뒤 조금 더 스크롤하면 축소 */
-    if (Math.abs(heroBottom) > SCROLL_SHRINK_OFFSET) {
+    /* 2. hero 벗어나면 보이기 */
+    floating.classList.add('is-active');
+
+    /* 3. 조금 더 스크롤하면 확장 */
+    if (Math.abs(heroBottom) > EXPAND_OFFSET) {
+      floating.classList.add('is-expand');
     } else {
-      floating.classList.remove('is-scroll');
+      floating.classList.remove('is-expand');
     }
 
-    /* 3) footer와 겹치지 않게 위로 밀기 */
+    /* 4. footer와 겹치지 않게 올리기 */
     if (footerRect) {
       const overlap = window.innerHeight - footerRect.top + defaultBottom;
 
@@ -435,17 +426,19 @@ function initFloatingCta() {
   function onScrollOrResize() {
     if (!ticking) {
       window.requestAnimationFrame(() => {
-        toggleFloatingCta();
+        updateFloatingCta();
         ticking = false;
       });
       ticking = true;
     }
   }
 
-  toggleFloatingCta();
+  updateFloatingCta();
   window.addEventListener('scroll', onScrollOrResize, { passive: true });
   window.addEventListener('resize', onScrollOrResize);
 }
+
+document.addEventListener('DOMContentLoaded', initFloatingCta);
 
 // ****initTermsAccordion 약관 동의****
 function initTermsAccordion() {
