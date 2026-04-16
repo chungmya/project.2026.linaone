@@ -830,7 +830,8 @@ body.modal-open {
 }
 
 /* 바디 내부 높이 제한 없음 */
-.modal--compact .modal-body {
+.modal--compact .modal-body,
+.modal--default .modal-body {
   min-height: 0;
 }
 
@@ -916,6 +917,10 @@ body.modal-open {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
+}
+.modal--default .modal-close {
+  top: 1.45rem;
+  right: 2.4rem;
 }
 
 /* ---- 모달푸터 ---- */
@@ -1005,6 +1010,10 @@ body.modal-open {
     margin: 0;
   }
 
+  .modal--default .modal-wrap {
+    margin: 10vh 2rem;
+  }
+
   .modal--full .modal-content,
   .modal--full-scroll .modal-content,
   .modal--compact .modal-content {
@@ -1015,6 +1024,9 @@ body.modal-open {
   .modal--full-scroll .modal-header,
   .modal--compact .modal-header {
     height: 6.4rem;
+  }
+  .modal--default .modal-header {
+    height: 4.8rem;
   }
   .modal--full .modal-body {
     overflow: hidden;
@@ -1032,8 +1044,8 @@ body.modal-open {
     padding: 0 2rem;
   }
 
-  .modal--compact .modal-body-wrap {
-    padding: 2.4rem 2rem 0 2rem;
+  .modal--default .modal-body .modal-body-wrap {
+    padding: 0 0.8rem;
   }
   .modal--compact .modal-content {
     margin: 0;
@@ -1070,9 +1082,18 @@ body.modal-open {
     height: 2.4rem;
   }
 
+  .modal--default .modal-close {
+    top: 0.8rem;
+    right: 0.8rem;
+  }
+
   /* 푸터 */
   .modal-footer {
     padding: 2rem 2rem 3.2rem 2rem;
+  }
+  /* 푸터 */
+  .modal--default .modal-footer {
+    padding: 1.2rem 0.8rem;
   }
 }
 /* =========================================================
