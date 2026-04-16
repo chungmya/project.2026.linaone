@@ -1256,18 +1256,26 @@ Modal 약관 동의, 성향 테스트 결과, 성향 테스트 content 관련 �
   justify-content: space-between;
   width: 100%;
   min-height: 9.2rem;
+  height: auto;
   padding: 2.4rem;
   border: 1px solid #d9e0e8;
   border-radius: 1.2rem;
   background-color: #fff;
   color: var(--color-text-body, #1f2732);
   transition: all 0.2s ease;
+  gap: 1rem;
 }
 .option-text {
   font-size: var(--body-medium-pc, 1.8rem);
   line-height: 1.4;
   font-weight: 400;
   pointer-events: none;
+  white-space: normal;
+  word-break: break-all;
+  text-align: left;
+}
+.icon-check {
+  flex: 0 0 2.4rem;
 }
 .icon-check::after {
   content: '';
