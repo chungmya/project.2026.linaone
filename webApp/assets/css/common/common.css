@@ -87,6 +87,9 @@
   --p-pc: 1.8rem;
   --p-mo: 1.6rem;
 
+  --font-size-h2-pc: 4rem;
+  --font-size-h2-mo: 2.4rem;
+
   --font-size-h3-pc: 3rem;
   --font-size-h3-mo: 2rem;
 
@@ -269,10 +272,50 @@ p {
   font-size: var(--p-pc);
 }
 
+/* 밑줄 스타일 */
+.highlighter-blue,
+.highlighter-skyblue {
+  position: relative;
+  display: inline-block;
+  z-index: 0;
+}
+.highlighter-blue::after {
+  content: '';
+  position: absolute;
+  left: -0.08em;
+  right: -0.08em;
+  bottom: -0.04em;
+  height: 2.4rem;
+  border-radius: 999px;
+  background-color: rgba(21, 15, 150, 0.16);
+  z-index: -1;
+}
+
+.highlighter-skyblue::after {
+  content: '';
+  position: absolute;
+  left: -0.08em;
+  right: -0.08em;
+  bottom: -0.04em;
+  height: 2.4rem;
+  border-radius: 999px;
+  background-color: rgba(1, 193, 214, 0.16);
+  z-index: -1;
+}
+
 /* 모바일 */
 @media screen and (max-width: 768px) {
   p {
     font-size: var(--p-mo);
+  }
+
+  .highlighter-blue::after {
+    bottom: -0.08em;
+    height: 1.6rem;
+  }
+  .highlighter-skyblue::after {
+    bottom: -0.08em;
+    height: 1.6rem;
   }
 }
 

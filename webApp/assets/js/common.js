@@ -7,11 +7,9 @@ document.addEventListener('DOMContentLoaded', function () {
   initMobileMenu();
   initFooterDropdown();
   initInputClear();
-  // initFloatingButton();
   initFloatingCta();
   initTermsAccordion();
   initAbTest();
-  graphBarAni();
   selectComplete();
   initScrollMotion();
   toggleModal();
@@ -373,8 +371,6 @@ function selectComplete() {
   });
 }
 
-document.addEventListener('DOMContentLoaded', selectComplete);
-
 // ****floating cta ****
 function initFloatingCta() {
   const hero = document.querySelector('.hero');
@@ -600,33 +596,8 @@ function initAbTest() {
 }
 
 /* ========================================================================================
-애니메이션
+섹션 스크롤 애니메이션
 =========================================================================================== */
-
-/* 막대 그래프 스크롤 진입 애니메이션  */
-function graphBarAni() {
-  const bars = document.querySelectorAll('.income-chart__bar');
-  if (!bars.length) return;
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          /* 각 막대에 약간의 딜레이를 줘서 순차적으로 올라오게 */
-          bars.forEach((bar, i) => {
-            setTimeout(() => bar.classList.add('is-animated'), i * 150);
-          });
-          observer.disconnect();
-        }
-      });
-    },
-    { threshold: 0.3 }
-  );
-
-  observer.observe(document.querySelector('.income-chart'));
-}
-
-//*** 애니메이션 *****
 function initScrollMotion() {
   const motionEls = document.querySelectorAll('.motion');
   const motionGroups = document.querySelectorAll('.motion-group.stagger');

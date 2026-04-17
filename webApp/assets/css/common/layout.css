@@ -66,6 +66,7 @@ floating-btn
     opacity 0.3s ease,
     transform 0.3s ease;
   opacity: 0;
+  font-weight: 400;
 }
 
 .floating-cta.is-active .floating-cta__text {
@@ -249,7 +250,7 @@ header
   cursor: pointer;
 }
 .mobile-menu__head {
-  padding: 0 2rem;
+  padding: 0 1.6rem 0 2rem;
   height: 6.4rem;
 }
 .mobile-menu__logo {
@@ -338,8 +339,8 @@ header
 }
 .mobile-menu__close {
   position: relative;
-  width: 4rem;
-  height: 4rem;
+  width: 2.4;
+  height: 2.4rem;
   background: transparent;
 }
 
@@ -351,9 +352,9 @@ header
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 4rem;
-  height: 4rem;
-  background-size: 2rem;
+  width: 2.4rem;
+  height: 2.4rem;
+  background-size: 2.4rem;
 }
 .mobile-gnb {
   padding: 0.8rem 0 3.2rem 0;
@@ -366,7 +367,6 @@ header
   display: block;
   padding: 2.4rem 3.2rem;
   font-size: 2rem;
-  font-weight: 700;
   color: #1e2124;
 }
 
@@ -481,7 +481,7 @@ footer
 #footer .notice .fax {
   font-family: var(--font-family-point);
   color: var(--color-text-white);
-  font-size: var(--title-h3-pc);
+  font-size: var(--font-size-h5-pc, 2.4rem);
   line-height: 1.5;
 }
 
@@ -497,10 +497,11 @@ footer
   margin-bottom: 2.4rem;
 }
 #footer .list_priv a {
-  font-size: var(--font-body-md);
+  font-size: var(--body-medium-pc, 1.8rem);
   cursor: pointer;
   position: relative;
   font-weight: var(--font-weight-extrabold);
+  color: var(--color-text-inverse, #fff);
 }
 #footer .list_priv a::before {
   content: '';
@@ -536,25 +537,23 @@ footer
   display: flex;
   justify-content: flex-start;
   flex-wrap: wrap;
-  gap: 0.3rem 2rem;
+  gap: 0.4rem 1.6rem;
 }
 #footer .list_corp li {
   font-size: var(--font--footer-text);
   line-height: 1.6;
   position: relative;
+  letter-spacing: -0.28px;
 }
-#footer .list_corp li::before {
-  content: '';
-  width: 1px;
-  height: 60%;
-  background-color: #c0c0c0;
-  position: absolute;
-  top: 55%;
-  right: -1rem;
-  transform: translateY(-50%);
+#footer .list_corp li b {
+  margin-right: 0.8rem;
 }
 #footer .list_corp li:last-child:before {
   content: none;
+}
+.copyright {
+  margin-top: 2.4rem;
+  color: var(--color-text-caption, #45556c);
 }
 
 /*  Footer Family Site Dropdown */
@@ -679,7 +678,7 @@ footer
 
   #footer .notice .number,
   #footer .notice .fax {
-    font-size: var(--title-h3-mo);
+    font-size: var(--font-size-h5-mo, 1.8rem);
   }
 
   /* .footer-middle  */
@@ -688,13 +687,12 @@ footer
   }
 
   #footer .list_priv {
-    gap: 0.6;
     margin-bottom: 1.6rem;
     line-height: 1.8;
   }
 
   #footer .list_priv a {
-    font-size: 1.3rem;
+    font-size: var(--body-medium-mo, 1.6rem);
   }
 
   #footer .list_priv a::before {
@@ -702,22 +700,17 @@ footer
   }
 
   #footer .list_corp {
-    font-size: 1.3rem;
+    font-size: var(--body-small-mo, 1.4rem);
   }
 
   #footer .list_corp ul {
     flex-direction: column;
     display: inline-flex;
-    gap: 0.2rem;
-    margin-bottom: 1rem;
+    gap: 0.4rem 0.8rem;
   }
-
-  #footer .list_corp p {
-    margin-top: 1rem;
-    font-size: 1.2rem;
-  }
-  #footer .list_corp li::before {
-    content: none;
+  #footer .copyright {
+    margin-top: 2.4rem;
+    font-size: var(--body-small-mo, 1.4rem);
   }
 
   #footer .link_site a {
