@@ -1,6 +1,6 @@
 (function () {
   const str = `
-                          <div class="footer-inner">
+           <div class="footer-inner">
         <div class="footer-top">
           <div class="footer-logo"><span class="blind">라이나원</span></div>
           <ul class="notice">
