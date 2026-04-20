@@ -404,17 +404,6 @@ function initFloatingCta() {
     } else {
       floating.classList.remove('is-expand');
     }
-
-    /* 4. footer와 겹치지 않게 올리기 */
-    if (footerRect) {
-      const overlap = window.innerHeight - footerRect.top + defaultBottom;
-
-      if (overlap > 0) {
-        floating.style.bottom = `${defaultBottom + overlap}px`;
-      } else {
-        floating.style.bottom = `${defaultBottom}px`;
-      }
-    }
   }
 
   let ticking = false;

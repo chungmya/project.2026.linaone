@@ -1,0 +1,554 @@
+/* =========================================================
+지원자격 RE_CA0000V
+========================================================= */
+
+/* =========================================================
+.section 01 .section--jobstyle
+========================================================= */
+
+.character__cards {
+  position: relative;
+  max-width: 44rem;
+  height: 55.6rem;
+  margin: 0 auto;
+  overflow: visible;
+}
+
+.card-back {
+  position: absolute;
+  top: 50%;
+  width: 100%;
+}
+.card-back img {
+  max-width: 33rem;
+  height: 43rem;
+  width: 100%;
+}
+.card-back--left {
+  left: -43%;
+  transform: translateY(-50%);
+  z-index: 0;
+}
+.card-back--right {
+  right: -66%;
+  transform: translateY(-50%);
+  z-index: 0;
+}
+
+/* 메인 카드 */
+.card-front {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.card-front img {
+  width: 100%;
+  height: auto;
+}
+
+/* 오브젝트 공통 */
+.obj {
+  position: absolute;
+  z-index: 3;
+}
+.obj img {
+  width: 100%;
+  height: auto;
+}
+
+/* 로켓 — 우측 상단 */
+.obj--rocket {
+  width: clamp(7rem, 9vw, 11rem);
+  top: -3rem;
+  right: -4rem;
+  animation: float-a 3.2s ease-in-out infinite;
+}
+
+/* 달력/손 — 좌측 하단 */
+.obj--hand {
+  width: clamp(8rem, 10vw, 12rem);
+  bottom: -1rem;
+  left: -4.5rem;
+  animation: float-b 3.8s ease-in-out infinite 0.5s;
+}
+@keyframes float-a {
+  0%,
+  100% {
+    transform: translateY(0) rotate(8deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(8deg);
+  }
+}
+@keyframes float-b {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-10deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(-10deg);
+  }
+}
+
+/* 테스트시작하기 버튼 */
+.character-cta {
+  text-align: center;
+}
+.character__btn {
+  width: 35.6rem;
+  height: 9.6rem;
+  padding: 2rem 4rem 2rem 5.6rem;
+  border-radius: 10rem;
+  background-color: #1f2732;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3.2rem;
+  margin: 0 auto;
+}
+.character-cta__text {
+  font-family: var(--font-family-point);
+  color: var(--color-text-white, #fff);
+  font-size: var(--font-size-h4-pc, 2.6rem);
+  line-height: 136%;
+  letter-spacing: -0.26px;
+}
+.character-cta__icon {
+  max-width: 4rem;
+  width: 4rem;
+  height: 4rem;
+}
+
+@media screen and (max-width: 768px) {
+  .character__cards {
+    width: 25.4rem;
+    height: 32rem;
+  }
+  .card-back img {
+    max-width: 19rem;
+    height: 24.7rem;
+    width: 100%;
+  }
+  .character__btn {
+    max-width: 24rem;
+    width: 24rem;
+    height: 5.6rem;
+    padding: 1.6rem 3.15rem 1.6rem 3.85rem;
+    gap: 1.6rem;
+  }
+  .character-cta__text {
+    font-size: var(--font-size-h4-mo, 2.6rem);
+  }
+  .character-cta__icon {
+    max-width: 2.4rem;
+    width: 2.4rem;
+    height: 2.4rem;
+  }
+}
+
+/* =========================================================
+.section 02 .section--experience
+========================================================= */
+.section--experience {
+  overflow: hidden;
+  position: relative;
+  height: 100rem;
+}
+.section--experience__inner {
+  background: url('/assets/images/common/bg_gradient.png') no-repeat center /
+    cover;
+  border-radius: 8rem;
+  padding-top: 12rem;
+  text-align: center;
+  color: var(--color-text-white, #fff);
+  height: 80rem;
+}
+
+/* 헤더 영역 */
+.section-head__title .underline {
+  display: inline-block;
+  position: relative;
+}
+.section-head__title .underline::after {
+  content: '';
+  background: url('/assets/images/common/text_underline.png') no-repeat center
+    bottom / 100% auto;
+  position: absolute;
+  bottom: -0.4rem;
+  left: 0;
+  width: 100%;
+  height: 3.3rem;
+}
+.section-head__desc .line {
+  text-decoration-line: underline;
+  text-decoration-style: solid;
+  text-decoration-skip-ink: auto;
+  text-decoration-thickness: 9.5%;
+  text-underline-offset: 0.5rem;
+}
+
+.experience-card {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 122rem;
+  width: 100%;
+}
+/* 카드 리스트 레이아웃 (PC) */
+.experience-list {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 2rem;
+  list-style: none;
+  margin: 0 auto;
+  padding-bottom: 8rem;
+}
+
+.experience-item {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  background: #fff;
+  border-radius: 8rem;
+  padding: 8rem 3.2rem 5.6rem 3.2rem;
+  color: #333;
+  box-shadow: 0 2rem 4rem 0 rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+  flex: 1;
+}
+
+.experience-item__img img {
+  width: 20.4rem;
+  height: 20.4rem;
+  margin-bottom: 4.8rem;
+}
+
+.experience-item__info .title {
+  display: block;
+  font-family: var(--font-family-point);
+  font-size: var(--font-size-h3-pc, 3rem);
+  color: var(--color-text-state-selected, #150f96);
+  margin-bottom: 1.2rem;
+}
+
+.experience-item__info .desc {
+  color: var(--color-text-caption, #45556c);
+  font-size: 2rem;
+  letter-spacing: -1px;
+}
+
+/* 태블렛 */
+@media (max-width: 1024px) {
+  .experience-list {
+    gap: 15px;
+    padding: 0 40px; /* 양옆 여백 조절 */
+  }
+  .experience-item {
+    padding: 30px 15px;
+  }
+}
+
+/* 모바일 */
+@media (max-width: 768px) {
+  .section--experience {
+    height: 65.9rem;
+  }
+  .section--experience__inner {
+    border-radius: 4rem;
+    padding-top: 8rem;
+    height: 60rem;
+  }
+
+  .section--experience .section-head {
+    margin-bottom: 4rem;
+  }
+  .experience-list {
+    flex-direction: column; /* 세로 정렬 */
+    padding: 0;
+    align-items: center;
+    padding-bottom: 0;
+  }
+
+  .experience-item {
+    flex-direction: row;
+    padding: 2rem;
+    border-radius: 10rem; /* 모바일 특유의 알약 모양 */
+    gap: 1.6rem;
+    text-align: left;
+    width: 90%;
+  }
+
+  .experience-item__img {
+    flex: 0 0 8rem;
+  }
+  .experience-item__img img {
+    width: 8rem;
+    height: 8rem;
+    margin-bottom: 0;
+  }
+
+  .experience-item__info .title {
+    font-size: var(--font-size-h3-mo, 2rem);
+    margin-bottom: 5px;
+  }
+
+  .experience-item__info .desc {
+    font-size: 1.7rem;
+  }
+}
+
+/* =========================================================
+.section 03 .section--process
+========================================================= */
+.process--timeline {
+  position: relative;
+  max-width: 96rem;
+  margin: 0 auto;
+}
+
+/* 중앙 점선 */
+.process--timeline::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 5%;
+  height: 100%;
+  border: 0.5rem dotted #cad5e2;
+  z-index: 0;
+}
+
+/* 중앙 점선 */
+.process--timeline::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 2px;
+  border-left: 2px dashed rgba(255, 255, 255, 0.25);
+  z-index: 0;
+}
+
+/* ── 각 행 ── */
+.tl-row {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1;
+}
+
+/* ── 단계 버튼 (중앙) ── */
+.tl-step {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 2.5rem 13.1rem;
+}
+.tl-step__btn {
+  font-family: var(--font-family-point);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.4rem 4rem;
+  border-radius: 10rem;
+  font-size: var(--font-size-h3-pc, 3rem);
+  white-space: nowrap;
+  min-width: 40rem;
+  height: 8.8rem;
+  color: #fff;
+  line-height: 1;
+  letter-spacing: -0.4px;
+}
+.tl-step__btn--navy {
+  background: #150f96;
+  color: #fff;
+}
+.tl-step__btn--teal {
+  background: #19c5d8;
+}
+.tl-step__btn--navy-lg {
+  background: #1c2472;
+  font-size: var(--font-size-h2-pc, 4rem);
+  padding: 4.2rem 9.1rem;
+  min-width: 52rem;
+}
+
+/* ── 합격 뱃지 ── */
+.tl-badge {
+  text-align: center;
+  padding: 1rem 0;
+  z-index: 2;
+}
+.tl-badge__inner {
+  display: inline-block;
+  background: #fff;
+  border-radius: 10rem;
+  padding: 1.6rem 2.4rem;
+  font-family: var(--font-family-point);
+  font-size: var(--font-size-h4-pc, 2.6rem);
+  color: var(--color-text-caption, #45556c);
+  white-space: nowrap;
+}
+
+/* ── 도트 ── */
+.tl-dot {
+  text-align: center;
+  padding: 0.8rem 0;
+  z-index: 2;
+}
+.tl-dot__circle {
+  display: inline-block;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  background: #4a4fc8;
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 3px rgba(74, 79, 200, 0.4);
+}
+
+/* ── 카드 ── */
+.tl-card {
+  border-radius: 1.6rem;
+  padding: 3.2rem;
+  max-width: 38rem;
+  width: 100%;
+}
+.tl-card__title {
+  font-size: clamp(1.6rem, 2vw, 2rem);
+  font-weight: 700;
+  color: #1a1a3e;
+  margin-bottom: 1rem;
+}
+.tl-card__desc {
+  font-size: clamp(1.3rem, 1.6vw, 1.6rem);
+  color: #555;
+  line-height: 1.65;
+}
+
+/* ── 카드 행 (PC: 좌우 배치) ── */
+.tl-row--card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  padding: 1.6rem 0;
+}
+.tl-row--card .tl-side {
+  flex: 1;
+  display: flex;
+}
+.tl-row--card .tl-side--left {
+  justify-content: flex-end;
+  padding-right: 5rem;
+}
+.tl-row--card .tl-side--right {
+  justify-content: flex-start;
+  padding-left: 0;
+}
+.tl-row--card .tl-side--empty {
+  flex: 1;
+}
+.tl-dot-center {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+}
+
+/* ── 캐릭터 이미지 영역 ── */
+.tl-char {
+  text-align: center;
+  padding: 1rem 0 0;
+  z-index: 2;
+  font-size: 8rem;
+}
+
+/* ────────────────────────────
+   모바일 (767px 이하)
+──────────────────────────── */
+@media (max-width: 767px) {
+  .process--timeline::before {
+    left: 50%;
+  }
+
+  /* 단계 버튼 */
+  .tl-step__btn,
+  .tl-step__btn--navy-lg {
+    min-width: unset;
+    width: 100%;
+    max-width: 32rem;
+    font-size: 1.8rem;
+    padding: 1.4rem 2.4rem;
+  }
+  .tl-step__btn--navy-lg {
+    font-size: 2rem;
+    padding: 1.6rem 2.4rem;
+  }
+
+  /* 카드 행 → 세로 정렬 */
+  .tl-row--card {
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+  }
+  .tl-row--card .tl-side--left,
+  .tl-row--card .tl-side--right {
+    padding: 0;
+    justify-content: center;
+    width: 100%;
+    max-width: 36rem;
+  }
+  .tl-row--card .tl-side--empty {
+    display: none;
+  }
+  .tl-dot-center {
+    width: 100%;
+    justify-content: center;
+    margin: 0.8rem 0;
+  }
+
+  /* 카드 순서: dot → card */
+  .tl-row--card--left {
+    flex-direction: column;
+  }
+  .tl-row--card--right {
+    flex-direction: column;
+  }
+
+  .tl-card {
+    max-width: 100%;
+  }
+}
+
+/* ────────────────────────────
+   태블릿 (768px ~ 1199px)
+──────────────────────────── */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .process--timeline {
+    max-width: 80rem;
+  }
+  .tl-card {
+    max-width: 30rem;
+    padding: 2rem 2.2rem;
+  }
+  .tl-row--card .tl-side--left {
+    padding-right: 3.5rem;
+  }
+  .tl-row--card .tl-side--right {
+    padding-left: 3.5rem;
+  }
+  .tl-step__btn {
+    min-width: 26rem;
+  }
+}
