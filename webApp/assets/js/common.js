@@ -380,7 +380,7 @@ function initFloatingCta() {
   if (!hero || !floating) return;
 
   const EXPAND_OFFSET = 120; // hero를 벗어난 뒤 몇 px 더 내려가면 확장할지
-  const defaultBottom = window.innerWidth <= 767 ? 20 : 60;
+  const defaultBottom = window.innerWidth <= 767 ? 10 : 32;
 
   function updateFloatingCta() {
     const heroRect = hero.getBoundingClientRect();

@@ -995,9 +995,21 @@
 
 @media screen and (max-width: 1200px) {
   .benefit-list {
+    display: flex;
+    flex-direction: column;
     gap: 1rem;
     max-width: 95rem;
   }
+
+  /* .benefit-list .benefit-card--1 {order: ;}
+  .benefit-list .benefit-card--2 {order: ;} */
+  .benefit-list .benefit-card--3 {
+    order: 4;
+  }
+  .benefit-list .benefit-card--4 {
+    order: 3;
+  }
+
   .benefit-card__content {
     padding: 4rem 3rem;
   }

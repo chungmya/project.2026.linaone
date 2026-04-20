@@ -6,7 +6,7 @@
         </h1>
         <nav class="gnb" aria-label="메뉴">
           <ul class="gnb-list">
-            <li class="active">
+            <li>
               <a href="#">TMR 소개</a>
             </li>
             <li>

@@ -49,7 +49,7 @@
                   <div class="form-list">
                     <p class="form-tit"><strong class="essential">이름</strong></p>
                     <div class="form-input clear">
-                      <input type="text" placeholder="이름을 입력해 주세요" />
+                      <input type="text" placeholder="내용을 입력하세요" />
                       <button type="button" class="btn-clear" aria-label="입력값 삭제"></button>
                     </div>
                   </div>
@@ -131,7 +131,7 @@
                         <div class="accordion-text-title">개인(신용) 정보의 수집 · 이용에 관한 사항</div>
                         <div class="accordion-text-title-sub">
                           당사 및 당사 업무수탁자는 「개인정보보호법」에 따라 귀하의 개인정보를 다음과 같이 수집·이용하며, 전화, 문자, 모바일 메신저를 통한 채용 광고정보 안내 수신에
-                          동의 한다는 내용입니다.동의를 원치 않으면 거부 하실
+                          동의 한다는 내용입니다.<br> 동의를 원치 않으면 거부 하실
                           수 있으나, 채용정보 안내가 제한됩니다. 이에 대하여 동의하십니까?
                         </div>
                         <ul class="accordion-text-list">
@@ -151,6 +151,7 @@
                 </div>
               </div>
               <div class="modal-footer">
+                <!-- 신청하기 기본 disabled / 입력 완료 후 active-->
                 <div class="btn-area">
                   <button type="button" class="btn primary btn-single"
                     onclick="POPUP.modal.close({id:'apply_Modal'}); location.href='/'" disabled>

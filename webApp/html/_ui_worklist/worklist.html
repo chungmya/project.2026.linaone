@@ -54,17 +54,17 @@
 			document.querySelectorAll('.tobe_section .pc .btn_front')[ 0 ].classList.add('active')
 
 			// 도메인 체크 및 <td class="path"> 내 a href 변경
-			// dev: 5173
-			// if (location.hostname === 'netive.synology.me' || location.port === '8092' || location.port === '5173') {
-			// 	document.querySelectorAll('td.path a').forEach((a) => {
-			// 		if (a.getAttribute('href').startsWith('/uiux/')) {
-			// 			a.setAttribute(
-			// 				'href',
-			// 				a.getAttribute('href').replace(/^\/uiux\//, '/#/uiux/')
-			// 			)
-			// 		}
-			// 	})
-			// }
+			//dev: 8092
+			if (location.hostname === 'netive.synology.me' || location.port === '8092' || location.port === '5173') {
+				document.querySelectorAll('td.path a').forEach((a) => {
+					if (a.getAttribute('href').startsWith('/uiux/')) {
+						a.setAttribute(
+							'href',
+							a.getAttribute('href').replace(/^\/uiux\//, '/#/uiux/')
+						)
+					}
+				})
+			}
 		})
 	</script>
 </head>

@@ -15,7 +15,6 @@
 </head>
 
 <body>
-  <a href="#contents" class="skip-nav">본문 바로가기</a>
   <div class="wrap" id="wrap">
     <header id="header">
       <!-- @include -->
@@ -49,17 +48,28 @@
               <div class="modal-body">
                 <div class="modal-body-wrap">
                   <div class="test-result">
-                    <div class="test-result__contents">
-                      <p class="test-result__title">
-                        <span>당신은?</span><strong>편안한 조력자</strong> 입니다.
-                      </p>
-                      <div class="test-result__img"><img src="/assets/images/common/test_result_01.png" alt=""></div>
-                      <div class="test-result__desc">
-                        <p>사람들과 대화를 할 때 자연스럽게 분위기를 편하게 만들고
-                          상대가 부담 없이 이야기할 수 있는 환경을 만드는 데 익숙합니다.</p>
-                        <p>이런 스타일은 상담형 영업에 잘 맞고 처음 영업을 시작하는 분들 중에서도 이런 유형이 많습니다.
-                          꼭 적극적인 성격이 아니어도 충분히 시작할 수 있어요!</p>
+                    <div class="test-result__frame">
+
+                      <div class="frame-result__top"></div>
+
+                      <div class="frame-result__middle">
+                        <div class="test-result__contents">
+                          <p class="test-result__title">
+                            <span>당신은?</span><strong>편안한 조력자</strong> 입니다.
+                          </p>
+                          <div class="test-result__img"><img src="/assets/images/common/test_result_01.png" alt="">
+                          </div>
+                          <div class="test-result__desc">
+                            <p>사람들과 대화를 할 때 자연스럽게 분위기를 편하게 만들고
+                              상대가 부담 없이 이야기할 수 있는 환경을 만드는 데 익숙합니다.</p>
+                            <p>이런 스타일은 상담형 영업에 잘 맞고 처음 영업을 시작하는 분들 중에서도 이런 유형이 많습니다.
+                              꼭 적극적인 성격이 아니어도 충분히 시작할 수 있어요!</p>
+                          </div>
+                        </div>
                       </div>
+
+                      <div class="frame-result__bottom"></div>
+
                     </div>
                   </div>
                 </div>
@@ -67,9 +77,10 @@
               <div class="modal-footer">
                 <div class="btn-area multiple">
                   <button type="button" class="btn secondary btn-multi"
-                    onclick="POPUP.modal.close({id:'TestResult_Modal'}); location.href='/'"><span>다시 해보기</span></button>
+                    onclick="POPUP.modal.close({id:'TestResult_Modal'}); location.href='RE_CA0100P'"><span>다시
+                      해보기</span></button>
                   <button type="button" class="btn primary btn-multi"
-                    onclick="location.href='/'"><span>상담받기</span></button>
+                    onclick="location.href='RE_AP0000P.html'"><span>상담받기</span></button>
                 </div>
               </div>
               <button type="button" class="modal-close" onclick="POPUP.modal.close({id:'TestResult_Modal'})"><span
