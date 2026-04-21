@@ -1,0 +1,223 @@
+/* =========================================================
+TMR 이야기 	RE_ST0000V
+========================================================= */
+/* =========================================================
+.section 01 .section--story
+========================================================= */
+
+.interview-area {
+  max-width: 122rem;
+  margin: 0 auto;
+}
+
+.story-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.story-item {
+  display: flex;
+  gap: 2rem;
+  align-items: stretch;
+  width: 100%;
+}
+
+/* 썸네일 영역 */
+.story-thumb {
+  position: relative;
+  max-width: 78.4rem;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 4rem;
+}
+
+.story-thumb::after {
+  content: '';
+  background-color: rgba(0, 0, 0, 0.16);
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+}
+.thumb-btn {
+  width: 100%;
+  height: 100%;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.thumb-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.thumb-btn:hover img {
+  transform: scale(1.05);
+}
+
+/* 플레이 아이콘 */
+.play-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 8rem;
+  height: 8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.play-icon {
+  width: 8rem;
+  height: 8rem;
+}
+
+/* 비디오 */
+.story-thumb > video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 텍스트 영역 */
+.story-body {
+  flex: 1;
+  /* max-width: 41.6rem; */
+  padding: 4.8rem 4rem;
+  background-color: #f0f5ff;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  border-radius: 4rem;
+}
+
+.user-info {
+  margin-bottom: 2rem;
+}
+
+.user-info .name {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-text-strong, #020618);
+}
+
+.user-info .meta {
+  font-size: var(--body-small-pc, 1.6rem);
+  color: var(--color-text-caption, #45556c);
+  margin-left: 1.2rem;
+}
+
+.story-title {
+  font-family: var(--font-family-point);
+  font-size: var(--title-h4-pc, 2.6rem);
+  color: var(--color-text-strong, #020618);
+  margin-bottom: 2rem;
+  letter-spacing: -0.26px;
+  word-break: break-all;
+}
+
+.story-tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tag {
+  padding: 0.6rem 1.2rem;
+  border-radius: 10rem;
+  background: #fff;
+  color: var(--color-text-white);
+  font-size: var(--body-small-pc, 1.6rem);
+  font-weight: 700;
+  background: #01c1d6;
+}
+
+/* --- 반응형 레이아웃 --- */
+
+/* 모바일 */
+@media screen and (max-width: 768px) {
+  .interview-area {
+    padding: 0 1.2rem;
+  }
+  .story-item {
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+
+  .story-thumb {
+    border-radius: 2.4rem;
+  }
+
+  .story-title {
+    font-size: 22px;
+  }
+
+  /* 플레이 아이콘 */
+  .play-overlay {
+    max-width: 4.8rem;
+    width: 100%;
+    height: 4.8rem;
+  }
+
+  .play-icon {
+    width: 4.8rem;
+    height: 4.8rem;
+  }
+
+  .story-body {
+    padding: 2.4rem;
+    border-radius: 2.4rem;
+    flex: 1;
+  }
+  .user-info {
+    margin-bottom: 1.6rem;
+  }
+
+  .user-info .name {
+    font-size: 1.7rem;
+  }
+
+  .user-info .meta {
+    font-size: var(--body-small-mo, 1.6rem);
+    margin-left: 0.8rem;
+  }
+
+  .story-title {
+    font-size: var(--title-h4-mo, 1.8rem);
+    margin-bottom: 1.6rem;
+  }
+
+  .story-tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .tag {
+    padding: 0.4rem 1.2rem;
+    font-size: 1.3rem;
+  }
+}
+
+/* 테블렛 */
+@media (min-width: 769px) and (max-width: 1200px) {
+  /* 썸네일 영역 */
+  .story-thumb {
+    flex: 1;
+    width: 100%;
+  }
+
+  .story-title {
+    font-size: 28px;
+  }
+}

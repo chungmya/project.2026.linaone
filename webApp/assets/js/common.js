@@ -13,6 +13,7 @@ document.addEventListener('DOMContentLoaded', function () {
   selectComplete();
   initScrollMotion();
   toggleModal();
+  playVideo();
 });
 
 // 현재 스크롤 위치 구하기
@@ -626,4 +627,22 @@ function initScrollMotion() {
 
     groupObserver.observe(group);
   });
+}
+
+/* ======================================================================================
+인터뷰 영상
+=======================================================================================*/
+
+function playVideo(thumbId, videoUrl) {
+  const thumb = document.getElementById(thumbId);
+
+  thumb.innerHTML = `
+    <video
+      src="${videoUrl}"
+      controls
+      autoplay
+      playsinline
+      style="width:100% !important; height:100% !important; object-fit:cover; display:block;"
+    ></video>
+  `;
 }
