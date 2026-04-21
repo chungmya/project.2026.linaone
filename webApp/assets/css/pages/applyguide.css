@@ -1,0 +1,224 @@
+/* =========================================================
+지원자격 RE_CA0000V
+========================================================= */
+/* =========================================================
+section01 .section--tmrbegin
+========================================================= */
+
+/* ========================
+   TMR 활동 시작 안내
+======================== */
+
+.tmrbegin-process {
+  margin-bottom: 6rem;
+}
+
+/* 상단 스텝 원형 프로세스 */
+.tmrbegin-step {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  gap: 0;
+}
+
+.tmrbegin-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 13rem;
+  height: 13rem;
+  border-radius: 50%;
+  background-color: #00bcd4;
+  color: #fff;
+  text-align: center;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.tmrbegin-item--last {
+  background-color: #1a237e;
+}
+
+.step-num {
+  font-size: 1.3rem;
+  font-weight: 700;
+  opacity: 0.85;
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+
+.step-label {
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+/* 스텝 사이 화살표 */
+.tmrbegin-item:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  right: -1.6rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0;
+  height: 0;
+  border-top: 0.8rem solid transparent;
+  border-bottom: 0.8rem solid transparent;
+  border-left: 1.2rem solid #00bcd4;
+  z-index: 1;
+}
+
+/* 하단 프로세스 상세 리스트 */
+.process-info {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.process-info__item {
+  display: flex;
+  align-items: flex-start;
+  padding: 3rem 0;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.process-info__item:first-child {
+  border-top: 1px solid #e0e0e0;
+}
+
+.process-info__num {
+  color: #00bcd4;
+  margin-right: 1rem;
+}
+
+.process-info__title {
+  flex: 0 0 24rem;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #111;
+  display: flex;
+  align-items: center;
+}
+
+.process-info__desc {
+  flex: 1;
+  font-size: 1.5rem;
+  line-height: 1.8;
+  color: #444;
+  margin: 0;
+  word-break: keep-all;
+}
+
+.process-info__desc strong {
+  font-weight: 700;
+  color: #111;
+}
+
+/* ========================
+   태블릿 768px ~ 1199px
+======================== */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .tmrbegin-step {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem;
+    max-width: 50rem;
+    margin: 0 auto;
+  }
+
+  .tmrbegin-item {
+    width: 11rem;
+    height: 11rem;
+  }
+
+  /* 화살표 숨김 (wrap되면 위치 제어 어려움) */
+  .tmrbegin-item::after {
+    display: none;
+  }
+
+  /* 5번째(마지막) 단독 가운데 */
+  .tmrbegin-item:last-child {
+    flex-basis: 100%;
+    width: 11rem;
+    height: 11rem;
+    margin: 0 auto;
+  }
+
+  .process-info__item {
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .process-info__title {
+    flex: none;
+  }
+}
+
+/* ========================
+   모바일 ~ 767px
+======================== */
+@media screen and (max-width: 767px) {
+  .tmrbegin-process {
+    margin-bottom: 4rem;
+  }
+
+  .tmrbegin-step {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.6rem;
+    max-width: 32rem;
+    margin: 0 auto;
+    list-style: none;
+    padding: 0;
+    justify-items: center;
+  }
+
+  .tmrbegin-item {
+    width: 10rem;
+    height: 10rem;
+  }
+
+  .step-num {
+    font-size: 1.2rem;
+  }
+
+  .step-label {
+    font-size: 1.4rem;
+  }
+
+  /* 5번째 아이템 2열 가운데 */
+  .tmrbegin-item:last-child {
+    grid-column: 1 / -1;
+    width: 10rem;
+    height: 10rem;
+  }
+
+  /* 화살표 숨김 */
+  .tmrbegin-item::after {
+    display: none;
+  }
+
+  .process-info__item {
+    flex-direction: column;
+    gap: 0.8rem;
+    padding: 2.4rem 0;
+  }
+
+  .process-info__title {
+    flex: none;
+    font-size: 1.8rem;
+  }
+
+  .process-info__desc {
+    font-size: 1.4rem;
+    line-height: 1.7;
+  }
+
+  .process-info__desc br {
+    display: none;
+  }
+}
