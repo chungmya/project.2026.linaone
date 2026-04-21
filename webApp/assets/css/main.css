@@ -14,14 +14,14 @@
   margin-top: 12rem;
 }
 
-@media screen and (max-width: 1200px) {
+@media (min-width: 768px) and (max-width: 1199px) {
   #wrap {
     max-width: 100%;
   }
 
   #main {
-    min-height: calc(100vh - 10rem);
-    margin-top: 10rem;
+    min-height: calc(100vh - 12rem);
+    margin-top: 12rem;
   }
 }
 
@@ -29,6 +29,7 @@
   #main {
     min-height: calc(100vh - 6.8rem);
     margin-top: 8rem;
+    overflow: hidden;
   }
 }
 
@@ -77,7 +78,7 @@
 
 .main__desc {
   margin-top: 2.4rem;
-  font-size: 2.4rem;
+  font-size: 3rem;
   color: rgba(255, 255, 255, 0.75);
   font-weight: 400;
   letter-spacing: -0.48px;
@@ -196,7 +197,31 @@
 
 /* 애니메이션 */
 
-@media (max-width: 1200px) {
+@media (min-width: 768px) and (max-width: 1199px) {
+  .hero__inner {
+    height: 50rem;
+  }
+
+  .main__content {
+    text-align: center;
+    margin-top: -3.5rem;
+  }
+
+  .main__title {
+    margin: 0;
+    font-family: var(--font-family-point);
+    font-size: clamp(4rem, 6vw, 9.6rem);
+    color: var(--color-text-white);
+    letter-spacing: -0.64px;
+  }
+
+  .main__desc {
+    margin-top: 2.4rem;
+    font-size: clamp(2rem, 2vw, 3rem);
+    color: rgba(255, 255, 255, 0.75);
+    font-weight: 400;
+    letter-spacing: -0.48px;
+  }
 }
 
 /* 모바일 */
@@ -311,7 +336,7 @@
 .page-content__inner {
   padding: 0 0 16rem 0;
 }
-@media (max-width: 1200px) {
+@media (min-width: 768px) and (max-width: 1199px) {
 }
 
 /* 모바일 */
@@ -339,7 +364,7 @@
   text-align: center;
 }
 /* 테블렛 */
-@media screen and (max-width: 1200px) {
+@media (min-width: 768px) and (max-width: 1199px) {
 }
 
 /* 모바일 */
@@ -397,7 +422,7 @@
 }
 
 /* 테블렛 */
-@media screen and (max-width: 1200px) {
+@media (min-width: 768px) and (max-width: 1199px) {
 }
 
 /* 모바일 */
@@ -506,7 +531,7 @@
 }
 
 /* 태블렛 */
-@media screen and (max-width: 1200px) {
+@media (min-width: 768px) and (max-width: 1199px) {
 }
 
 /* 모바일 */
@@ -760,7 +785,7 @@
   width: 1.2rem;
   height: 1.2rem;
   border-radius: 50%;
-  background: #3b31c0;
+  background: var(--color-surface-secondary, #3b31c0);
   outline: 0.4rem solid #fff;
   margin: 0 auto;
   margin-bottom: -0.6rem;
@@ -993,7 +1018,7 @@
   object-fit: contain;
 }
 
-@media screen and (max-width: 1200px) {
+@media (min-width: 768px) and (max-width: 1199px) {
   .benefit-list {
     display: flex;
     flex-direction: column;
