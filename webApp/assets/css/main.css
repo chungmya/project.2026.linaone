@@ -197,9 +197,18 @@
 
 /* 애니메이션 */
 
-@media (min-width: 768px) and (max-width: 1199px) {
+@media (min-width: 768px) and (max-width: 1200px) {
   .hero__inner {
     height: 50rem;
+  }
+  .ani__icon-apply {
+    max-width: 18rem;
+    width: 100%;
+    height: 18rem;
+  }
+  .hero__cta-btn {
+    box-shadow: 0 2rem 2rem 0 rgba(0, 0, 0, 0.16);
+    padding: 2rem 2rem 2rem 12rem;
   }
 
   .main__content {
@@ -228,7 +237,7 @@
 @media screen and (max-width: 768px) {
   .hero {
     margin: 0 0.8rem;
-    max-height: 68.8rem;
+    /* max-height: 68.8rem; */
   }
   .hero__inner {
     border-radius: 4rem;
@@ -249,6 +258,7 @@
   .main__desc {
     margin-top: 1.6rem;
     font-size: 2rem;
+    padding: 0 3.2rem;
   }
   .hero__cta {
     padding: 0 1.2rem;
@@ -263,6 +273,9 @@
     min-height: auto;
     padding: 8rem 2.4rem 2.4rem 2.4rem;
     border-radius: 4rem;
+    max-width: 40rem;
+    margin: 0 auto;
+    box-shadow: 0 2rem 1rem 0 rgba(0, 0, 0, 0.1);
   }
 
   /* 모바일: 캐릭터 - 위 중앙, 카드 밖으로 살짝 튀어나옴 */
@@ -342,7 +355,7 @@
 /* 모바일 */
 @media screen and (max-width: 768px) {
   #contents {
-    margin-top: 8rem;
+    margin-top: 6rem;
     width: 100%;
     overflow: hidden;
   }
