@@ -1,11 +1,10 @@
 (function () {
   const str = `
-           <div class="footer-inner">
+                 <div class="footer-inner">
         <div class="footer-top">
           <div class="footer-logo"><span class="blind">라이나원</span></div>
           <ul class="notice">
             <li class="number">
-
               <p><span>Tel.</span>1566-0865</p>
             </li>
             <li class="fax">
@@ -24,6 +23,8 @@
           <div class="list_corp">
             <ul>
               <li>서울특별시 종로구 삼봉로 48(청진동 188) 라이나타워</li>
+            </ul>
+            <ul>
               <li><b>대표이사</b>석승현</li>
               <li><b>사업자등록번호</b>101-86-82935</li>
               <li><b>대리점등록번호</b>제2013098032호</li>

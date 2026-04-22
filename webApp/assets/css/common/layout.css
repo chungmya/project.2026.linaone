@@ -106,6 +106,7 @@ floating-btn
     height: 7.2rem;
     border-radius: 10rem;
     padding: 2rem 4rem;
+    gap: 1.6rem;
   }
 
   /* 확장 상태 (is-active 직후) */
@@ -463,7 +464,6 @@ footer
 
 #footer .footer-inner {
   margin: 0 auto;
-  color: var(--color-text-state-disabled);
   font-size: var(--body-small-pc);
 }
 
@@ -489,8 +489,8 @@ footer
 #footer .notice li span {
   margin-right: 1.2rem;
 }
-#footer .notice .number,
-#footer .notice .fax {
+#footer .notice .number p,
+#footer .notice .fax p {
   font-family: var(--font-family-point);
   color: var(--color-text-white);
   font-size: var(--font-size-h5-pc, 2.4rem);
@@ -551,10 +551,11 @@ footer
   gap: 1.6rem;
 }
 #footer .list_corp li {
-  font-size: var(--font--footer-text);
+  font-size: var(--body-small-pc, 1.6rem);
   line-height: 1.6;
   position: relative;
-  letter-spacing: -0.28px;
+  letter-spacing: -0.32px;
+  color: var(--color-text-state-disabled);
 }
 #footer .list_corp li b {
   margin-right: 0.8rem;
@@ -565,6 +566,8 @@ footer
 .copyright {
   margin-top: 2.4rem;
   color: var(--color-text-caption, #45556c);
+  font-size: var(--caption-pc, 1.4rem);
+  font-weight: 500;
 }
 
 /*  Footer Family Site Dropdown */
@@ -687,8 +690,8 @@ footer
     gap: 0.8rem;
   }
 
-  #footer .notice .number,
-  #footer .notice .fax {
+  #footer .notice .number p,
+  #footer .notice .fax p {
     font-size: var(--font-size-h5-mo, 1.8rem);
   }
 
@@ -715,13 +718,19 @@ footer
   }
 
   #footer .list_corp ul {
-    flex-direction: column;
-    display: inline-flex;
     gap: 0.4rem 0.8rem;
+    margin-bottom: 0.4rem;
+  }
+  #footer .list_corp ul:last-child {
+    margin-bottom: 0;
+  }
+  #footer .list_corp li {
+    font-size: var(--body-small-mo, 1.4rem);
+    letter-spacing: -0.28px;
   }
   #footer .copyright {
     margin-top: 2.4rem;
-    font-size: var(--body-small-mo, 1.4rem);
+    font-size: 1.2rem;
   }
 
   #footer .link_site a {
