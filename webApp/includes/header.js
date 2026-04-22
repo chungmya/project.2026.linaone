@@ -7,7 +7,7 @@
         <nav class="gnb" aria-label="메뉴">
           <ul class="gnb-list">
             <li>
-              <a href="#">TMR 소개</a>
+              <a href="#">라이나 TMR</a>
             </li>
             <li>
               <a href="#">지원 자격</a>
