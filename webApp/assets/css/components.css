@@ -83,7 +83,7 @@ button {
   padding: 0 2.4rem;
 }
 
-@media screen and (max-width: 768px) {
+@media screen and (max-width: 767px) {
   /* length */
   .btn {
     width: 8rem;
@@ -633,7 +633,7 @@ input[type='password'].error {
   margin-top: 2.4rem;
 }
 
-@media screen and (max-width: 768px) {
+@media screen and (max-width: 767px) {
   input[type='text'],
   input[type='number'],
   input[type='tel'],
@@ -798,7 +798,7 @@ select.sm {
     no-repeat center / cover;
 }
 
-@media screen and (max-width: 768px) {
+@media screen and (max-width: 767px) {
 }
 
 /* =========================================================
@@ -999,7 +999,7 @@ body.modal-open {
 }
 
 /*---- 반응형 ----*/
-@media (max-width: 768px) {
+@media screen and (max-width: 767px) {
   /* 풀 모달 */
   .modal--full .modal-wrap,
   .modal--full-scroll .modal-wrap,
@@ -1449,7 +1449,7 @@ Modal 약관 동의, 성향 테스트 결과, 성향 테스트 content 관련 �
 }
 
 /* 반응형 */
-@media (max-width: 768px) {
+@media screen and (max-width: 767px) {
   /* 약관 동의 */
   .accordion-text-title {
     font-size: 1.4rem;
@@ -1569,7 +1569,7 @@ Accordion
 .cust-accordion .accordion-item .accordion-header .accordion-button .question {
   margin-right: 1.2rem;
 }
-.cust-accordion .accordion-item .accordion-header .accordion-button
+
 /* 질문 열렸을때랑, hover */
 .cust-accordion .accordion-item.open .accordion-header .accordion-button,
 .cust-accordion .accordion-item .accordion-header:hover .accordion-button {
@@ -1678,6 +1678,9 @@ Accordion
 @media (min-width: 768px) and (max-width: 1199px) {
   .cust-accordion {
     gap: 1rem;
+    padding: 0 4rem;
+    max-width: 60rem;
+    margin: 0 auto;
   }
 
   .cust-accordion .accordion-item {
@@ -1786,7 +1789,7 @@ tab
   background: #f4f5f6;
 }
 
-@media (max-width: 768px) {
+@media screen and (max-width: 767px) {
   .tab__main .tab-btn {
     min-width: auto;
     height: 4rem;
