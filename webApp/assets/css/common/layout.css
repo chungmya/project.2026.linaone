@@ -6,7 +6,7 @@ floating-btn
   position: fixed;
   left: 50%;
   bottom: 6rem;
-  transform: translate(-50%, 0);
+  transform: translate(-50%, 2rem);
   z-index: 1000;
   opacity: 0;
   visibility: hidden;
@@ -16,7 +16,9 @@ floating-btn
     transform 0.35s ease;
 }
 
-/* 스크롤시에 */
+/*
+   활성화 (hero 30% 지난 후) 스크롤시
+ */
 .floating-cta.is-active {
   opacity: 1;
   visibility: visible;
@@ -24,37 +26,38 @@ floating-btn
   transform: translate(-50%, 0);
 }
 
-/* 초기 원형 */
+/* 
+초기 모양 (공통)
+*/
 .floating-cta__btn {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 3.2rem;
   background: #ff0198;
-  width: 8rem;
-  height: 8rem;
-  padding: 0;
-  border-radius: 5rem;
-
+  width: 153rem;
+  height: 11.2rem;
+  padding: 3.2rem;
+  border-radius: 100rem;
   box-shadow: 0 20px 40px 0 rgba(0, 0, 0, 0.16);
   white-space: nowrap;
   overflow: hidden;
   cursor: pointer;
   border: none;
-
   transition:
     width 0.5s cubic-bezier(0.22, 1, 0.36, 1),
     padding 0.5s cubic-bezier(0.22, 1, 0.36, 1),
-    border-radius 0.5s cubic-bezier(0.22, 1, 0.36, 1),
     background-color 0.3s ease;
 }
 
-/* 가로 확장 상태 */
-.floating-cta.is-expand .floating-cta__btn {
+/* 확장 상태 (is-active 직후)  */
+.floating-cta.is-active .floating-cta__btn {
+  opacity: 1;
+}
+
+/* 가로  축소 상태  hero 80% 지난 후 (136rem → 60rem)*/
+.floating-cta.is-reduce .floating-cta__btn {
   width: 60rem;
-  height: 11.2rem;
-  padding: 3.2rem;
-  border-radius: 999px;
 }
 
 .floating-cta__text {
@@ -91,19 +94,28 @@ floating-btn
 }
 
 @media (min-width: 768px) and (max-width: 1199px) {
+  .floating-cta__btn {
+    width: 70rem;
+  }
 }
 
-@media screen and (max-width: 768px) {
+@media screen and (max-width: 767px) {
   /* 초기 원형 */
   .floating-cta__btn {
-    gap: 1.6rem;
-  }
-
-  .floating-cta.is-expand .floating-cta__btn {
     max-width: 30rem;
     height: 7.2rem;
     border-radius: 10rem;
     padding: 2rem 4rem;
+  }
+
+  /* 확장 상태 (is-active 직후) */
+  .floating-cta.is-active .floating-cta__btn {
+    width: 30rem;
+  }
+
+  /* 가로  축소 상태 */
+  .floating-cta.is-reduce .floating-cta__btn {
+    max-width: 30rem;
   }
 
   .floating-cta__text {
@@ -409,7 +421,7 @@ header
     }
   }
 
-  @media (max-width: 768px) {
+  @media (max-width: 767px) {
     #header {
       height: 6.8rem;
     }
@@ -649,7 +661,7 @@ footer
 }
 
 /* mobile */
-@media (max-width: 768px) {
+@media (max-width: 767px) {
   #footer {
     padding: 5.6rem 3.2rem;
   }

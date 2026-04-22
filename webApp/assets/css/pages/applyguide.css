@@ -5,12 +5,8 @@
 section01 .section--tmrbegin
 ========================================================= */
 
-/* ========================
-   TMR 활동 시작 안내
-======================== */
-
 .tmrbegin-process {
-  margin-bottom: 6rem;
+  margin-bottom: 8em;
 }
 
 /* 상단 스텝 원형 프로세스 */
@@ -21,7 +17,7 @@ section01 .section--tmrbegin
   list-style: none;
   padding: 0;
   margin: 0;
-  gap: 0;
+  gap: 4.5rem;
 }
 
 .tmrbegin-item {
@@ -29,46 +25,43 @@ section01 .section--tmrbegin
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  width: 13rem;
-  height: 13rem;
-  border-radius: 50%;
-  background-color: #00bcd4;
+  width: 20.8rem;
+  height: 20.8rem;
+  border-radius: 20rem;
+  background-color: #01c1d6;
   color: #fff;
   text-align: center;
   position: relative;
   flex-shrink: 0;
+  font-family: var(--font-family-point);
 }
 
 .tmrbegin-item--last {
-  background-color: #1a237e;
+  background-color: var(--color-surface-secondary, #150f96);
 }
 
 .step-num {
-  font-size: 1.3rem;
-  font-weight: 700;
-  opacity: 0.85;
-  line-height: 1;
-  margin-bottom: 0.5rem;
+  font-size: 2rem;
+  margin-bottom: 0.8rem;
 }
 
 .step-label {
-  font-size: 1.6rem;
-  font-weight: 700;
-  line-height: 1.4;
+  font-size: var(--font-size-h4-pc, 2.6rem);
+  line-height: 1.36;
 }
 
 /* 스텝 사이 화살표 */
 .tmrbegin-item:not(:last-child)::after {
   content: '';
   position: absolute;
-  right: -1.6rem;
+  right: -2.25rem;
   top: 50%;
-  transform: translateY(-50%);
+  transform: translate(50%, -50%);
   width: 0;
   height: 0;
   border-top: 0.8rem solid transparent;
   border-bottom: 0.8rem solid transparent;
-  border-left: 1.2rem solid #00bcd4;
+  border-left: 1.2rem solid #9aa5b3;
   z-index: 1;
 }
 
@@ -82,71 +75,68 @@ section01 .section--tmrbegin
 .process-info__item {
   display: flex;
   align-items: flex-start;
-  padding: 3rem 0;
-  border-bottom: 1px solid #e0e0e0;
+  padding: 4.8rem 0 4rem 4rem;
+  border-bottom: 1px solid #e2e8f0;
 }
-
 .process-info__item:first-child {
-  border-top: 1px solid #e0e0e0;
+  padding-top: 0;
 }
-
 .process-info__num {
-  color: #00bcd4;
-  margin-right: 1rem;
+  color: #01c1d6;
+  font-size: 2rem;
+}
+.process-info__num--navy {
+  color: #150f96;
 }
 
 .process-info__title {
-  flex: 0 0 24rem;
-  font-size: 2rem;
-  font-weight: 700;
-  color: #111;
+  font-family: var(--font-family-point);
+  color: var(--color-text---color-text-title, #020618);
   display: flex;
-  align-items: center;
+  align-items: flex-start;
+  gap: 2.4rem;
+  flex: 0 0 40.5rem;
+  font-size: var(--font-size-h3-pc, 3rem);
 }
 
 .process-info__desc {
+  color: var(--color-text-body, #1f2732);
   flex: 1;
-  font-size: 1.5rem;
-  line-height: 1.8;
-  color: #444;
-  margin: 0;
+  font-size: 2rem;
+  line-height: 1.5;
   word-break: keep-all;
 }
 
 .process-info__desc strong {
   font-weight: 700;
-  color: #111;
+  color: var(--color-text-strong, #020618);
 }
 
-/* ========================
+/*
    태블릿 768px ~ 1199px
-======================== */
+ */
 @media (min-width: 768px) and (max-width: 1199px) {
+  .tmrbegin-process {
+    max-width: 96rem;
+    width: 100%;
+  }
   .tmrbegin-step {
     flex-wrap: wrap;
     justify-content: center;
-    gap: 2rem;
-    max-width: 50rem;
     margin: 0 auto;
   }
 
-  .tmrbegin-item {
-    width: 11rem;
-    height: 11rem;
-  }
-
-  /* 화살표 숨김 (wrap되면 위치 제어 어려움) */
-  .tmrbegin-item::after {
-    display: none;
-  }
+  /* .tmrbegin-item {
+    width: 15rem;
+    height: 15rem;
+  } */
 
   /* 5번째(마지막) 단독 가운데 */
-  .tmrbegin-item:last-child {
-    flex-basis: 100%;
+  /* .tmrbegin-item:last-child {
     width: 11rem;
     height: 11rem;
     margin: 0 auto;
-  }
+  } */
 
   .process-info__item {
     flex-direction: column;
@@ -158,67 +148,87 @@ section01 .section--tmrbegin
   }
 }
 
-/* ========================
-   모바일 ~ 767px
-======================== */
+/* 
+모바일 ~ 767px 
+*/
 @media screen and (max-width: 767px) {
   .tmrbegin-process {
-    margin-bottom: 4rem;
+    margin-right: 0.8rem;
+    margin-bottom: 4.8rem;
   }
 
   .tmrbegin-step {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 1.6rem;
-    max-width: 32rem;
+    gap: 1.44rem;
     margin: 0 auto;
     list-style: none;
-    padding: 0;
     justify-items: center;
   }
 
   .tmrbegin-item {
-    width: 10rem;
-    height: 10rem;
+    max-width: 12.8rem;
+    width: 100%;
+    height: 12.8rem;
   }
 
   .step-num {
-    font-size: 1.2rem;
+    font-size: 1.6rem;
   }
 
   .step-label {
-    font-size: 1.4rem;
+    font-size: var(--font-size-h4-mo, 1.8rem);
   }
 
   /* 5번째 아이템 2열 가운데 */
   .tmrbegin-item:last-child {
     grid-column: 1 / -1;
-    width: 10rem;
-    height: 10rem;
+    max-width: 12.8rem;
+    width: 100%;
+    height: 12.8rem;
   }
 
-  /* 화살표 숨김 */
-  .tmrbegin-item::after {
-    display: none;
-  }
+  /* 하단 상세 설명 */
 
   .process-info__item {
     flex-direction: column;
-    gap: 0.8rem;
+    gap: 1.2rem;
     padding: 2.4rem 0;
   }
 
   .process-info__title {
     flex: none;
-    font-size: 1.8rem;
+    font-size: var(--font-size-h3-mo, 3rem);
+    gap: 1.6rem;
+  }
+  .process-info__num {
+    font-size: 1.6rem;
   }
 
   .process-info__desc {
-    font-size: 1.4rem;
-    line-height: 1.7;
+    font-size: 1.7rem;
   }
+}
 
-  .process-info__desc br {
-    display: none;
+/* =========================================================
+section02 .section--faq
+========================================================= */
+.section--faq {
+  background-color: #f0f5ff;
+  padding: 16rem 4rem;
+  margin-bottom: 0;
+}
+/* 
+모바일 ~ 767px 
+*/
+@media screen and (max-width: 767px) {
+  .section--faq {
+    padding: 8rem 2rem;
   }
+}
+
+/*
+   태블릿 768px ~ 1199px
+ */
+@media (min-width: 768px) and (max-width: 1199px) {
 }

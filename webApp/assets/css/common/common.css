@@ -193,14 +193,7 @@ a:focus {
 .mo-only {
   display: none;
 }
-
-@media (max-width: 767px) {
-  .mo-only {
-    display: block;
-  }
-}
-
-@media (max-width: 767px) {
+@media screen and (max-width: 767px) {
   .pc-only {
     display: none;
   }
@@ -304,7 +297,7 @@ p {
 }
 
 /* 모바일 */
-@media screen and (max-width: 768px) {
+@media screen and (max-width: 767px) {
   p {
     font-size: var(--p-mo);
   }

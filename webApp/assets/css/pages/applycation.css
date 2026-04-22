@@ -58,16 +58,16 @@
 
 /* 로켓 — 우측 상단 */
 .obj--rocket {
-  width: clamp(7rem, 9vw, 11rem);
-  top: -3rem;
-  right: -4rem;
+  width: 20rem;
+  top: 6rem;
+  right: -7rem;
   animation: float-a 3.2s ease-in-out infinite;
 }
 
 /* 달력/손 — 좌측 하단 */
 .obj--hand {
-  width: clamp(8rem, 10vw, 12rem);
-  bottom: -1rem;
+  width: 20rem;
+  bottom: 8rem;
   left: -4.5rem;
   animation: float-b 3.8s ease-in-out infinite 0.5s;
 }
@@ -119,7 +119,7 @@
   height: 4rem;
 }
 
-@media screen and (max-width: 768px) {
+@media screen and (max-width: 767px) {
   .character__cards {
     width: 25.4rem;
     height: 32rem;
@@ -146,11 +146,24 @@
   }
 }
 
+@media (min-width: 768px) and (max-width: 1199px) {
+  .character__cards {
+    width: 35rem;
+    height: 44rem;
+  }
+  .card-back img {
+    max-width: 25rem;
+    height: 31.7rem;
+    width: 100%;
+  }
+}
+
 /* =========================================================
 .section 02 .section--experience
 ========================================================= */
 .section--experience {
   position: relative;
+  padding: 0 4rem;
 }
 .section--experience__inner {
   background: url('/assets/images/common/bg_gradient.png') no-repeat center /
@@ -233,7 +246,7 @@
   display: block;
   font-family: var(--font-family-point);
   font-size: var(--font-size-h3-pc, 3rem);
-  color: var(--color-text-state-selected, #150f96);
+  color: #150f96;
   margin-bottom: 1.2rem;
 }
 
@@ -244,13 +257,13 @@
 }
 
 /* 태블렛 */
-@media (min-width: 769px) and (max-width: 1200px) {
+@media (min-width: 768px) and (max-width: 1199px) {
   .section--experience__inner {
     height: 66rem;
   }
   .experience-list {
     gap: 15px;
-    padding: 0 40px; /* 양옆 여백 조절 */
+    padding: 0 6rem; /* 양옆 여백 조절 */
   }
 
   .experience-item {
@@ -269,10 +282,27 @@
 }
 
 /* 모바일 */
-@media screen and (max-width: 768px) {
+@media screen and (max-width: 767px) {
+  /* 로켓 — 우측 상단 */
+  .obj--rocket {
+    width: 15rem;
+    top: 3rem;
+    right: -7rem;
+    animation: float-a 3.2s ease-in-out infinite;
+  }
+
+  /* 달력/손 — 좌측 하단 */
+  .obj--hand {
+    width: 12rem;
+    bottom: 4rem;
+    left: -4.5rem;
+    animation: float-b 3.8s ease-in-out infinite 0.5s;
+  }
+
   .section--experience {
     min-height: 73rem;
     height: auto;
+    padding: 0 0.8rem;
   }
   .section--experience__inner {
     border-radius: 4rem;
@@ -288,15 +318,16 @@
     padding: 0;
     align-items: center;
     padding-bottom: 0;
+    width: 100%;
   }
 
   .experience-item {
     flex-direction: row;
     padding: 2rem;
-    border-radius: 10rem; /* 모바일 특유의 알약 모양 */
+    border-radius: 10rem;
     gap: 1.6rem;
     text-align: left;
-    width: 90%;
+    width: 84%;
   }
   .experience-item__info .empty {
     display: none;
@@ -544,7 +575,7 @@
 /* ────────────────────────────
    모바일 (768px 이하)
 ──────────────────────────── */
-@media screen and (max-width: 768px) {
+@media screen and (max-width: 767px) {
   .section--process {
     padding-top: 0;
   }
@@ -602,7 +633,6 @@
     padding: 0;
     justify-content: center;
     width: 100%;
-    max-width: 32rem;
     margin-top: 2rem;
   }
   .tl-row--card .tl-side--right::before {
@@ -623,6 +653,14 @@
     width: 100%;
     justify-content: center;
     margin: 0.8rem 0;
+  }
+
+  .tl-card__title,
+  .tl-card__desc {
+    font-size: 1.6rem;
+  }
+  .tl-card__title {
+    margin-bottom: 0.8rem;
   }
 
   /* 카드 순서: dot → card */
@@ -668,7 +706,11 @@
 /* ────────────────────────────
    태블릿
 ──────────────────────────── */
-@media (min-width: 769px) and (max-width: 1200px) {
+@media (min-width: 768px) and (max-width: 1199px) {
+  .section--experience {
+    padding: 0 2rem !important;
+  }
+
   .process--timeline {
     max-width: 80rem;
   }

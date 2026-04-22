@@ -376,34 +376,34 @@ function selectComplete() {
 function initFloatingCta() {
   const hero = document.querySelector('.hero');
   const floating = document.getElementById('floating-cta');
-  const footer = document.querySelector('.footer');
 
   if (!hero || !floating) return;
 
-  const EXPAND_OFFSET = 120; // hero를 벗어난 뒤 몇 px 더 내려가면 확장할지
   const defaultBottom = window.innerWidth <= 767 ? 10 : 32;
 
   function updateFloatingCta() {
     const heroRect = hero.getBoundingClientRect();
-    const footerRect = footer ? footer.getBoundingClientRect() : null;
+    const heroHeight = heroRect.height;
     const heroBottom = heroRect.bottom;
 
-    /* 1. hero 안에 있으면 숨김 */
-    if (heroBottom > 0) {
-      floating.classList.remove('is-active');
-      floating.classList.remove('is-expand');
+    const isHalfHidden = heroBottom < heroHeight * 0.3; // 30% 지점 → floating 표시
+    const isReduced = heroBottom < heroHeight * 0.2; // 80% 지점 (100% - 20% = 0.2) → 버튼 축소
+
+    /* 1. hero 30% 안에 있으면 숨김 */
+    if (!isHalfHidden) {
+      floating.classList.remove('is-active', 'is-reduce');
       floating.style.bottom = `${defaultBottom}px`;
       return;
     }
 
-    /* 2. hero 벗어나면 보이기 */
+    /* 2. hero 30% 지났으면 표시 */
     floating.classList.add('is-active');
 
-    /* 3. 조금 더 스크롤하면 확장 */
-    if (Math.abs(heroBottom) > EXPAND_OFFSET) {
-      floating.classList.add('is-expand');
+    /* 3. hero 80% 지났으면 버튼 축소 */
+    if (isReduced) {
+      floating.classList.add('is-reduce');
     } else {
-      floating.classList.remove('is-expand');
+      floating.classList.remove('is-reduce');
     }
   }
 
@@ -423,8 +423,6 @@ function initFloatingCta() {
   window.addEventListener('scroll', onScrollOrResize, { passive: true });
   window.addEventListener('resize', onScrollOrResize);
 }
-
-document.addEventListener('DOMContentLoaded', initFloatingCta);
 
 // ****initTermsAccordion 약관 동의****
 function initTermsAccordion() {
@@ -632,17 +630,20 @@ function initScrollMotion() {
 /* ======================================================================================
 인터뷰 영상
 =======================================================================================*/
+function playVideo(button) {
+  const media = button.closest('.story-media');
+  const player = media.querySelector('.story-player');
+  const url = media.dataset.videoUrl;
 
-function playVideo(thumbId, videoUrl) {
-  const thumb = document.getElementById(thumbId);
+  player.innerHTML = `
+      <iframe
+        src="${url}${url.includes('?') ? '&' : '?'}autoplay=1&mute=1&rel=0"
+        title="유튜브 영상 플레이어"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen>
+      </iframe>
+    `;
 
-  thumb.innerHTML = `
-    <video
-      src="${videoUrl}"
-      controls
-      autoplay
-      playsinline
-      style="width:100% !important; height:100% !important; object-fit:cover; display:block;"
-    ></video>
-  `;
+  button.style.display = 'none';
+  player.hidden = false;
 }
