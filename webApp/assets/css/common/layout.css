@@ -505,8 +505,7 @@ footer
   display: flex;
   justify-content: flex-start;
   flex-wrap: wrap;
-  gap: 0.3rem 2rem;
-  margin-bottom: 2.4rem;
+  margin-bottom: 1.6rem;
 }
 #footer .list_priv a {
   font-size: var(--body-medium-pc, 1.8rem);
@@ -549,7 +548,7 @@ footer
   display: flex;
   justify-content: flex-start;
   flex-wrap: wrap;
-  gap: 0.4rem 1.6rem;
+  gap: 1.6rem;
 }
 #footer .list_corp li {
   font-size: var(--font--footer-text);
