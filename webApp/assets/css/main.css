@@ -279,6 +279,7 @@
 @media screen and (max-width: 767px) {
   .hero {
     margin: 0 0.8rem;
+    padding-bottom: 3rem;
     /* max-height: 68.8rem; */
   }
   .hero__inner {
@@ -401,7 +402,7 @@
 /* 모바일 */
 @media screen and (max-width: 767px) {
   #contents {
-    margin-top: 6rem;
+    margin-top: 5rem;
     width: 100%;
     overflow: hidden;
   }
