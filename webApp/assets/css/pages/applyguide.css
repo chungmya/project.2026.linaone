@@ -153,7 +153,7 @@ section01 .section--tmrbegin
 */
 @media screen and (max-width: 767px) {
   .tmrbegin-process {
-    margin-right: 0.8rem;
+    margin-right: 2rem;
     margin-bottom: 4.8rem;
   }
 
@@ -166,6 +166,10 @@ section01 .section--tmrbegin
     justify-items: center;
   }
 
+  /* 스텝 사이 화살표 */
+  .tmrbegin-item:not(:last-child)::after {
+    right: -2.2rem;
+  }
   .tmrbegin-item {
     max-width: 12.8rem;
     width: 100%;
@@ -189,7 +193,6 @@ section01 .section--tmrbegin
   }
 
   /* 하단 상세 설명 */
-
   .process-info__item {
     flex-direction: column;
     gap: 1.2rem;

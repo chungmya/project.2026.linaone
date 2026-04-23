@@ -185,7 +185,8 @@ TMR 이야기 	RE_ST0000V
     height: 4.8rem;
   }
 
-  .play-icon {
+  .play-icon,
+  .play-icon img {
     width: 4.8rem;
     height: 4.8rem;
   }
