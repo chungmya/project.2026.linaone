@@ -434,8 +434,16 @@ function initTermsAccordion() {
       const panelId = button.getAttribute('aria-controls');
       const panel = document.getElementById(panelId);
 
-      button.setAttribute('aria-expanded', isExpanded ? 'false' : 'true');
-      panel.hidden = isExpanded;
+      if (isExpanded) {
+        // 닫기
+        button.setAttribute('aria-expanded', 'false');
+        panel.hidden = true;
+      } else {
+        // 열기
+        button.setAttribute('aria-expanded', 'true');
+        panel.hidden = false;
+        panel.focus(); // tabindex="-1"은 HTML에 이미 있으므로 생략 가능
+      }
     });
   });
 }
@@ -582,6 +590,23 @@ function initAbTest() {
 
   renderQuestion();
 }
+
+// 버튼 펼쳐지는 패널(id="terms-panel-1")로 포커스를 강제로 이동
+// const toggleBtn = document.querySelector('.terms-toggle');
+// const panel = document.getElementById('terms-panel-1');
+
+// toggleBtn.addEventListener('click', function () {
+//   const isExpanded = this.getAttribute('aria-expanded') === 'true';
+
+//   // 1. 상태 반전 (열기/닫기)
+//   this.setAttribute('aria-expanded', !isExpanded);
+//   panel.hidden = isExpanded;
+
+//   // 2. 피드백 반영: 열렸을 때 패널로 포커스 이동
+//   if (!isExpanded) {
+//     panel.focus();
+//   }
+// });
 
 /* ========================================================================================
 섹션 스크롤 애니메이션

@@ -10,6 +10,13 @@ button {
   -webkit-appearance: button;
   -moz-appearance: button;
   appearance: button;
+  display: flex;
+  align-items: center;
+}
+
+button:focus-visible {
+  outline: 1px dotted #474747;
+  border-radius: 1rem;
 }
 
 /*
@@ -71,6 +78,7 @@ button {
   font-size: 1.8rem;
   font-weight: 700;
   padding: 0 2.4rem;
+  line-height: 1.5;
 }
 
 .btn-multi {
@@ -94,7 +102,7 @@ button {
   .btn-single {
     min-width: 10rem;
     width: 100%;
-    height: 5.4rem;
+    height: 5.6rem;
     font-size: 1.6rem;
   }
 
@@ -111,7 +119,7 @@ button {
 /* primary */
 .btn,
 .btn.primary {
-  background-color: var(--color-surface-secondary);
+  background-color: var(--color-surface-secondary, #150f96);
 }
 
 .btn:hover,
@@ -454,9 +462,10 @@ input[type='tel']::placeholder,
 input[type='email']::placeholder,
 input[type='password']::placeholder {
   color: #9aa5b3;
-  font-size: var(--body-medium-pc);
+  font-size: var(--body-medium-pc, 1.8rem);
   font-weight: 400;
   font-family: var(--font-family-base);
+  line-height: 1.4;
 }
 
 input[type='text']:disabled,
@@ -641,6 +650,14 @@ input[type='password'].error {
   input[type='password'] {
     height: 5.6rem;
   }
+
+  input[type='text']::placeholder,
+  input[type='number']::placeholder,
+  input[type='tel']::placeholder,
+  input[type='email']::placeholder,
+  input[type='password']::placeholder {
+    font-size: var(--body-medium-mo, 1.6rem);
+  }
 }
 
 /* =========================================================
@@ -798,9 +815,6 @@ select.sm {
     no-repeat center / cover;
 }
 
-@media screen and (max-width: 767px) {
-}
-
 /* =========================================================
 Modal
 이탈방지 모달 ==> .modal--default : 일반 모달 / 내부 스크롤 없음 / body 최소 높이 58.6rem 보장
@@ -864,11 +878,12 @@ body.modal-open {
 
 .modal-content {
   position: relative;
-  display: flex;
-  flex-direction: column;
   background: #fff;
   overflow: hidden;
   border-radius: 1.6rem;
+  display: flex;
+  flex-direction: column;
+  max-height: 100%;
 }
 
 /* ---- 모달헤더 ---- */
@@ -897,14 +912,14 @@ body.modal-open {
 .modal .modal-close,
 .modal-full .modal-close {
   position: absolute;
-  top: 2.65rem;
-  right: 2.4rem;
   width: 3.2rem;
   height: 3.2rem;
   padding: 0;
   background: transparent;
   border: none;
   cursor: pointer;
+  right: 2.4rem;
+  top: 2.65rem;
 }
 .modal-close::after {
   content: '';
@@ -932,10 +947,11 @@ body.modal-open {
 /* ---.modal--default--- */
 .modal--default .modal-wrap {
   max-width: 60rem;
-  margin: 10vh auto 0;
+  margin: 3% auto 0;
 }
 .modal--default .modal-header {
   height: 6.4rem;
+  padding: 1.45rem 2.4rem 1.45rem 3.2rem;
 }
 
 .modal--default .modal-body {
@@ -947,7 +963,7 @@ body.modal-open {
   width: 100%;
   max-width: 60rem;
   height: calc(100dvh - 5rem);
-  margin: 2.5rem auto;
+  margin: 2% auto;
 }
 .modal--full .modal-content {
   height: 100%;
@@ -977,13 +993,14 @@ body.modal-open {
 
 .modal--full-scroll .modal-body {
   overflow-y: auto;
+  overflow-x: hidden;
   -webkit-overflow-scrolling: touch;
 }
 
 /*--- .modal--compact ---*/
 .modal--compact .modal-wrap {
   max-width: 60rem;
-  margin: 10vh auto 0;
+  margin: 5% auto 0;
 }
 .modal--compact .modal-header {
   height: 8.8rem;
@@ -1028,6 +1045,8 @@ body.modal-open {
   .modal--default .modal-header {
     height: 4.8rem;
   }
+
+  /* 평소에는 스크롤 없음 */
   .modal--full .modal-body {
     overflow: hidden;
   }
@@ -1096,6 +1115,31 @@ body.modal-open {
     padding: 1.2rem 0.8rem;
   }
 }
+
+/* 화면 높이가 부족할 때만 full도 내부 스크롤 허용 */
+@media (max-height: 850px) {
+  .modal--full .modal-body,
+  .modal--full-scroll .modal-body {
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  .modal--default .modal-wrap {
+    margin: 5vh auto 0;
+  }
+
+  .modal--default .modal-content {
+    max-height: 90dvh;
+  }
+
+  .modal--default .modal-body {
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+  }
+}
 /* =========================================================
 Modal 약관 동의, 성향 테스트 결과, 성향 테스트 content 관련 스타일
 ========================================================= */
@@ -1123,6 +1167,9 @@ Modal 약관 동의, 성향 테스트 결과, 성향 테스트 content 관련 �
   height: 4rem;
   flex: 0 0 auto;
   cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 .terms-toggle .icon-arrow {
   display: inline-block;
@@ -1308,51 +1355,15 @@ Modal 약관 동의, 성향 테스트 결과, 성향 테스트 content 관련 �
 
 /* 상담 성향 테스트 결과 내용 */
 .test-result {
-  /* background-image: linear-gradient(
+  background-image: linear-gradient(
     180deg,
     rgba(21, 15, 150, 0.16) -0.07%,
     rgba(255, 255, 255, 0) 99.02%
-  ); */
+  );
   min-height: 100%;
   position: relative;
   width: 100%;
   aspect-ratio: 530/583;
-}
-
-/* 테두리 + 아이콘 4개 (before 상단2, after 하단2) */
-.test-result::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image:
-    url('/assets/images/common/icon-plus-nobg.png'),
-    url('/assets/images/common/icon-plus-nobg.png');
-  background-repeat: no-repeat;
-  background-size:
-    1.6rem 1.6rem,
-    1.6rem 1.6rem;
-  background-position:
-    left top,
-    right top;
-  pointer-events: none;
-  user-select: none;
-}
-.test-result::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image:
-    url('/assets/images/common/icon-plus-nobg.png'),
-    url('/assets/images/common/icon-plus-nobg.png');
-  background-repeat: no-repeat;
-  background-size:
-    1.6rem 1.6rem,
-    1.6rem 1.6rem;
-  background-position:
-    left bottom,
-    right bottom;
-  pointer-events: none;
-  user-select: none;
 }
 
 /* 배경 가운데 블러셔 */
@@ -1371,34 +1382,70 @@ Modal 약관 동의, 성향 테스트 결과, 성향 테스트 content 관련 �
   inset: 0;
   display: flex;
   flex-direction: column;
+  align-items: center;
   z-index: 1;
 }
 .frame-result__top,
-.frame-result__middle,
 .frame-result__bottom {
-  position: relative;
+  /* position: relative; */
   width: 100%;
+  height: 6rem;
 }
+
 .frame-result__top {
-  height: 5rem;
-  background: url('/assets/images/common/test_result_frame_top_01.png')
-    no-repeat center top / 100% 100%;
-  flex-shrink: 0;
+  position: absolute;
+  inset: 0;
+  background-image:
+    url('/assets/images/common/border_leftTop.svg'),
+    url('/assets/images/common/border_rightTop.svg');
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position:
+    0% 0%,
+    100% 0%;
+  pointer-events: none;
+  user-select: none;
+}
+.frame-result__top::before {
+  content: '';
+  border-top: 2px solid #1f2732;
+  display: block;
+  margin: auto 10%;
 }
 
 .frame-result__middle {
   flex: 1;
-  background: url('/assets/images/common/test_result_frame_middle_01.png')
-    repeat-y center top / 100% auto;
   display: flex;
   flex-direction: column;
+  border-right: 2px solid #1f2732;
+  border-left: 2px solid #1f2732;
+  /* background-image: url('/assets/images/common/border_back.png'); */
+  background-repeat: no-repeat;
 }
 
 .frame-result__bottom {
-  height: 5rem;
-  background: url('/assets/images/common/test_result_frame_bttom_01.png')
-    no-repeat center bottom / 100% 100%;
-  flex-shrink: 0;
+  position: absolute;
+  background-image:
+    url('/assets/images/common/border_leftBottom.svg'),
+    url('/assets/images/common/border_rightBottom.svg');
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position:
+    0% 100%,
+    100% 100%;
+  pointer-events: none;
+  user-select: none;
+  bottom: 0;
+  height: 6rem;
+  width: 100%;
+}
+
+.frame-result__bottom::before {
+  content: '';
+  border-bottom: 2px solid #1f2732;
+  display: block;
+  margin: auto 10%;
+  height: 6rem;
 }
 
 /* 내부 콘텐츠 배치 보정 */
@@ -1408,13 +1455,13 @@ Modal 약관 동의, 성향 테스트 결과, 성향 테스트 content 관련 �
 }
 
 .test-result__title {
-  padding-top: 5.3rem;
   font-family: var(--font-family-point);
   color: var(--color-text-strong, #020618);
   font-size: 4rem;
   line-height: 1.36;
   letter-spacing: -0.3px;
   text-align: center;
+  padding-top: 5.3rem;
 }
 .test-result__title span {
   display: block;
@@ -1487,6 +1534,14 @@ Modal 약관 동의, 성향 테스트 결과, 성향 테스트 content 관련 �
   }
   .frame-result__middle {
     background-size: 100% 100%;
+  }
+  .frame-result__top::before {
+    margin: auto 10%;
+    width: 100%;
+  }
+  .frame-result__bottom::before {
+    margin: auto 10%;
+    height: 4rem;
   }
 
   .test-result__contents {

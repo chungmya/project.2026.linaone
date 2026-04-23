@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>인터뷰 등록/수정</title>
+  <link rel="stylesheet" href="../css/admin.css" />
+  <script type="text/javascript" src="../js/bootstrap.js"></script>
+</head>
+<body>
+  <div class="wrap">
+    <aside class="sidebar">
+      <div class="logo"><span>라이나 ONE</span></div>
+      <nav>
+        <ul class="nav flex-column gap-2">
+          <li class="nav-item active"><a href="./AD_IN0000L.html" class="nav-link">인터뷰 관리</a></li>
+          <li class="nav-item"><a href="./AD_RG0000V.html" class="nav-link">노출 지역 관리</a></li>
+          <li class="nav-item"><a href="./AD_BN0000L.html" class="nav-link">배너 관리</a></li>
+          <li class="nav-item"><a href="./AD_IF0000L.html" class="nav-link">매체별 유입</a></li>
+          <li class="nav-item"><a href="./AD_TS0000L.html" class="nav-link">성향 테스트</a></li>
+        </ul>
+      </nav>
+    </aside>
+    <main class="main">
+      <div class="d-flex align-items-center justify-content-between mb-4">
+        <h1 class="h3">인터뷰 등록/수정</h1>
+      </div>
+      <div class="section">
+        <div class="border bg-white rounded-3 overflow-hidden">
+          <form>
+            <!-- 이름 / 등록일시 -->
+            <div class="row m-0 py-3 px-1">
+              <label class="col-md-2 col-form-label fw-bold">이름
+                <span class="text-danger" aria-hidden="true">*</span>
+              </label>
+              <div class="col-md-4">
+                <input type="text" class="form-control">
+              </div>
+
+              <label class="col-md-2 col-form-label fw-bold">등록일시</label>
+              <div class="col-md-4">
+                <input type="text" class="form-control" readonly value="2026-03-28 09:00:00">
+              </div>
+            </div>
+
+            <!-- 나이 / 게시상태 -->
+            <div class="row m-0 py-3 px-1 border-top">
+              <label class="col-md-2 col-form-label fw-bold">나이
+                <span class="text-danger" aria-hidden="true">*</span>
+              </label>
+              <div class="col-md-4">
+                <input type="text" class="form-control">
+              </div>
+
+              <label class="col-md-2 col-form-label fw-bold">게시상태
+                <span class="text-danger" aria-hidden="true">*</span>
+              </label>
+              <div class="col-md-4 d-flex align-items-center gap-3">
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" id="sh01" name="status" checked>
+                  <label class="form-check-label" for="sh01">게시</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" id="sh02" name="status">
+                  <label class="form-check-label" for="sh02">비게시</label>
+                </div>
+              </div>
+            </div>
+
+            <!-- 연차 / 월급여 -->
+            <div class="row m-0 py-3 px-1 border-top">
+              <label class="col-md-2 col-form-label fw-bold">연차
+                <span class="text-danger" aria-hidden="true">*</span>
+              </label>
+              <div class="col-md-4">
+                <input type="text" class="form-control">
+              </div>
+
+              <label class="col-md-2 col-form-label fw-bold">월급여</label>
+              <div class="col-md-4">
+                <input type="text" class="form-control">
+              </div>
+            </div>
+
+            <!-- 카테고리 / 노출타입 -->
+            <div class="row m-0 py-3 px-1 border-top">
+              <label class="col-md-2 col-form-label fw-bold">카테고리
+                <span class="text-danger" aria-hidden="true">*</span>
+              </label>
+              <div class="col-md-4 d-flex align-items-center gap-3">
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" id="ins01" name="category" checked>
+                  <label class="form-check-label" for=""ins01>성공 인터뷰</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" id="ins02" name="category">
+                  <label class="form-check-label" for="ins02">라이브 스토리</label>
+                </div>
+              </div>
+
+              <label class="col-md-2 col-form-label fw-bold">노출태그</label>
+              <div class="col-md-4">
+                <select class="form-select">
+                  <option>교원출신</option>
+                  <option>비경력직</option>
+                  <option>투잡</option>
+                  <option>전업주부</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- 영상 URL -->
+            <div class="row m-0 py-3 px-1 border-top">
+              <label class="col-md-2 col-form-label fw-bold">영상 URL
+                <span class="text-danger" aria-hidden="true">*</span>
+              </label>
+              <div class="col-md-10">
+                <input type="text" class="form-control">
+              </div>
+            </div>
+
+            <!-- 대표 이미지 -->
+            <div class="row m-0 py-3 px-1 border-top">
+              <label class="col-md-2 col-form-label fw-bold">대표 이미지
+                <span class="text-danger" aria-hidden="true">*</span>
+              </label>
+              <div class="col-md-10">
+                <div class="d-flex gap-4">
+                  <div class="figure" style="width:220px">
+                    <img src="../image/sample.jpg" alt="" />
+                  </div>
+                  <div class="d-flex flex-column gap-3">
+                    <div class="d-flex align-items-center gap-2">
+                      <small class="text-danger">김이자 회원님 대표 이미지 파일명 노출.jpg</small>
+                      <button type="button" class="btn-close p-0" aria-label="Close"></button>
+                    </div>
+                    <div class="fileup">
+                      <label for="file" class="btn btn-outline-secondary">이미지 등록</label>
+                      <input type="file" id="file" class="visually-hidden">
+                    </div>
+                    <ul>
+                      <li><small>- 이미지 파일(JPG, JPEG, PNG등)만 등록할 수 있습니다.</small></li>
+                      <li><small>- 이미지 사이즈는 <span class="text-primary">1568x880</span> 입니다. (10MB 미만)</small></li>
+                      <li><small>- 이용하는 웹브라우저에 따라 미리보기가 안될 수 있습니다.</small></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 타이틀 -->
+            <div class="row m-0 py-3 px-1 border-top">
+              <label class="col-md-2 col-form-label fw-bold">타이틀
+                <span class="text-danger" aria-hidden="true">*</span>
+              </label>
+              <div class="col-md-10">
+                <input type="text" class="form-control">
+              </div>
+            </div>
+
+            <!-- 설명 -->
+            <div class="row m-0 py-3 px-1 border-top">
+              <label class="col-md-2 col-form-label fw-bold">설명</label>
+              <div class="col-md-10">
+                <textarea class="form-control" rows="5"></textarea>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+      <div class="d-flex justify-content-between mt-3">
+        <span>
+          <button type="button" class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#exampleModal">삭제</button>
+        </span>
+        <span class="d-flex gap-2">
+          <button type="button" class="btn btn-outline-secondary">취소</button>
+          <button type="submit" class="btn btn-dark">저장</button>
+        </span> 
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+      <div class="modal-content">
+        <div class="modal-header justify-content-center">
+          <h5 class="modal-title" id="exampleModalLabel">삭제 확인</h5>
+        </div>
+        <div class="modal-body text-center">
+          정말 삭제하시겠습니까?<br>삭제된 데이터는 복구할 수 없습니다.
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">취소</button>
+          <button type="button" class="btn btn-primary">삭제</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

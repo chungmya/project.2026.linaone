@@ -158,11 +158,13 @@
   color: var(--color-text-highlighted);
   font-size: 2.6rem;
   letter-spacing: -0.26px;
+  line-height: 1;
 }
 .hero__cta-link span img {
   max-width: 4rem;
   width: 100%;
   height: 4rem;
+  display: block;
 }
 
 /* 오브젝트 */

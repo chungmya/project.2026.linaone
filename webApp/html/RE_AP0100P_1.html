@@ -7,11 +7,11 @@
   <title>라이나 TMR</title>
   <!--@include-->
   <script type="text/javascript" src="/includes/head.js"></script>
-  <script>
+  <!-- <script>
     document.addEventListener('DOMContentLoaded', function () {
       POPUP.modal.open({ id: 'eventModal' })
     });
-  </script>
+  </script> -->
 </head>
 
 <body>
@@ -27,13 +27,15 @@
         <div class="page-content__inner">
           <section class="section section--align">
             <h3 class="blind">이번 달 상담 혜택</h3>
-            <button class="btn primary btn-single" type="button" onclick="POPUP.modal.open({id:'eventModal'})">이탈방지
-              모달</button>
+            <button class="btn primary" type="button" onclick="POPUP.modal.open({id:'eventModal'})">이탈방지
+              이벤트 모달</button>
+            <button class="btn primary" type="button" onclick="POPUP.modal.open({id:'noticeModal'})">이탈방지 모달
+              혜택 없음</button>
           </section>
         </div>
       </div>
 
-      <!-- modal--default -->
+      <!-- modal--default  eventModal -->
       <div class="modal modal--default" data-modal>
         <div class="modal-dim" data-modal-dim></div>
         <div class="modal-wrap" id="eventModal" role="dialog" aria-modal="true" aria-labelledby="eventModal_title"
@@ -65,6 +67,44 @@
                 </div>
               </div>
               <button type="button" class="modal-close" onclick="POPUP.modal.close({id:'eventModal'})"><span
+                  class="blind">닫기</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- modal--default noticeModal -->
+      <div class="modal modal--default" data-modal>
+        <div class="modal-dim" data-modal-dim></div>
+        <div class="modal-wrap" id="noticeModal" role="dialog" aria-modal="true" aria-labelledby="noticeModal_title"
+          aria-describedby="noticeModal_desc">
+
+          <div class="modal-dialog">
+            <div class="modal-content">
+
+              <div class="modal-header">
+                <h1 class="modal-title blind" id="noticeModal_title">이번 달 상담 혜택, 놓치실 건가요?</h1>
+              </div>
+
+              <div class="modal-body">
+                <div class="modal-body-wrap">
+                  <div class="event-modlal-content">
+                    <p class="event-modal-text blind">잠깐만요! 상담을 통해 먼저 알아보세요! 충분히 확인하신 후 지원해도 늦지 않아요</p>
+                    <div class="event-modal-image">
+                      <img src="/assets/images/common/event-modal_02.png"
+                        alt="지급 첫 달, 330만원 보장, *프로신입 기준 / 다음 달 200만원 보장 / 빠른 성장을 돕는 빠른 성장을 돕는">
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="modal-footer">
+                <div class="btn-area">
+                  <button type="button" class="btn primary btn-single"
+                    onclick="location.href='RE_AP0000P.html'"><span>계속
+                      신청하기</span></button>
+                </div>
+              </div>
+              <button type="button" class="modal-close" onclick="POPUP.modal.close({id:'noticeModal'})"><span
                   class="blind">닫기</span></button>
             </div>
           </div>
