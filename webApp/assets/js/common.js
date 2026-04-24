@@ -356,19 +356,46 @@ function initInputClear() {
 
 // *** select completed ***
 function selectComplete() {
-  const selects = document.querySelectorAll('.select-box');
+  const selects = document.querySelectorAll('.custom-select');
 
   selects.forEach((sel) => {
-    const updateState = () => {
-      if (sel.value) {
-        sel.classList.add('is-selected');
-      } else {
-        sel.classList.remove('is-selected');
-      }
-    };
+    // sel(매개변수)과 내부 변수명을 통일해야 합니다.
+    const label = sel.querySelector('.select-label');
+    const options = sel.querySelectorAll('.select-options li');
 
-    updateState();
-    sel.addEventListener('change', updateState);
+    // 1. 라벨 클릭 시 목록 토글
+    label.addEventListener('click', (e) => {
+      // 클릭 시 이벤트 전파 방지 (window 클릭 이벤트와 충돌 방지)
+      e.stopPropagation();
+
+      // 열려 있는 다른 셀렉트 박스들은 닫기
+      selects.forEach((other) => {
+        if (other !== sel) other.classList.remove('active');
+      });
+
+      sel.classList.toggle('active');
+    });
+
+    // 2. 옵션 선택 시
+    options.forEach((option) => {
+      option.addEventListener('click', () => {
+        const selectedValue = option.innerText; // 또는 option.dataset.value
+
+        // 텍스트 교체 및 is-selected 클래스 추가
+        label.textContent = selectedValue;
+        label.classList.add('is-selected');
+
+        // 목록 닫기
+        sel.classList.remove('active');
+      });
+    });
+  });
+
+  // 3. 외부 클릭 시 목록 닫기 (함수 내부나 외부에 한 번만 선언)
+  window.addEventListener('click', (e) => {
+    if (!e.target.closest('.custom-select')) {
+      selects.forEach((s) => s.classList.remove('active'));
+    }
   });
 }
 

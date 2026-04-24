@@ -84,6 +84,7 @@ section01 .section--tmrbegin
 .process-info__num {
   color: #01c1d6;
   font-size: 2rem;
+  padding-top: 0.2rem;
 }
 .process-info__num--navy {
   color: #150f96;

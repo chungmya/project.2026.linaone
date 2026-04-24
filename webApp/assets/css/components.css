@@ -284,6 +284,12 @@ button:focus-visible {
   align-items: center;
   position: relative;
 }
+.chk label > span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  line-height: 1.4;
+}
 .chk input[type='checkbox'] {
   position: absolute;
   opacity: 0;
@@ -661,7 +667,7 @@ input[type='password'].error {
 }
 
 /* =========================================================
-   form.select
+   form.select .custom-select
 ========================================================= */
 
 .select-box select {
@@ -713,17 +719,76 @@ input[type='password'].error {
 select.sm {
   width: 12rem;
 }
-
-/* =========================================================
-   area filter
-========================================================= */
-
-.area-filter {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.8rem;
+/* 커스텀 셀렉트 컨테이너 */
+.custom-select {
+  position: relative;
+  width: 100%;
 }
 
+/* 버튼 스타일 (기본 select와 동일하게) */
+.custom-select .select-label {
+  width: 100%;
+  height: 5.9rem;
+  text-align: left;
+  color: var(--color-text-state-disabled, #9aa5b3);
+  border: 1px solid #e2e8f0;
+  border-radius: 1.2rem;
+  background: #fff;
+  padding: 1.6rem;
+  cursor: pointer;
+  background-image: url('/assets/images/common/icon_select_arrow.svg');
+  background-repeat: no-repeat;
+  background-position: right 1.2rem center;
+  background-size: 2.4rem;
+}
+
+/* ★ 핵심: 선택되었을 때의 스타일 */
+.custom-select .select-label.is-selected {
+  color: var(--color-text-body, #1f2732); /* 원하는 텍스트 색상 */
+  font-weight: var(--font-weight-extrabold, 700); /* 굵기 조절 가능 */
+}
+
+/* 옵션 목록 (기본 숨김) */
+.custom-select .select-options {
+  display: none;
+  position: absolute;
+  top: 6.5rem;
+  left: 0;
+  width: 100%;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 1.2rem;
+  z-index: 10;
+  padding: 0.8rem 0;
+  list-style: none;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* 활성화 상태 */
+.custom-select.active .select-options {
+  display: block;
+}
+
+.custom-select .select-options li {
+  padding: 1.2rem 1.6rem;
+  cursor: pointer;
+  font-size: 1.6rem;
+}
+
+.custom-select .select-options li:hover {
+  background-color: #f8fafc;
+  color: #150f96;
+}
+
+/* sm 사이즈 대응 */
+.custom-select.sm {
+  flex: 1;
+}
+
+/* =========================================================
+   사각형 체크박스 .square
+========================================================= */
+/* group-check */
 .group-check input[type='radio'] {
   position: absolute;
   opacity: 0;
@@ -763,12 +828,7 @@ select.sm {
   outline-offset: 2px;
 }
 
-/* =========================================================
-   사각형 체크박스 .square
-========================================================= */
-
 /* 사각형 체크박스 */
-
 .group-check.square input[type='radio'] {
   position: absolute;
   opacity: 0;
@@ -808,7 +868,9 @@ select.sm {
   border: 1px solid #150f96;
   color: var(--color-text-state-selected, #150f96);
   font-weight: var(--font-weight-extrabold);
-  background-color: #fff;
+  background-color: #f0f5ff;
+  box-shadow: 0 3px 3px 0
+    var(--color-shadow---color-shadow-selected, rgba(21, 15, 150, 0.2));
 }
 .group-check.square input[type='radio']:checked + label::after {
   background: url('/assets/images/common/icon_radio_check_checked.svg')
@@ -1156,7 +1218,6 @@ Modal 약관 동의, 성향 테스트 결과, 성향 테스트 content 관련 �
   padding: 1.6rem 0;
 }
 .terms-check-head .chk-apply {
-  flex: 1;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1384,6 +1445,7 @@ Modal 약관 동의, 성향 테스트 결과, 성향 테스트 content 관련 �
   flex-direction: column;
   align-items: center;
   z-index: 1;
+  overflow: hidden;
 }
 .frame-result__top,
 .frame-result__bottom {
@@ -1420,7 +1482,7 @@ Modal 약관 동의, 성향 테스트 결과, 성향 테스트 content 관련 �
   border-right: 2px solid #1f2732;
   border-left: 2px solid #1f2732;
   /* background-image: url('/assets/images/common/border_back.png'); */
-  background-repeat: no-repeat;
+  /* background-repeat: no-repeat; */
 }
 
 .frame-result__bottom {
@@ -1538,6 +1600,7 @@ Modal 약관 동의, 성향 테스트 결과, 성향 테스트 content 관련 �
   .frame-result__top::before {
     margin: auto 10%;
     width: 100%;
+    height: 4rem;
   }
   .frame-result__bottom::before {
     margin: auto 10%;

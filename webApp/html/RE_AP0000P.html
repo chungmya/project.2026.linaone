@@ -57,7 +57,7 @@
                     <p class="form-tit"><strong class="essential">연락처</strong></p>
                     <div class="form-input form-hp">
                       <input type="text" placeholder="‘-’ 없이 입력" inputmode="numeric"
-                        oninput="this.value=this.value.replace(/[^0-9]/g,'')" />
+                        oninput="this.value=this.value.replace(/[^0-9]/g,'')" maxlength="11" />
                     </div>
                   </div>
                   <div class="form-list">
@@ -75,31 +75,34 @@
                   </div>
                   <div class="form-list">
                     <p class="form-tit"><strong class="essential">연령대</strong></p>
-                    <div class="form-input select-box">
-                      <select aria-label="연령대">
-                        <option value="">선택</option>
-                        <option value="20대">20대</option>
-                        <option value="30대">30대</option>
-                        <option value="40대">40대</option>
-                        <option value="50대">50대</option>
-                        <option value="60대 이상">60대 이상</option>
-                      </select>
+                    <div class="form-input select-box custom-select">
+                      <button type="button" class="select-label">선택</button>
+                      <ul class="select-options">
+                        <li data-value="20대">20대</li>
+                        <li data-value="30대">30대</li>
+                        <li data-value="40대">40대</li>
+                        <li data-value="50대">50대</li>
+                        <li data-value="60대 이상">60대 이상</li>
+                      </ul>
                     </div>
                   </div>
                   <div class="form-list">
                     <p class="form-tit"><strong class="essential">희망 근무 지역</strong></p>
                     <div class="form-input form-area select-box">
-                      <select class="sm" aria-label="거주지역">
-                        <option>시/도</option>
-                        <option>서울</option>
-                        <option>부산</option>
-                        <option>대구</option>
-                        <option>인천</option>
-                        <option>광주</option>
-                      </select>
-                      <select class="sm" aria-label="시/군/구">
-                        <option>시/군/구</option>
-                      </select>
+                      <div class="custom-select sm">
+                        <button type="button" class="select-label">시/도</button>
+                        <ul class="select-options">
+                          <li data-value="서울">서울</li>
+                          <li data-value="부산">부산</li>
+                          <li data-value="대구">대구</li>
+                        </ul>
+                      </div>
+                      <div class="custom-select sm">
+                        <button type="button" class="select-label">시/군/구</button>
+                        <ul class="select-options">
+                          <li data-value="강남구">강남구</li>
+                        </ul>
+                      </div>
                     </div>
                   </div>
 
@@ -115,11 +118,10 @@
                       <div class="chk">
                         <input type="checkbox" id="chk-apply" name="chk-apply" />
                         <label for="chk-apply">
-                          <span class="blind">개인정보 수집 및 이용 동의(필수)</span>
+                          <span>개인정보 수집 및 이용 동의(필수)</span>
                         </label>
                       </div>
                       <div class="chk-apply">
-                        <p>개인정보 수집 및 이용 동의(필수)</p>
                         <button type="button" class="terms-toggle" aria-expanded="false" aria-controls="terms-panel-1">
                           <span class="blind">개인정보 수집 및 이용 동의(필수) 내용펼치기</span>
                           <span class="icon-arrow" aria-hidden="true"></span>
