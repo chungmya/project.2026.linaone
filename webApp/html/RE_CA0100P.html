@@ -51,9 +51,10 @@
                   <div class="test-progress">
                     <div class="test-progress__track">
                       <span class="blind">전체 8단계 중 1단계 진행 중</span>
+                      <!-- .is-complete .is-current로 적성테스트 진행률 표시 -->
                       <ul class="test-progress__steps">
-                        <li class="test-progress__step is-current"><span class="blind">1/8</span></li>
-                        <li class="test-progress__step"><span class="blind">2/8</span></li>
+                        <li class="test-progress__step is-complete"><span class="blind">2/8</span></li>
+                        <li class="test-progress__step is-current"><span class="blind">2/8</span></li>
                         <li class="test-progress__step"><span class="blind">3/8</span></li>
                         <li class="test-progress__step"><span class="blind">4/8</span></li>
                         <li class="test-progress__step"><span class="blind">5/8</span></li>
@@ -61,28 +62,28 @@
                         <li class="test-progress__step"><span class="blind">7/8</span></li>
                         <li class="test-progress__step"><span class="blind">8/8</span></li>
                       </ul>
-                      <span class="test-progress__value" role="progressbar" aria-label="적성테스트 진행률" aria-valuemin="0"
-                        aria-valuemax="8" aria-valuenow="1" style="width: 12.5%">
-                      </span>
-                      <div class="test-progress__count"><span class="test-progress__current">1</span><span
-                          class="test-progress__total">/8</span></div>
+                      <!-- <span class="test-progress__value" role="progressbar" aria-label="적성테스트 진행률" aria-valuemin="0"
+                        aria-valuemax="8" aria-valuenow="1" style="width: 50.5%;">
+                      </span> -->
+                      <div class="test-progress__count"><span class="test-progress__current">2 </span>
+                        <span class="test-progress__total">/ 8</span>
+                      </div>
                     </div>
                     <div class="counselTest__title">
-                      <span class="num">Q.1.</span>
-                      <p class="question">친구가 고민을 털어놓을 때, 나는? 친구가 고민을 털어놓을 때, 나는?</p>
+                      <span class="num">Q.2</span>
+                      <p class="question">처음 보는 사람과 대화할 때 나는?</p>
                     </div>
                     <div class="counselTest__option-ab">
                       <div class="option-item">
                         <input type="radio" id="optionA" name="counsel_q1" value="optionA" class="radio-input" checked>
                         <label for="optionA" class="btn option-btn">
-                          <span class="option-text">먼저 기분부터 공감해준다먼저 기분부터 공감해준다먼저 기분부터 공감해준다먼저 기분부터 공감해준다먼저 기분부터 공감해준다먼저
-                            기분부터 공감해준다</span>
+                          <span class="option-text">분위기를 편하게 만든다 2/8</span>
                           <i class="icon-check"></i> </label>
                       </div>
                       <div class="option-item">
                         <input type="radio" id="optionB" name="counsel_q1" value="optionB" class="radio-input">
                         <label for="optionB" class="btn option-btn">
-                          <span class="option-text">해결 방법부터 같이 정리해본다해결 방법부터 같이 정리해본다해결 방법부터 같이 정리해본다</span>
+                          <span class="option-text">대화를 자연스럽게 이끈다</span>
                           <i class="icon-check"></i>
                         </label>
                       </div>

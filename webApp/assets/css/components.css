@@ -1299,14 +1299,21 @@ Modal 약관 동의, 성향 테스트 결과, 성향 테스트 content 관련 �
   height: 0.4rem;
   width: 100%;
   display: inline-block;
+  overflow: hidden;
+  background-size: 12.5% 100%;
+}
+/* 완료되었거나 현재 단계인 경우 색상 채우기 */
+.test-progress__step.is-complete,
+.test-progress__step.is-current {
+  background-color: #150f96; /* 진행 중인 색상 */
 }
 .test-progress__value {
   position: absolute;
   top: 0;
   left: 0;
-  height: 0.6rem;
+  height: 0.4rem;
   border-radius: 999px;
-  background-color: #150f96;
+  background-color: var(--color-surface-secondary, #150f96);
   min-width: 3.2rem;
   max-width: 100%;
   transition: width 0.4s ease;
@@ -1318,10 +1325,12 @@ Modal 약관 동의, 성향 테스트 결과, 성향 테스트 content 관련 �
   color: var(--color-text-state-disabled, #9aa5b3);
   font-size: var(--body-small-pc, 1.6rem);
   margin-top: 0.8rem;
+  font-family: var(--font-family-base);
 }
 .test-progress__current {
   font-weight: 700;
   color: var(--color-text-state-selected, #150f96);
+  margin-right: 0.5rem;
 }
 .counselTest__title {
   margin-top: 2.4rem;

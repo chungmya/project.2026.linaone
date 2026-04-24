@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,6 +8,7 @@
   <link rel="stylesheet" href="../css/admin.css" />
   <script type="text/javascript" src="../js/bootstrap.js"></script>
 </head>
+
 <body>
   <div class="wrap">
     <aside class="sidebar">
@@ -39,7 +41,7 @@
 
               <label class="col-md-2 col-form-label fw-bold">등록일시</label>
               <div class="col-md-4">
-                <input type="text" class="form-control" readonly value="2026-03-28 09:00:00">
+                <input type="text" class="form-control" value="2026-03-28 09:00:00" aria-readonly="true" readonly>
               </div>
             </div>
 
@@ -90,11 +92,11 @@
               <div class="col-md-4 d-flex align-items-center gap-3">
                 <div class="form-check">
                   <input class="form-check-input" type="radio" id="ins01" name="category" checked>
-                  <label class="form-check-label" for=""ins01>성공 인터뷰</label>
+                  <label class="form-check-label" for="" ins01>성공 인터뷰</label>
                 </div>
                 <div class="form-check">
                   <input class="form-check-input" type="radio" id="ins02" name="category">
-                  <label class="form-check-label" for="ins02">라이브 스토리</label>
+                  <label class="form-check-label" for="ins02">라이나 스토리</label>
                 </div>
               </div>
 
@@ -170,12 +172,13 @@
       </div>
       <div class="d-flex justify-content-between mt-3">
         <span>
-          <button type="button" class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#exampleModal">삭제</button>
+          <button type="button" class="btn btn-secondary" data-bs-toggle="modal"
+            data-bs-target="#exampleModal">삭제</button>
         </span>
         <span class="d-flex gap-2">
           <button type="button" class="btn btn-outline-secondary">취소</button>
           <button type="submit" class="btn btn-dark">저장</button>
-        </span> 
+        </span>
       </div>
     </main>
   </div>
@@ -198,4 +201,5 @@
     </div>
   </div>
 </body>
+
 </html>
