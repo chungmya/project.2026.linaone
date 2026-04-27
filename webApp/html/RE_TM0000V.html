@@ -63,12 +63,12 @@
       <section class="hero" aria-label="메인 배너">
         <div class="hero__inner">
           <div class="hero__objects" aria-hidden="true">
-            <span class="hero__obj hero__obj--star motion motion--late fade-in"></span>
-            <span class="hero__obj hero__obj--flower motion motion--late fade-in"></span>
-            <span class="hero__obj hero__obj--circle motion motion--late fade-in"></span>
-            <span class="hero__obj hero__obj--step motion motion--late fade-in"></span>
+            <span class="hero__obj hero__obj--star motion motion--late fade-up delay-2"></span>
+            <span class="hero__obj hero__obj--flower motion motion--late fade-up delay-2"></span>
+            <span class="hero__obj hero__obj--circle motion motion--late fade-up delay-2"></span>
+            <span class="hero__obj hero__obj--step motion motion--late fade-up delay-2"></span>
           </div>
-          <div class="main__content fade-up delay-3">
+          <div class="main__content motion fade-up">
             <p class="main__title">
               라이나 TMR은,
             </p>
@@ -80,7 +80,7 @@
         </div>
 
         <div class="hero__cta">
-          <div class="hero__cta-btn">
+          <div class="hero__cta-btn motion fade-up delay-2">
             <div class="ani-area">
               <div class="ani__icon-apply"><img src="/assets/images/common/image_chat.gif" alt="" loading="lazy">
               </div>
@@ -99,33 +99,40 @@
 
           <!-- 라이나 TMR로 함께하면, -->
           <section class="section section--support">
-            <div class="section-head motion fade-up ">
+            <div class="section-head motion fade-up">
               <h3 class="section-head__title">라이나 TMR로 함께하면,</h3>
               <p class="section-head__desc"><span class="point">원하는 만큼 보장받으면서 <br class="mo-only">시작</span>할 수 있어요.</p>
             </div>
-            <ul class="reward-summary">
-              <li class="reward-summary__item">
-                <div class="reward-summary__inner motion scale-in delay-2">
-                  <div class="reward-summary__img">
-                    <img src="/assets/images/common/intro-01__icon_01.png" alt="지급 첫 달 아이콘">
+            <div class="reward-summary-wrap">
+              <ul class="reward-summary">
+                <li class="reward-summary__item motion slide-right delay-2">
+                  <div class="reward-summary__inner">
+                    <div class="reward-summary__img">
+                      <img src="/assets/images/common/intro-01__icon_01.png" alt="지급 첫 달 아이콘">
+                    </div>
+                    <p class="reward-summary__month">지급 첫 달</p>
+                    <p class="reward-summary__desc"><strong
+                        class="reward-summary__amount highlighter-blue blue">330만원</strong>
+                      보장</p>
                   </div>
-                  <p class="reward-summary__month">지급 첫 달</p>
-                  <p class="reward-summary__desc"><strong
-                      class="reward-summary__amount highlighter-blue blue">330만원</strong>
-                    보장</p>
-                </div>
-              </li>
-              <li class="reward-summary__item ">
-                <div class="reward-summary__inner motion scale-in delay-4">
-                  <div class="reward-summary__img">
-                    <img src="/assets/images/common/intro-01__icon_02.png" alt="다음 달 아이콘">
+                </li>
+                <li class="reward-summary__item motion slide-right delay-4">
+                  <div class="reward-summary__inner">
+                    <div class="reward-summary__img">
+                      <img src="/assets/images/common/intro-01__icon_02.png" alt="다음 달 아이콘">
+                    </div>
+                    <p class="reward-summary__month">다음 달</p>
+                    <p class="reward-summary__desc"><strong
+                        class="reward-summary__amount highlighter-skyblue">200만원</strong> 보장</p>
                   </div>
-                  <p class="reward-summary__month">다음 달</p>
-                  <p class="reward-summary__desc"><strong
-                      class="reward-summary__amount highlighter-skyblue">200만원</strong> 보장</p>
-                </div>
-              </li>
-            </ul>
+                </li>
+              </ul>
+              <!-- 플러스 아이콘 -->
+              <div class="reward-summary__divider" aria-hidden="true">
+                <img src="/assets/images/common/icon-divider.svg" alt=""
+                  class="eward-summary__divider-img motion fade-up delay-5">
+              </div>
+            </div>
             <div class="foot-note foot-note--center">
               <ul>
                 <li>
@@ -179,29 +186,31 @@
                     <div class="income-chart" role="img" aria-label="TMR 월 평균 소득 막대 그래프">
                       <div class="income-chart__bars">
                         <!-- 하위 40% -->
-                        <div class="income-chart__col">
+                        <div class="income-chart__col motion motion-item">
                           <span class="income-chart__label-top">403만원</span>
                           <div class="income-chart__bar income-chart__bar--low"><img
-                              src="/assets/images/common/section--income_info_01.png" alt="막대 그래프"></div>
+                              src="/assets/images/common/section--income_info_01.png" alt="막대 그래프"
+                              class="income-chart__bar-img"></div>
                           <span class="income-chart__label-bot">중위 40%</span>
                         </div>
                         <!-- 평균 소득 (강조) -->
-                        <div class="income-chart__col">
+                        <div class="income-chart__col motion motion-item">
                           <div class="income-chart__highlight-wrap">
                             <span class="income-chart__label-top income-chart__label-top--highlight">498만원</span>
                             <span class="income-chart__bubble-tail"></span>
                           </div>
                           <div class="income-chart__bar">
                             <span class="income-chart__bubble-dot"></span><img
-                              src="/assets/images/common/section--income_info_02.png" alt="막대 그래프">
+                              src="/assets/images/common/section--income_info_02.png" alt="막대 그래프"
+                              class="income-chart__bar-img">
                           </div>
                           <span class="income-chart__label-bot">평균 소득</span>
                         </div>
                         <!-- 상위 30% -->
-                        <div class="income-chart__col">
+                        <div class="income-chart__col motion motion-item">
                           <span class="income-chart__label-top">877만원</span>
                           <div class="income-chart__bar"><img src="/assets/images/common/section--income_info_03.png"
-                              alt="막대 그래프">
+                              alt="막대 그래프" class="income-chart__bar-img">
                           </div>
                           <span class="income-chart__label-bot">상위 30%</span>
                         </div>

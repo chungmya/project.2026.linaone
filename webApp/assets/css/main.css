@@ -536,6 +536,10 @@
   margin-bottom: 5.6rem;
 }
 
+.reward-summary-wrap {
+  position: relative;
+}
+
 /* 원형 카드 아이템 */
 .reward-summary__item {
   max-width: 52rem;
@@ -559,7 +563,6 @@
   flex-shrink: 0;
   height: 100%;
 }
-
 /* 아이콘 이미지 */
 .reward-summary__img {
   margin-bottom: 4rem;
@@ -569,6 +572,38 @@
   width: 18rem;
   height: auto;
   object-fit: contain;
+}
+
+/* 구분자 */
+/* .reward-summary__item + .reward-summary__item::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: block;
+  width: 10.6rem;
+  height: 10.6rem;
+  background: url('/assets/images/common/icon-divider.svg') no-repeat center /
+    contain;
+} */
+
+/* 플러스 아이콘 */
+.reward-summary__divider {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: clamp(5.4rem, 7.36vw, 10.6rem);
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.reward-summary__divider-img {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 /* 월 텍스트 (지급 첫 달 / 다음 달) */
@@ -594,20 +629,6 @@
 }
 .blue {
   color: #150f96;
-}
-
-/* 구분자 */
-.reward-summary__item + .reward-summary__item::before {
-  content: '';
-  position: absolute;
-  left: 50%; /* 아이템 사이 간격(gap)의 중앙에 오도록 조정 (계산: -(gap + 아이콘너비)/2 ) */
-  top: 50%;
-  transform: translate(-50%, -50%);
-  display: block;
-  width: 10.6rem;
-  height: 10.6rem;
-  background: url('/assets/images/common/icon-divider.svg') no-repeat center /
-    contain;
 }
 
 /* 태블렛 */
@@ -685,14 +706,12 @@
 
 .section--income {
   position: relative;
-  border: 1px solid red;
 }
 .section--income__area {
   border-radius: 8rem;
   width: 100%;
   margin: 0 auto;
   overflow: hidden;
-  border: 1px solid green;
   position: relative;
 }
 
@@ -708,10 +727,23 @@
   justify-content: center;
 }
 .income-bg__text {
-  background: url('/assets/images/common/marquee_text.svg') no-repeat 50% 100% /
-    contain;
+  display: block;
+  width: 100%;
   height: 23.6rem;
-  width: auto;
+  background-image: url('/assets/images/common/marquee_text.svg');
+  background-repeat: repeat-x;
+  background-position: 0 100%;
+  background-size: auto 23.6rem;
+  animation: Marquee 20s linear infinite;
+}
+@keyframes Marquee {
+  from {
+    background-position-x: 0;
+  }
+
+  to {
+    background-position-x: -100rem;
+  }
 }
 
 /* ===== 부유 데코 아이콘 ===== */
@@ -847,10 +879,38 @@
 }
 
 /* 막대 그래프 이미지 */
-.income-chart__bar img {
+.income-chart__bar {
+  position: relative;
+  overflow: hidden;
+}
+
+.income-chart__bar-img {
+  display: block;
   max-width: 12.8rem;
   width: 100%;
   height: auto;
+
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 1.6s var(--motion-ease);
+  will-change: clip-path;
+}
+
+/* 순차 딜레이 */
+.income-chart-motion .income-chart__col:nth-child(1) .income-chart__bar-img {
+  transition-delay: 0.1s;
+}
+
+.income-chart-motion .income-chart__col:nth-child(2) .income-chart__bar-img {
+  transition-delay: 0.45s;
+}
+
+.income-chart-motion .income-chart__col:nth-child(3) .income-chart__bar-img {
+  transition-delay: 0.8s;
+}
+
+/* is-show가 붙었을 때 아래에서 위로 차오름 */
+.income-chart__col.is-show .income-chart__bar-img {
+  clip-path: inset(0 0 0 0);
 }
 
 /* 위 라벨 (금액) */
@@ -877,6 +937,17 @@
   flex-direction: column;
   align-items: center;
   margin-bottom: 1rem;
+  animation: bubble 1.2s ease-in-out infinite;
+}
+/* 말풍선 애니메이션 */
+@keyframes bubble {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-0.5rem);
+  }
 }
 
 /* 말풍선 배지 */
@@ -907,6 +978,8 @@
   outline: 0.4rem solid #fff;
   margin: 0 auto;
   margin-bottom: -0.6rem;
+  position: relative;
+  z-index: 1;
 }
 
 /* ===== 태블릿 (768px ~ 1199px) ===== */
