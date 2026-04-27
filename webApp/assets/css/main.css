@@ -27,8 +27,8 @@
 
 @media screen and (max-width: 767px) {
   #main {
-    min-height: calc(100vh - 6.8rem);
-    margin-top: 8rem;
+    min-height: calc(100vh - 6.4rem);
+    margin-top: 6.4rem;
     overflow: hidden;
   }
 }
@@ -123,7 +123,6 @@
   justify-content: space-between;
   max-width: 153rem;
   width: 100%;
-  /* min-height: 13.6rem; */
   height: 100%;
   padding: 2rem 2rem 2rem 24rem; /* 왼쪽에 캐릭터 공간 확보 */
   border-radius: 999px;
@@ -141,7 +140,8 @@
 .hero__cta-text {
   font-family: var(--font-family-point);
   font-size: 3rem;
-  text-align: center;
+  text-align: left;
+  padding-top: var(--padding-top-20);
 }
 
 .hero__cta-link {
@@ -438,7 +438,7 @@
 .section {
   max-width: 122rem;
   width: 100%;
-  margin: 0 auto 16rem auto;
+  /* margin: 0 auto 16rem auto; */
 }
 .section.fullbg {
   max-width: none;
@@ -500,7 +500,7 @@
 @media screen and (max-width: 767px) {
   .section {
     padding: 0 2rem;
-    margin-bottom: 8rem;
+    /* margin-bottom: 8rem; */
   }
 
   .section-head {
