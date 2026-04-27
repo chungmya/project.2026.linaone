@@ -4,6 +4,10 @@ TMR 이야기 	RE_ST0000V
 /* =========================================================
 .section 01 .section--story
 ========================================================= */
+.interview-area {
+  max-width: 122rem;
+  margin: 0 auto;
+}
 .story-list {
   display: flex;
   flex-direction: column;

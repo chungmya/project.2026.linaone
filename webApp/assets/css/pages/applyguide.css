@@ -6,7 +6,8 @@ section01 .section--tmrbegin
 ========================================================= */
 
 .tmrbegin-process {
-  margin-bottom: 8em;
+  margin: 0 auto 8em auto;
+  max-width: 122rem;
 }
 
 /* 상단 스텝 원형 프로세스 */
@@ -66,6 +67,10 @@ section01 .section--tmrbegin
 }
 
 /* 하단 프로세스 상세 리스트 */
+.tmrbegin-info-wrap {
+  max-width: 122rem;
+  margin: 0 auto;
+}
 .process-info {
   list-style: none;
   padding: 0;
@@ -219,7 +224,7 @@ section02 .section--faq
 ========================================================= */
 .section--faq {
   background-color: #f0f5ff;
-  padding: 16rem 4rem;
+  padding: 16rem 4rem !important;
   margin-bottom: 0;
 }
 /* 
@@ -227,7 +232,7 @@ section02 .section--faq
 */
 @media screen and (max-width: 767px) {
   .section--faq {
-    padding: 8rem 2rem;
+    padding: 8rem 2rem !important;
   }
 }
 
