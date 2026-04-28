@@ -1108,7 +1108,7 @@ body.modal-open {
     height: 4.8rem;
   }
 
-  /* 평소에는 스크롤 없음 */
+  /* 평소에는 스크롤 없음 넘치면 스크롤 */
   .modal--full .modal-body {
     overflow: hidden;
   }
@@ -1425,25 +1425,32 @@ Modal 약관 동의, 성향 테스트 결과, 성향 테스트 content 관련 �
 
 /* 상담 성향 테스트 결과 내용 */
 .test-result {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 530 / 583;
+  min-height: 100%;
+
   background-image: linear-gradient(
     180deg,
     rgba(21, 15, 150, 0.16) -0.07%,
     rgba(255, 255, 255, 0) 99.02%
   );
-  min-height: 100%;
-  position: relative;
-  width: 100%;
-  aspect-ratio: 530/583;
+
+  overflow: hidden;
+}
+.test-result::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 2px solid #1f2732;
 }
 
 /* 배경 가운데 블러셔 */
 .test-result__frame {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='418' height='418' viewBox='0 0 418 418' fill='none'%3E%3Cg filter='url(%23filter0_f_1673_3901)'%3E%3Cpath d='M193.414 107.199C201.353 97.6027 216.065 97.6027 224.004 107.199C229.389 113.707 238.302 116.096 246.219 113.151C257.892 108.81 270.634 116.167 272.711 128.447C274.12 136.775 280.645 143.3 288.973 144.709C301.253 146.786 308.61 159.528 304.268 171.201C301.324 179.118 303.713 188.031 310.221 193.416C319.817 201.355 319.817 216.067 310.221 224.006C303.713 229.391 301.324 238.304 304.268 246.221C308.61 257.894 301.253 270.636 288.973 272.713C280.645 274.122 274.12 280.647 272.711 288.975C270.634 301.255 257.892 308.612 246.219 304.27C238.302 301.326 229.389 303.715 224.004 310.223C216.065 319.819 201.353 319.819 193.414 310.223C188.029 303.715 179.116 301.326 171.199 304.27C159.526 308.612 146.784 301.255 144.707 288.975C143.298 280.647 136.773 274.122 128.445 272.713C116.165 270.636 108.808 257.894 113.149 246.221C116.094 238.304 113.705 229.391 107.197 224.006C97.6008 216.067 97.6008 201.355 107.197 193.416C113.705 188.031 116.094 179.118 113.149 171.201C108.808 159.528 116.165 146.786 128.445 144.709C136.773 143.3 143.298 136.775 144.707 128.447C146.784 116.167 159.526 108.81 171.199 113.151C179.116 116.096 188.029 113.707 193.414 107.199Z' fill='white'/%3E%3C/g%3E%3Cdefs%3E%3Cfilter id='filter0_f_1673_3901' x='0' y='0' width='417.418' height='417.422' filterUnits='userSpaceOnUse' color-interpolation-filters='sRGB'%3E%3CfeFlood flood-opacity='0' result='BackgroundImageFix'/%3E%3CfeBlend mode='normal' in='SourceGraphic' in2='BackgroundImageFix' result='shape'/%3E%3CfeGaussianBlur stdDeviation='50' result='effect1_foregroundBlur_1673_3901'/%3E%3C/filter%3E%3C/defs%3E%3C/svg%3E");
+  background-image: url('/assets/images/common/blur_white.png');
   background-repeat: no-repeat;
   background-position: 50% 50%;
   background-size: cover;
-  width: 100%;
-  height: 100%;
 }
 
 /* ===== 프레임 래퍼 (3분할 이미지 조합) ===== */
@@ -1477,21 +1484,11 @@ Modal 약관 동의, 성향 테스트 결과, 성향 테스트 content 관련 �
   pointer-events: none;
   user-select: none;
 }
-.frame-result__top::before {
-  content: '';
-  border-top: 2px solid #1f2732;
-  display: block;
-  margin: auto 10%;
-}
 
 .frame-result__middle {
   flex: 1;
   display: flex;
   flex-direction: column;
-  border-right: 2px solid #1f2732;
-  border-left: 2px solid #1f2732;
-  /* background-image: url('/assets/images/common/border_back.png'); */
-  /* background-repeat: no-repeat; */
 }
 
 .frame-result__bottom {
@@ -1509,14 +1506,6 @@ Modal 약관 동의, 성향 테스트 결과, 성향 테스트 content 관련 �
   bottom: 0;
   height: 6rem;
   width: 100%;
-}
-
-.frame-result__bottom::before {
-  content: '';
-  border-bottom: 2px solid #1f2732;
-  display: block;
-  margin: auto 10%;
-  height: 6rem;
 }
 
 /* 내부 콘텐츠 배치 보정 */
@@ -1598,22 +1587,16 @@ Modal 약관 동의, 성향 테스트 결과, 성향 테스트 content 관련 �
     display: block;
   }
 
+  .test-result::before {
+    border: 1px solid #1f2732;
+  }
   .frame-result__top,
   .frame-result__bottom {
     width: 100%;
-    height: 4rem;
+    height: 3.2rem;
   }
   .frame-result__middle {
     background-size: 100% 100%;
-  }
-  .frame-result__top::before {
-    margin: auto 10%;
-    width: 100%;
-    height: 4rem;
-  }
-  .frame-result__bottom::before {
-    margin: auto 10%;
-    height: 4rem;
   }
 
   .test-result__contents {
@@ -1633,10 +1616,10 @@ Modal 약관 동의, 성향 테스트 결과, 성향 테스트 content 관련 �
     font-size: 2.4rem;
   }
   .test-result__img {
-    max-width: 14.4rem;
+    max-width: 12.8rem;
     width: 100%;
-    height: 14.4 rem;
-    margin: 2.4rem auto;
+    height: 12.8rem;
+    margin: 2.4rem auto 4rem auto;
   }
   .test-result__desc {
     font-size: 1.6rem;
@@ -1765,16 +1748,18 @@ Accordion
 @media screen and (max-width: 767px) {
   .cust-accordion {
     gap: 1.2rem;
+    min-width: 23rem;
   }
 
   .cust-accordion .accordion-item {
-    padding: 2.4rem 2rem;
+    padding: 2.4rem 1.6rem;
     border-radius: 2.4rem;
   }
 
   .cust-accordion .accordion-item .accordion-header .accordion-button {
     font-size: var(--font-size-h4-mo, 1.8rem);
     padding-right: 4rem;
+    align-items: flex-start;
   }
   .cust-accordion
     .accordion-item
@@ -1796,6 +1781,8 @@ Accordion
     .accordion-button::after {
     width: 2.13rem;
     height: 2.13rem;
+    top: 0;
+    transform: translateY(0);
   }
 }
 

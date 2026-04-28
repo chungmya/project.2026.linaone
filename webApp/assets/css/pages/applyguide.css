@@ -6,8 +6,8 @@ section01 .section--tmrbegin
 ========================================================= */
 
 .tmrbegin-process {
-  margin: 0 auto 8em auto;
   max-width: 122rem;
+  margin: 0 auto 8rem auto;
 }
 
 /* 상단 스텝 원형 프로세스 */
@@ -54,16 +54,15 @@ section01 .section--tmrbegin
 /* 스텝 사이 화살표 */
 .tmrbegin-item:not(:last-child)::after {
   content: '';
+  background: url('/assets/images/common/icon_arrow--gray.svg') no-repeat
+    center / 100% auto;
   position: absolute;
-  right: -2.25rem;
+  right: -2.3rem;
   top: 50%;
   transform: translate(50%, -50%);
-  width: 0;
-  height: 0;
-  border-top: 0.8rem solid transparent;
-  border-bottom: 0.8rem solid transparent;
-  border-left: 1.2rem solid #9aa5b3;
   z-index: 1;
+  width: 1.6rem;
+  height: 1.6rem;
 }
 
 /* 하단 프로세스 상세 리스트 */
@@ -101,7 +100,7 @@ section01 .section--tmrbegin
   display: flex;
   align-items: flex-start;
   gap: 2.4rem;
-  flex: 0 0 40.5rem;
+  flex: 0 0 42.5rem;
   font-size: var(--font-size-h3-pc, 3rem);
 }
 
@@ -159,22 +158,25 @@ section01 .section--tmrbegin
 */
 @media screen and (max-width: 767px) {
   .tmrbegin-process {
-    margin-right: 2rem;
+    width: 100%;
     margin-bottom: 4.8rem;
+    max-width: 32rem;
   }
 
   .tmrbegin-step {
+    max-width: 29.2rem;
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 1.44rem;
-    margin: 0 auto;
+    gap: 0.8rem 2.8rem;
     list-style: none;
     justify-items: center;
   }
 
   /* 스텝 사이 화살표 */
   .tmrbegin-item:not(:last-child)::after {
-    right: -2.2rem;
+    right: -1.6rem;
+    width: 1.2rem;
+    height: 1.2rem;
   }
   .tmrbegin-item {
     max-width: 12.8rem;
@@ -199,6 +201,10 @@ section01 .section--tmrbegin
   }
 
   /* 하단 상세 설명 */
+  .process-info {
+    min-width: 32rem;
+    margin: 0 auto;
+  }
   .process-info__item {
     flex-direction: column;
     gap: 1.2rem;

@@ -70,6 +70,7 @@ floating-btn
     transform 0.3s ease;
   opacity: 0;
   font-weight: 400;
+  padding-top: var(--padding-top-30);
 }
 
 .floating-cta.is-active .floating-cta__text {
