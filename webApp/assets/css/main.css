@@ -160,7 +160,7 @@
   line-height: 1;
 }
 .hero__cta-link .text-apply {
-  padding-top: var(--padding-top-20);
+  padding-top: var(--padding-top-30);
 }
 .hero__cta-link span img {
   max-width: 4rem;

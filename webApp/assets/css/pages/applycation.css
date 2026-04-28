@@ -14,6 +14,7 @@
   overflow: visible;
 }
 
+/* 카드 영역 */
 .card-back {
   position: absolute;
   top: 50%;
@@ -40,6 +41,17 @@
   position: absolute;
   inset: 0;
   z-index: 1;
+  animation: shakeCard 0.7s ease-in forwards;
+  animation-iteration-count: 1;
+  animation-delay: 1s;
+}
+@keyframes shakeCard {
+  0% {
+    transform: rotateY(0);
+  }
+  100% {
+    transform: rotateY(360deg);
+  }
 }
 .card-front img {
   width: 100%;
@@ -69,7 +81,7 @@
   width: 20rem;
   bottom: 8rem;
   left: -4.5rem;
-  animation: float-b 3.8s ease-in-out infinite 0.5s;
+  animation: float-b 3.8s ease-in-out infinite;
 }
 @keyframes float-a {
   0%,
@@ -105,6 +117,7 @@
   justify-content: center;
   gap: 3.2rem;
   margin: 0 auto;
+  box-shadow: 0 15.2px 30.4px 0 rgba(0, 0, 0, 0.16);
 }
 .character-cta__text {
   font-family: var(--font-family-point);
@@ -112,6 +125,7 @@
   font-size: var(--font-size-h4-pc, 2.6rem);
   line-height: 136%;
   letter-spacing: -0.26px;
+  padding-top: var(--padding-top-40);
 }
 .character-cta__icon {
   max-width: 4rem;
@@ -121,13 +135,16 @@
 
 @media screen and (max-width: 767px) {
   .character__cards {
-    width: 25.4rem;
-    height: 32rem;
+    width: 29.9rem;
+    height: 36.5rem;
   }
   .card-back img {
-    max-width: 19rem;
-    height: 24.7rem;
+    max-width: 21rem;
+    height: 26.7rem;
     width: 100%;
+  }
+  .card-back--left {
+    left: -37%;
   }
   .character__btn {
     max-width: 24rem;
@@ -167,7 +184,7 @@
 }
 .section--experience__inner {
   background: url('/assets/images/common/bg_gradient.png') no-repeat center /
-    cover;
+    100% 100%;
   padding-top: 14rem;
   text-align: center;
   color: var(--color-text-white, #fff);
@@ -229,8 +246,8 @@
   padding: 8rem 3.2rem 5.6rem 3.2rem;
   color: #333;
   box-shadow: 0 2rem 4rem 0 rgba(0, 0, 0, 0.1);
-  transition: transform 0.3s ease;
   flex: 1;
+  opacity: 0;
 }
 
 .experience-item__img img {
@@ -574,6 +591,17 @@
   position: absolute;
   top: -2.5rem;
   right: 25%;
+  animation: float-c 3.2s ease-in-out infinite;
+}
+
+@keyframes float-c {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
 }
 
 /* ────────────────────────────

@@ -64,12 +64,12 @@
       <section class="hero" aria-label="메인 배너">
         <div class="hero__inner">
           <div class="hero__objects" aria-hidden="true">
-            <span class="hero__obj hero__obj--star motion motion--late fade-in"></span>
-            <span class="hero__obj hero__obj--flower motion motion--late fade-in"></span>
-            <span class="hero__obj hero__obj--circle motion motion--late fade-in"></span>
-            <span class="hero__obj hero__obj--step motion motion--late fade-in"></span>
+            <span class="hero__obj hero__obj--star motion motion--late fade-up delay-2"></span>
+            <span class="hero__obj hero__obj--flower motion motion--late fade-up delay-2"></span>
+            <span class="hero__obj hero__obj--circle motion motion--late fade-up delay-2"></span>
+            <span class="hero__obj hero__obj--step motion motion--late fade-up delay-2"></span>
           </div>
-          <div class="main__content fade-up delay-3">
+          <div class="main__content motion fade-up">
             <p class="main__title">
               라이나 TMR, 도전하세요
             </p>
@@ -81,14 +81,15 @@
         </div>
 
         <div class="hero__cta">
-          <div class="hero__cta-btn motion fade-up--lg delay-4">
+          <div class="hero__cta-btn motion fade-up delay-2">
             <div class="ani-area">
               <div class="ani__icon-apply"><img src="/assets/images/common/image_chat.gif" alt="" loading="lazy">
               </div>
               <p class="hero__cta-text">프로신입 가능 여부를 확인하세요</p>
             </div>
-            <a class="hero__cta-link" target="RE_AP0000P.html">상담신청 바로가기<span><img
-                  src="/assets/images/common/button_arrow__pink.svg" alt=""></span></a>
+            <a class="hero__cta-link" target="RE_AP0000P.html">
+              <span class="text-apply">상담신청 바로가기</span><span><img src="/assets/images/common/button_arrow__pink.svg"
+                  alt=""></span></a>
           </div>
         </div>
       </section>
@@ -107,36 +108,43 @@
               <div class="character__cards">
                 <!-- 뒤카드 -->
                 <div class="card-back card-back--left">
-                  <img src="/assets/images/common/applycation_card_back_left.png" alt="">
+                  <div class="card-back__motion motion fade-in delay-1">
+                    <img src="/assets/images/common/applycation_card_back_left.png" alt="">
+                  </div>
                 </div>
+
                 <div class="card-back card-back--right">
-                  <img src="/assets/images/common/applycation_card_back_right.png" alt="">
+                  <div class="card-back__motion motion fade-in delay-1">
+                    <img src="/assets/images/common/applycation_card_back_right.png" alt="">
+                  </div>
                 </div>
                 <!-- 메인 카드 -->
-                <div class="card-front">
-                  <img src="/assets/images/common/applycation_card_front.png" alt="어떤 성향일까요?">
+                <div class="card-front motion fade-in delay-3">
+                  <img src="/assets/images/common/applycation_card_front.png" alt="">
                 </div>
+
                 <!-- 오브젝트 -->
-                <div class="obj obj--rocket">
+                <div class="obj obj--rocket motion fade-in">
                   <img src="/assets/images/common/applycation_object_plane.png" alt="">
                 </div>
                 <div class="obj obj--hand">
                   <img src="/assets/images/common/applycation_object_note.png" alt="">
                 </div>
               </div>
-              <div class="character-cta">
-                <a href="/" class="character__btn" aria-label="테스트 시작하기">
-                  <p class="character-cta__text">테스트 시작하기</p>
-                  <p class="character-cta__icon" aria-hidden="true"><img
-                      src="/assets/images/common/icon_arrow_floating_black.svg" alt="">
-                  </p>
-                </a>
-              </div>
+            </div>
+
+            <div class="character-cta motion fade-in delay-3">
+              <a href="/" class="character__btn" aria-label="테스트 시작하기">
+                <p class="character-cta__text">테스트 시작하기</p>
+                <p class="character-cta__icon" aria-hidden="true"><img
+                    src="/assets/images/common/icon_arrow_floating_black.svg" alt="">
+                </p>
+              </a>
             </div>
           </section>
 
           <!-- 이런 경험은 이미 프로입니다! -->
-          <section class="section section--experience fullbg">
+          <section class="section section--experience">
             <div class="section--experience__inner">
               <div class="section-head section-head--white motion fade-up">
                 <h3 class="section-head__title">이런 경험은<br class="mo-only"> <span class="point underline">이미
@@ -147,7 +155,7 @@
               </div>
               <div class="experience-card">
                 <ul class="experience-list">
-                  <li class="experience-item">
+                  <li class="experience-item motion scale-in">
                     <div class="experience-item__img">
                       <img src="/assets/images/common/img_experience-list_01.png" alt="전화 상담">
                     </div>
@@ -157,7 +165,7 @@
                       <p class="empty">&nbsp;</p>
                     </div>
                   </li>
-                  <li class="experience-item">
+                  <li class="experience-item motion scale-in">
                     <div class="experience-item__img">
                       <img src="/assets/images/common/img_experience-list_02.png" alt="교사">
                     </div>
@@ -167,7 +175,7 @@
                       <p class="empty">&nbsp;</p>
                     </div>
                   </li>
-                  <li class="experience-item">
+                  <li class="experience-item motion scale-in">
                     <div class="experience-item__img">
                       <img src="/assets/images/common/img_experience-list_03.png" alt="병원 관련 업종">
                     </div>
@@ -188,15 +196,15 @@
               <p class="section-head__desc">라이나는 <span class="point">차별화된 교육 체계</span>를 통해<br class="mo-only"> 빠르게
                 적응하고<br class="pc-only"> 전문가로 성장할 수<br class="mo-only"> 있도록 지원해 드려요.</p>
             </div>
-            <div class="process--timeline">
-              <div class="tl-row tl-step">
+            <div class="process--timeline motion-group stagger">
+              <div class="tl-row tl-step motion-item fade-in">
                 <div class="tl-step__btn tl-step__btn--navy"><span>면접 시작!</span></div>
               </div>
-              <div class="tl-row tl-badge">
+              <div class="tl-row tl-badge motion-item fade-in">
                 <span class="tl-badge__inner">면접 합격 🎉</span>
               </div>
 
-              <div class="tl-row tl-row--card tl-row--card--right">
+              <div class="tl-row tl-row--card tl-row--card--right motion-item fade-in">
                 <div class="tl-side tl-side--empty"></div>
                 <div class="tl-dot-center"><span class="tl-dot__circle"></span></div>
                 <div class="tl-side tl-side--right">
@@ -208,15 +216,15 @@
               </div>
 
 
-              <div class="tl-row tl-step">
+              <div class="tl-row tl-step motion-item fade-in">
                 <div class="tl-step__btn tl-step__btn--teal"><span>설계사 자격시험 응시</span></div>
               </div>
 
-              <div class="tl-row tl-badge">
+              <div class="tl-row tl-badge motion-item fade-in">
                 <span class="tl-badge__inner">시험 합격 🎉</span>
               </div>
 
-              <div class="tl-row tl-row--card tl-row--card--left">
+              <div class="tl-row tl-row--card tl-row--card--left motion-item fade-in">
                 <div class="tl-side tl-side--left">
                   <div class="tl-card">
                     <p class="tl-card__title">사전 교육</p>
@@ -227,11 +235,11 @@
                 <div class="tl-side tl-side--empty"></div>
               </div>
 
-              <div class="tl-row tl-step">
+              <div class="tl-row tl-step motion-item fade-in">
                 <div class="tl-step__btn tl-step__btn--teal"><span>TMR 활동 시작</span></div>
               </div>
 
-              <div class="tl-row tl-row--card tl-row--card--right">
+              <div class="tl-row tl-row--card tl-row--card--right motion-item fade-in">
                 <div class="tl-side tl-side--empty"></div>
                 <div class="tl-dot-center"><span class="tl-dot__circle"></span></div>
                 <div class="tl-side tl-side--right">
@@ -242,7 +250,7 @@
                 </div>
               </div>
 
-              <div class="tl-row tl-row--card tl-row--card--left">
+              <div class="tl-row tl-row--card tl-row--card--left motion-item fade-in">
                 <div class="tl-side tl-side--left">
                   <div class="tl-card">
                     <p class="tl-card__title">다양한 세일즈 콘텐츠</p>
@@ -252,7 +260,7 @@
                 <div class="tl-dot-center"><span class="tl-dot__circle"></span></div>
                 <div class="tl-side tl-side--empty"></div>
               </div>
-              <div class="tl-row tl-step final-step">
+              <div class="tl-row tl-step final-step motion-item fade-in">
                 <div class="tl-step__btn tl-step__btn--navy-lg"><span>TM 전문가로 성장!</span></div>
               </div>
 
