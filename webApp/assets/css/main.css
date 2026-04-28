@@ -888,29 +888,35 @@
   display: block;
   max-width: 12.8rem;
   width: 100%;
-  height: auto;
+  height: 100%;
 
   clip-path: inset(100% 0 0 0);
-  transition: clip-path 1.6s var(--motion-ease);
+  transition-property: clip-path;
+  transition-duration: 1.6s;
+  transition-timing-function: var(--motion-ease);
+  transition-delay: 0s;
   will-change: clip-path;
 }
-
-/* 순차 딜레이 */
-.income-chart-motion .income-chart__col:nth-child(1) .income-chart__bar-img {
-  transition-delay: 0.1s;
-}
-
-.income-chart-motion .income-chart__col:nth-child(2) .income-chart__bar-img {
-  transition-delay: 0.45s;
-}
-
-.income-chart-motion .income-chart__col:nth-child(3) .income-chart__bar-img {
-  transition-delay: 0.8s;
-}
-
 /* is-show가 붙었을 때 아래에서 위로 차오름 */
 .income-chart__col.is-show .income-chart__bar-img {
   clip-path: inset(0 0 0 0);
+}
+
+/* 순차 딜레이 */
+/* 하위 40% */
+.income-chart__bar--low .income-chart__bar-img {
+  transition-delay: 0.1s;
+  transition-duration: 1.3s;
+}
+/* 평균 소득: 더 느리게 */
+.income-chart__bar--middle .income-chart__bar-img {
+  transition-delay: 0.4s;
+  transition-duration: 2.8s;
+}
+/* 상위 30% */
+.income-chart__bar--high .income-chart__bar-img {
+  transition-delay: 0.1s;
+  transition-duration: 1.3s;
 }
 
 /* 위 라벨 (금액) */
@@ -931,6 +937,7 @@
   margin-top: 1.2rem;
   white-space: nowrap;
 }
+
 /* 말풍선 래퍼 */
 .income-chart__highlight-wrap {
   display: flex;
@@ -938,16 +945,6 @@
   align-items: center;
   margin-bottom: 1rem;
   animation: bubble 1.2s ease-in-out infinite;
-}
-/* 말풍선 애니메이션 */
-@keyframes bubble {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-0.5rem);
-  }
 }
 
 /* 말풍선 배지 */
@@ -961,14 +958,47 @@
   margin-bottom: 0;
 }
 /* 말풍선 꼬리 삼각형 */
-.income-chart__bubble-tail {
-  display: block;
+.income-chart__highlight::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -0.8rem;
+  transform: translateX(-50%);
+
   width: 0;
   height: 0;
   border-left: 7px solid transparent;
   border-right: 7px solid transparent;
   border-top: 8px solid #150f96;
 }
+
+/* 말풍선 실제 내용: 처음에는 숨김 */
+.income-chart__highlight {
+  opacity: 0;
+  transform: translateY(1rem);
+  transition:
+    opacity 0.5s ease,
+    transform 0.5s ease;
+}
+
+/* 평균 소득 그래프가 보일 타이밍에 맞춰 등장 */
+.income-chart__col.is-show .income-chart__highlight {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 2.2s;
+}
+
+/* 말풍선 두둥실 떠 있는 애니메이션  */
+@keyframes bubble {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-0.5rem);
+  }
+}
+
 .income-chart__bubble-dot {
   display: block;
   width: 1.2rem;
@@ -980,6 +1010,15 @@
   margin-bottom: -0.6rem;
   position: relative;
   z-index: 1;
+
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+/* 평균 소득 그래프가 보일 타이밍에 맞춰 등장 */
+.income-chart__col.is-show .income-chart__bubble-dot {
+  opacity: 1;
+  transition-delay: 2.2s;
 }
 
 /* ===== 태블릿 (768px ~ 1199px) ===== */
@@ -1096,10 +1135,10 @@
   }
 
   .income-chart {
-    margin-top: 3.5rem;
+    margin-top: 2.9rem;
   }
   .income-chart__bars {
-    height: 22.9rem;
+    height: 17.9rem;
     gap: 1.6rem;
   }
   .income-chart__col {
@@ -1113,6 +1152,9 @@
     max-width: 6.2rem;
     width: 100%;
     height: auto;
+  }
+  .income-chart__bar--high .income-chart__bar-img {
+    height: 12.4rem;
   }
 
   .income-chart__label-top {
@@ -1225,11 +1267,23 @@
 @media (min-width: 768px) and (max-width: 1199px) {
   .benefit-card__content {
     padding: 4rem 3rem 4rem 3rem;
+    height: 31.5rem;
   }
   .benefit-card__media {
     top: 4rem;
     right: 3rem;
-    width: 10rem;
+    width: 9.8rem;
+  }
+  .benefit-card__media img {
+    width: 100%;
+    max-width: 9.8rem;
+    height: 8.8rem;
+  }
+  .benefit-card__title {
+    font-size: 2.5rem;
+  }
+  .benefit-card__desc {
+    font-size: 1.6rem;
   }
 }
 
@@ -1238,11 +1292,13 @@
     grid-template-columns: repeat(1, minmax(0, 1fr));
     gap: 0.8rem;
     min-width: 32rem;
+    max-width: 40rem;
+    width: 100%;
   }
   .benefit-card__content {
-    padding: 8rem 2.4rem 3.2rem 3.2rem;
+    padding: 2.8rem 2.4rem 3.2rem 3.2rem;
     border-radius: 4rem;
-    min-height: 22.6rem;
+    min-height: 25rem;
   }
 
   .benefit-card__title {
@@ -1256,7 +1312,7 @@
   .benefit-card__media {
     width: 8rem;
     height: 8rem;
-    right: 2.9;
+    right: 2.4rem;
     top: 2.8rem;
   }
 
@@ -1272,15 +1328,6 @@
   }
   .benefit-list .benefit-card--4 {
     order: 3;
-  }
-
-  .benefit-card__content {
-    padding: 4rem 3rem;
-  }
-
-  .benefit-card__media {
-    width: 12rem;
-    right: 2rem;
   }
 }
 
