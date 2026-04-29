@@ -1,0 +1,259 @@
+/* =========================================
+   floating-cta--typeB (wrapper)
+   ========================================= */
+
+.floating-cta--typeB {
+  position: fixed;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  /* left: 50%; */
+  bottom: 8rem;
+  /* transform: translate(-50%, 2rem); */
+  z-index: 1000;
+  /* transition:
+    opacity 0.4s ease,
+    visibility 0.4s ease,
+    transform 0.35s ease; */
+}
+
+/* =========================================
+   cta-pill: 항상 존재하는 배경 pill
+   - width만 줄어들고 배경색 유지
+   ========================================= */
+
+.cta-pill {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 153rem;
+  width: 100%;
+  height: 13.6rem;
+  border-radius: 10rem;
+  background: #ff1493;
+  box-shadow: 0 2rem 4rem 0 rgba(0, 0, 0, 0.16);
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  /* margin: 0 auto; */
+}
+
+/* hero 벗어나면 pill width 축소 */
+.floating-cta--typeB.is-reduced .cta-pill {
+  max-width: 60rem;
+  /* width: 100%; */
+  height: 11.2rem;
+}
+
+/* =========================================
+   상태 1: 넓은 형태 콘텐츠 (--full)
+   ========================================= */
+
+.cta-pill__inner--full {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2rem 2rem 2rem 24rem;
+  opacity: 1;
+  transition: all 0.3s ease;
+  pointer-events: auto;
+}
+
+/* hero 벗어나면 --full 숨김 */
+.floating-cta--typeB.is-reduced .cta-pill__inner--full {
+  opacity: 0;
+  padding: 0;
+  pointer-events: none;
+}
+
+.floating-cta--typeB.is-reduced .cta-pill__inner--full .ani__icon-apply,
+.floating-cta--typeB.is-reduced .cta-pill__inner--full .hero__cta-text,
+.floating-cta--typeB.is-reduced .cta-pill__inner--full .hero__cta-link {
+  display: none;
+}
+
+.ani__icon-apply {
+  position: absolute;
+  width: 22rem;
+  height: 22rem;
+  top: 0;
+  left: 0;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.ani__icon-apply img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.hero__cta-text {
+  font-family: var(--font-family-point);
+  font-size: 3rem;
+  color: #fff;
+  text-align: center;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.hero__cta-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3.8rem;
+  flex-shrink: 0;
+  padding: 2.8rem 3.2rem 2.8rem 4.8rem;
+  border-radius: 10rem;
+  background: #fff;
+  font-family: var(--font-family-point);
+  color: var(--color-text-highlighted, #ff1493);
+  font-size: 2.6rem;
+  letter-spacing: -0.026rem;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.hero__cta-link span img {
+  width: 4rem;
+  height: 4rem;
+  display: block;
+}
+
+/* =========================================
+   상태 2: 축소형 콘텐츠 (--small)
+   ========================================= */
+
+.cta-pill__inner--small {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3.2rem;
+  text-decoration: none;
+  opacity: 0;
+  transition: opacity 0.25s ease 0.15s; /* --full 사라진 후 등장 */
+  pointer-events: none;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+/* hero 벗어나면 --small 노출 */
+.floating-cta--typeB.is-reduced .cta-pill__inner--small {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.cta-pill__inner--small:hover .cta-pill {
+  background: #a50164;
+}
+
+.floating-cta__text {
+  font-family: var(--font-family-point);
+  font-size: 3.2rem;
+  font-weight: 400;
+  color: #fff;
+  margin: 0;
+  opacity: 1;
+}
+
+.floating-cta__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 4.8rem;
+  height: 4.8rem;
+  flex-shrink: 0;
+}
+
+.floating-cta__icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.cta-pill__inner--small:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -4px;
+  border-radius: 999px;
+}
+
+/* =========================================
+   반응형
+   ========================================= */
+
+.mo-only {
+  display: none;
+}
+
+@media (min-width: 768px) and (max-width: 1199px) {
+  /* .cta-pill {
+    width: 70rem;
+  }
+
+  .floating-cta--typeB.is-reduced .cta-pill {
+    width: 60rem;
+  } */
+}
+
+@media screen and (max-width: 767px) {
+  .mo-only {
+    display: block;
+  }
+
+  .floating-cta--typeB {
+    bottom: 10rem;
+  }
+
+  .cta-pill {
+    width: calc(100vw - 4rem);
+    height: 23.6rem;
+    border-radius: 4rem;
+  }
+
+  .floating-cta--typeB.is-reduced .cta-pill {
+    width: 30rem;
+    border-radius: 10rem;
+    height: 7.2rem;
+  }
+
+  .cta-pill__inner--full {
+    flex-direction: column;
+    padding: 0 2.4rem 2.4rem 2.4rem;
+    justify-content: flex-end;
+    gap: 1.6rem;
+  }
+
+  .ani__icon-apply {
+    width: 14rem;
+    height: 14rem;
+  }
+
+  .hero__cta-text {
+    font-size: 2.2rem;
+  }
+
+  .hero__cta-link {
+    font-size: 2rem;
+    padding: 2rem 2.4rem 2rem 3.2rem;
+    gap: 2rem;
+  }
+
+  .hero__cta-link span img {
+    width: 3rem;
+    height: 3rem;
+  }
+
+  .floating-cta__text {
+    font-size: 2rem;
+    margin-top: -0.3rem;
+  }
+
+  .floating-cta__icon {
+    width: 3.2rem;
+    height: 3.2rem;
+  }
+}
