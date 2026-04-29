@@ -1,6 +1,24 @@
 /* =========================================================
 지원자격 RE_CA0000V
 ========================================================= */
+
+/* hero 오브젝트 */
+/* ===========================================================
+main.css랑 공통, 위치 다르면 부모클래스 추가 modifier
+============================================================== */
+.bg-objects--sub03 .hero__obj--spring {
+  background-image: url('/assets/images/common/hero__object-PR-01.png');
+}
+.bg-objects--sub03 .hero__obj--doughnut {
+  background-image: url('/assets/images/common/hero__object-PR-02.png');
+}
+.bg-objects--sub03 .hero__obj--flower {
+  background-image: url('/assets/images/common/hero__object-PR-03.png');
+}
+.bg-objects--sub03 .hero__obj--blur {
+  background-image: url('/assets/images/common/hero__object-PR-04.png');
+}
+
 /* =========================================================
 section01 .section--tmrbegin
 ========================================================= */

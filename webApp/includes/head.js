@@ -3,6 +3,8 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
 
+  <link rel="preload" href="/fonts/JalnanGothic.woff2" as="font" type="font/woff2" crossorigin />
+
   <link rel="stylesheet" href="/assets/css/common/common.css" />
   <link rel="stylesheet" href="/assets/css/common/layout.css" />
   

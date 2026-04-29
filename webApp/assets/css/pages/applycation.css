@@ -2,6 +2,35 @@
 지원자격 RE_CA0000V
 ========================================================= */
 
+/* hero 오브젝트 */
+/* ===========================================================
+main.css랑 공통, 위치 다르면 부모클래스 추가 modifier
+============================================================== */
+.bg-objects--sub01 .hero__obj--hash {
+  background-image: url('/assets/images/common/hero__object-CA-01.png');
+}
+.bg-objects--sub01 .hero__obj--chain {
+  background-image: url('/assets/images/common/hero__object-CA-02.png');
+}
+.bg-objects--sub01 .hero__obj--skew {
+  background-image: url('/assets/images/common/hero__object-CA-03.png');
+}
+.bg-objects--sub01 .hero__obj--hashblur {
+  background-image: url('/assets/images/common/hero__object-CA-04.png');
+}
+
+/* 
+테블렛
+*/
+@media (min-width: 768px) and (max-width: 1199px) {
+}
+
+/* 
+  모바일
+  */
+@media screen and (max-width: 767px) {
+}
+
 /* =========================================================
 .section 01 .section--jobstyle
 ========================================================= */
