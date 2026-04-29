@@ -46,7 +46,7 @@
 .hero {
   position: relative;
   width: 100%;
-  max-width: 184rem;
+  /* max-width: 184rem; */
   margin: 0 auto;
   padding: 0 4rem;
 }
@@ -68,7 +68,7 @@
   text-align: center;
   z-index: 5;
   position: relative;
-  margin-top: -4rem;
+  margin-top: -9rem;
 }
 
 .main__title {
@@ -311,11 +311,11 @@
   }
   .hero__inner {
     border-radius: 4rem;
-    height: clamp(48rem, 62vh, 54rem);
+    height: clamp(48rem, 65vh, 54rem);
   }
 
   .main__content {
-    margin-top: -4rem;
+    margin-top: -10rem;
   }
 
   .main__content {

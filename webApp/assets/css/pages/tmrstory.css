@@ -8,17 +8,27 @@ main.css랑 공통, 위치 다르면 부모클래스 추가 modifier
 ============================================================== */
 .bg-objects--sub02 .hero__obj--pill {
   background-image: url('/assets/images/common/hero__object-ST-01.png');
+  width: clamp(11.6rem, 9.8vw, 22rem);
+  top: clamp(-10rem, -4.8vw, -5rem);
+  left: 20%;
 }
 .bg-objects--sub02 .hero__obj--star {
   background-image: url('/assets/images/common/hero__object-ST-02.png');
+  width: clamp(13.2rem, 12vw, 23.9rem);
+  top: 27%;
+  right: clamp(-7rem, -3vw, -5rem);
 }
 .bg-objects--sub02 .hero__obj--flower {
   background-image: url('/assets/images/common/hero__object-ST-03.png');
+  width: clamp(20.4rem, 17vw, 36rem);
+  right: 15%;
+  bottom: clamp(-12rem, -3.8vw, -7rem);
 }
 .bg-objects--sub02 .hero__obj--pillblur {
   background-image: url('/assets/images/common/hero__object-ST-04.png');
+  left: clamp(-10rem, -5.5vw, -4rem);
+  bottom: 21%;
 }
-
 /* 
 테블렛
 */
@@ -29,6 +39,17 @@ main.css랑 공통, 위치 다르면 부모클래스 추가 modifier
   모바일
   */
 @media screen and (max-width: 767px) {
+  .bg-objects--sub02 .hero__obj--pill {
+    left: 17.5rem;
+  }
+  .bg-objects--sub02 .hero__obj--star {
+    right: -7.5rem;
+  }
+  .bg-objects--sub02 .hero__obj--flower {
+    width: clamp(20.4rem, 53.8vw, 22rem);
+    left: 31%;
+    bottom: clamp(-12rem, -5vw, -7rem);
+  }
 }
 
 /* =========================================================

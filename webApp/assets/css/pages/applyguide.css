@@ -8,15 +8,42 @@ main.css랑 공통, 위치 다르면 부모클래스 추가 modifier
 ============================================================== */
 .bg-objects--sub03 .hero__obj--spring {
   background-image: url('/assets/images/common/hero__object-PR-01.png');
+  top: clamp(-10rem, -4.5vw, -5rem);
+  left: 23%;
 }
 .bg-objects--sub03 .hero__obj--doughnut {
   background-image: url('/assets/images/common/hero__object-PR-02.png');
+  width: clamp(13.2rem, 11.8vw, 23.9rem);
+  right: clamp(-7rem, -2.8vw, -5rem);
 }
 .bg-objects--sub03 .hero__obj--flower {
   background-image: url('/assets/images/common/hero__object-PR-03.png');
+  width: clamp(20.4rem, 18vw, 36rem);
+  right: 13%;
+  bottom: clamp(-12rem, -5vw, -7rem);
 }
 .bg-objects--sub03 .hero__obj--blur {
   background-image: url('/assets/images/common/hero__object-PR-04.png');
+  width: clamp(10.4rem, 13vw, 26rem);
+  bottom: 22%;
+}
+
+@media screen and (max-width: 767px) {
+  .bg-objects--sub03 .hero__obj--spring {
+    left: 17.5rem;
+  }
+  .bg-objects--sub03 .hero__obj--doughnut {
+    width: clamp(13.2rem, 15vw, 23.9rem);
+    right: -7rem;
+  }
+  .bg-objects--sub03 .hero__obj--flower {
+    width: clamp(20.4rem, 50vw, 22rem);
+    left: 31%;
+    bottom: -8rem;
+  }
+  .bg-objects--sub03 .hero__obj--blur {
+    bottom: 6rem;
+  }
 }
 
 /* =========================================================

@@ -29,6 +29,15 @@ main.css랑 공통, 위치 다르면 부모클래스 추가 modifier
   모바일
   */
 @media screen and (max-width: 767px) {
+  .bg-objects--sub01 .hero__obj--chain {
+    top: 50%;
+  }
+  .bg-objects--sub01 .hero__obj--skew {
+    bottom: -8rem;
+  }
+  .bg-objects--sub01 .hero__obj--hashblur {
+    left: -3rem;
+  }
 }
 
 /* =========================================================

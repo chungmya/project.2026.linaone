@@ -1064,8 +1064,20 @@ body.modal-open {
 
 /*--- .modal--compact ---*/
 .modal--compact .modal-wrap {
+  position: relative;
   max-width: 60rem;
-  margin: 5% auto 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  margin: 0 auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal--compact .modal-dialog {
+  height: auto;
 }
 .modal--compact .modal-header {
   height: 8.8rem;
@@ -1264,6 +1276,11 @@ body.modal-open {
   /* 푸터 */
   .modal--default .modal-footer {
     padding: 1.2rem 0.8rem;
+  }
+
+  /* ..modal--compact */
+  .modal--compact .modal-wrap {
+    display: block;
   }
 
   /*--- .modal--sm : 개인정보처리방침 게이트 팝업 ---*/
