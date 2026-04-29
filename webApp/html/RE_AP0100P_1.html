@@ -27,10 +27,12 @@
         <div class="page-content__inner">
           <section class="section section--align">
             <h3 class="blind">이번 달 상담 혜택</h3>
-            <button class="btn primary" type="button" onclick="POPUP.modal.open({id:'eventModal'})">이탈방지
-              이벤트 모달</button>
-            <button class="btn primary" type="button" onclick="POPUP.modal.open({id:'noticeModal'})">이탈방지 모달
-              혜택 없음</button>
+            <div class="btn-area multiple">
+              <button class="btn primary btn-multi" type="button" onclick="POPUP.modal.open({id:'eventModal'})">이탈방지
+                이벤트 모달</button>
+              <button class="btn primary btn-multi" type="button" onclick="POPUP.modal.open({id:'noticeModal'})">이탈방지
+                일반 모달</button>
+            </div>
           </section>
         </div>
       </div>

@@ -1,44 +1,90 @@
-/**
- * floating-cta--typeB 스크롤 제어
- *
- * 동작 흐름:
- *  1. hero 완전히 벗어남 → .is-reduced (pill width 축소 + --small 콘텐츠로 전환)
- *  2. hero로 다시 올라옴 → .is-reduced 제거 (원래 상태 복원) */
+gsap.registerPlugin(Flip);
 
-(function () {
-  const cta = document.getElementById('floating-cta--typeB');
-  const heroSection = document.querySelector('.hero'); // ← 실제 hero 선택자로 변경
+const floatingCta = document.querySelector('.floating-cta--typeB');
+const pill = document.querySelector('.cta-pill');
+const full = document.querySelector('.cta-pill__inner--full');
+const small = document.querySelector('.cta-pill__inner--small');
 
-  if (!cta || !heroSection) return;
+function setFloatingReduced(isReduced) {
+  const state = Flip.getState(pill, full);
 
-  let ticking = false;
+  floatingCta.classList.toggle('is-reduced', isReduced);
 
-  function update() {
-    const heroRect = heroSection.getBoundingClientRect();
-    const heroHeight = heroSection.offsetHeight;
-    const scrolledInHero = -heroRect.top;
+  Flip.from(state, {
+    duration: 0.65,
+    ease: 'expo.out',
+    absolute: true,
+    nested: false,
+    prune: true,
+  });
 
-    // hero 완전히 벗어나면 축소 전환
-    if (heroRect.bottom <= 0) {
-      cta.classList.add('is-reduced');
-    } else {
-      cta.classList.remove('is-reduced');
-    }
+  gsap.killTweensOf([full, small]);
 
-    ticking = false;
+  if (isReduced) {
+    gsap
+      .timeline()
+      .to(
+        full,
+        {
+          autoAlpha: 0,
+          duration: 0.3,
+          ease: 'none',
+        },
+        0
+      )
+      .fromTo(
+        small,
+        {
+          autoAlpha: 0,
+        },
+        {
+          autoAlpha: 1,
+          duration: 0.5,
+          ease: 'power1.out',
+        },
+        0.24
+      );
+  } else {
+    gsap
+      .timeline()
+      .to(
+        small,
+        {
+          autoAlpha: 0,
+          duration: 0.1,
+          ease: 'none',
+        },
+        0
+      )
+      .fromTo(
+        full,
+        {
+          autoAlpha: 0,
+        },
+        {
+          autoAlpha: 1,
+          duration: 0.24,
+          ease: 'power1.out',
+        },
+        0.14
+      );
   }
+}
+const hero = document.querySelector('.hero');
+let isReduced = false;
 
-  window.addEventListener(
-    'scroll',
-    () => {
-      if (!ticking) {
-        requestAnimationFrame(update);
-        ticking = true;
-      }
-    },
-    { passive: true }
-  );
+const observer = new IntersectionObserver(
+  ([entry]) => {
+    const nextReduced = !entry.isIntersecting;
 
-  // 새로고침 시 초기 상태 반영
-  update();
-})();
+    if (nextReduced === isReduced) return;
+
+    isReduced = nextReduced;
+    setFloatingReduced(isReduced);
+  },
+  {
+    threshold: 0,
+  }
+);
+
+observer.observe(hero);
