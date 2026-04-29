@@ -400,7 +400,7 @@
     width: clamp(20.4rem, 54.4vw, 22rem);
     left: 34%;
     right: auto;
-    bottom: -6.5rem;
+    bottom: -8rem;
   }
 
   .hero__obj-04 {
@@ -837,14 +837,12 @@
 
 .income-card__inner {
   border-radius: 7.2rem;
-  border: 1px solid rgba(0, 0, 0, 0.04);
-  background:
-    linear-gradient(
-      315deg,
-      rgba(21, 186, 207, 0) 35.25%,
-      rgba(21, 186, 207, 0.18) 98.29%
-    ),
-    #fff;
+  border: 1px solid #e8eff8;
+  background: linear-gradient(
+    316deg,
+    rgba(255, 255, 255, 0) 29.89%,
+    #e1f0fd 83.81%
+  );
   padding: 7.2rem 6.1rem 4.7rem 6.1rem;
 }
 
@@ -1199,13 +1197,13 @@
   .income-deco--money {
     width: 22rem;
     height: 22rem;
-    bottom: -20vh;
+    bottom: -13rem;
     right: -23vw;
   }
 
   /* 막대 하단 검은 실선 */
   .income-chart__baseline {
-    bottom: 16%;
+    bottom: 21%;
   }
 }
 
