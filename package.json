@@ -6,10 +6,12 @@
     "dev": "vite --host 0.0.0.0",
     "build": "vite build",
     "preview": "vite preview",
+    "share": "http-server webApp -p 4173 -a 0.0.0.0",
     "lint": "eslint \"webApp/**/*.{js,html}\"",
     "format": "prettier --write \"webApp/**/*.{js,css,html}\""
   },
   "devDependencies": {
+    "http-server": "^14.1.1",
     "vite": "^7.3.1",
     "vite-plugin-full-reload": "^1.2.0"
   }

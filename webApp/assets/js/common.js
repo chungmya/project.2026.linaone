@@ -3,13 +3,11 @@
 document.addEventListener('DOMContentLoaded', function () {
   console.log('common loaded');
   initAccordion();
-  initTabs();
   initMobileMenu();
   initFooterDropdown();
   initInputClear();
   initFloatingCta();
   initTermsAccordion();
-  initAbTest();
   selectComplete();
   initScrollMotion();
   toggleModal();
@@ -148,76 +146,6 @@ function initAccordion() {
         item.classList.add('open');
         body.style.maxHeight = body.scrollHeight + 'px';
       }
-    });
-  });
-}
-
-// ****tab****
-function initTabs() {
-  const tabRoots = document.querySelectorAll('[data-cust-tabs]');
-
-  tabRoots.forEach((root) => {
-    const mainTabButtons = root.querySelectorAll('.tab__main .tab-btn');
-    const mainTabPanels = root.querySelectorAll(':scope > .tab-panel');
-
-    // 메인 탭 활성화
-    function activateMainTab(targetId) {
-      mainTabButtons.forEach((button) => {
-        const li = button.closest('li');
-        const isActive = button.dataset.tabTarget === targetId;
-
-        button.setAttribute('aria-selected', String(isActive));
-        if (li) li.classList.toggle('is-active', isActive);
-      });
-
-      mainTabPanels.forEach((panel) => {
-        const isActive = panel.id === targetId;
-        panel.classList.toggle('is-active', isActive);
-        panel.hidden = !isActive;
-      });
-    }
-
-    // 서브 탭 활성화
-    function activateSubTab(subRoot, targetId) {
-      const subTabButtons = subRoot.querySelectorAll('.tab-pill');
-      const subTabPanels = subRoot.querySelectorAll('.subtab-panel');
-
-      subTabButtons.forEach((button) => {
-        const li = button.closest('li');
-        const isActive = button.dataset.tabTarget === targetId;
-
-        button.setAttribute('aria-selected', String(isActive));
-        if (li) li.classList.toggle('is-active', isActive);
-      });
-
-      subTabPanels.forEach((panel) => {
-        const isActive = panel.id === targetId;
-        panel.classList.toggle('is-active', isActive);
-        panel.hidden = !isActive;
-      });
-    }
-
-    // 메인 탭 이벤트
-    mainTabButtons.forEach((button) => {
-      button.addEventListener('click', () => {
-        const targetId = button.dataset.tabTarget;
-        activateMainTab(targetId);
-      });
-    });
-
-    // 각 메인 패널 안의 서브 탭 이벤트
-    mainTabPanels.forEach((panel) => {
-      const subRoot = panel.querySelector('.tab__sub');
-      if (!subRoot) return;
-
-      const subTabButtons = subRoot.querySelectorAll('.tab-pill');
-
-      subTabButtons.forEach((button) => {
-        button.addEventListener('click', () => {
-          const targetId = button.dataset.tabTarget;
-          activateSubTab(subRoot, targetId);
-        });
-      });
     });
   });
 }
@@ -406,7 +334,7 @@ function initFloatingCta() {
 
   if (!hero || !floating) return;
 
-  const defaultBottom = window.innerWidth <= 767 ? 10 : 32;
+  const defaultBottom = window.innerWidth <= 767 ? 30 : 50;
 
   function updateFloatingCta() {
     const heroRect = hero.getBoundingClientRect();
@@ -501,139 +429,6 @@ function toggleModal(modal, isOpen) {
     modal.classList.remove('is-open');
   }
 }
-
-// ****ab test page****
-function initAbTest() {
-  const testWrap = document.querySelector('.test-page');
-
-  if (!testWrap) return;
-
-  // 더미 데이터
-  const questionList = [
-    {
-      question: '평소 당신의 스타일을 알려주세요.',
-      optionA: '사람들과 어울리는 게 좋다',
-      optionB: '혼자만의 시간이 더 좋다',
-    },
-    {
-      question: '새로운 일을 시작할 때 당신은?',
-      optionA: '일단 해보면서 배운다',
-      optionB: '충분히 알아보고 시작한다',
-    },
-    {
-      question: '휴일에는 보통 어떻게 보내나요?',
-      optionA: '밖에서 활동적으로 보낸다',
-      optionB: '집에서 편하게 쉰다',
-    },
-  ];
-
-  let currentIndex = 0;
-  const answerList = []; //a/b 선택된 옵션값 여기에 저장
-
-  const title = testWrap.querySelector('.tit'); //질문 제목
-  const current = testWrap.querySelector('.current'); //현재 번호
-  const total = testWrap.querySelector('.total'); //전체 갯수
-  const progress = testWrap.querySelector('.processing'); // 진행률 바
-  const buttons = testWrap.querySelectorAll('.option-btn'); // A/B버튼
-
-  function renderQuestion() {
-    const currentQuestion = questionList[currentIndex];
-
-    //진행률 계산(퍼센트)
-    const progressValue = Math.round(
-      ((currentIndex + 1) / questionList.length) * 100
-    );
-    if (!currentQuestion) return;
-
-    title.textContent = currentQuestion.question;
-    current.textContent = currentIndex + 1;
-    total.textContent = `/${questionList.length}`;
-
-    //a/b테스트 질문 텍스트 업데이트
-    buttons[0].querySelector('.option-text').textContent =
-      currentQuestion.optionA;
-    buttons[1].querySelector('.option-text').textContent =
-      currentQuestion.optionB;
-
-    progress.style.width = `${progressValue}%`;
-    progress.setAttribute('aria-valuenow', progressValue);
-  }
-
-  function nextQuestion(answer) {
-    answerList.push(answer);
-    currentIndex += 1;
-
-    if (currentIndex < questionList.length) {
-      renderQuestion();
-    } else {
-      showResult();
-    }
-  }
-
-  function showResult() {
-    console.log('선택 결과:', answerList);
-
-    title.textContent = '심리테스트가 완료되었습니다.';
-    current.textContent = questionList.length;
-    total.textContent = `/${questionList.length}`;
-
-    progress.style.width = '100%';
-    progress.setAttribute('aria-valuenow', 100);
-
-    buttons[0].querySelector('.option-text').textContent = '결과 보기';
-    buttons[1].querySelector('.option-text').textContent = '다시 하기';
-
-    buttons[0].setAttribute('data-action', 'result');
-    buttons[1].setAttribute('data-action', 'reset');
-  }
-
-  function resetTest() {
-    currentIndex = 0;
-    answerList.length = 0;
-
-    buttons[0].removeAttribute('data-action');
-    buttons[1].removeAttribute('data-action');
-
-    renderQuestion();
-  }
-
-  buttons.forEach((button) => {
-    button.addEventListener('click', () => {
-      const action = button.getAttribute('data-action');
-
-      if (action === 'result') {
-        alert('결과 페이지 또는 결과 모달 연결 예정');
-        return;
-      }
-
-      if (action === 'reset') {
-        resetTest();
-        return;
-      }
-
-      nextQuestion(button.dataset.answer);
-    });
-  });
-
-  renderQuestion();
-}
-
-// 버튼 펼쳐지는 패널(id="terms-panel-1")로 포커스를 강제로 이동
-// const toggleBtn = document.querySelector('.terms-toggle');
-// const panel = document.getElementById('terms-panel-1');
-
-// toggleBtn.addEventListener('click', function () {
-//   const isExpanded = this.getAttribute('aria-expanded') === 'true';
-
-//   // 1. 상태 반전 (열기/닫기)
-//   this.setAttribute('aria-expanded', !isExpanded);
-//   panel.hidden = isExpanded;
-
-//   // 2. 피드백 반영: 열렸을 때 패널로 포커스 이동
-//   if (!isExpanded) {
-//     panel.focus();
-//   }
-// });
 
 /* ========================================================================================
 섹션 스크롤 애니메이션

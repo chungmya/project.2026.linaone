@@ -5,7 +5,7 @@ floating-btn
 .floating-cta {
   position: fixed;
   left: 50%;
-  bottom: 6rem;
+  bottom: 5rem;
   transform: translate(-50%, 2rem);
   z-index: 1000;
   opacity: 0;
@@ -30,16 +30,13 @@ floating-btn
 초기 모양 (공통)
 */
 .floating-cta__btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 3.2rem;
+  display: block;
   background: #ff0198;
   width: 153rem;
   height: 11.2rem;
   padding: 3.2rem;
   border-radius: 100rem;
-  box-shadow: 0 20px 40px 0 rgba(0, 0, 0, 0.16);
+  box-shadow: 0 2rem 2rem 0 rgba(0, 0, 0, 0.1);
   white-space: nowrap;
   overflow: hidden;
   cursor: pointer;
@@ -47,7 +44,21 @@ floating-btn
   transition:
     width 0.5s cubic-bezier(0.22, 1, 0.36, 1),
     padding 0.5s cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 0.3s ease;
+    background-color 0.3s ease,
+    opacity 0.2s ease;
+}
+
+.floating-cta__inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3.2rem;
+  transition: opacity 0.2s ease;
+}
+
+/* hover */
+.floating-cta__btn:hover .floating-cta__inner {
+  opacity: 0.8;
 }
 
 /* 확장 상태 (is-active 직후)  */
@@ -70,17 +81,14 @@ floating-btn
     transform 0.3s ease;
   opacity: 0;
   font-weight: 400;
-  padding-top: var(--padding-top-30);
+  text-box-edge: cap alphabetic;
+  text-box-trim: trim-both;
 }
 
 .floating-cta.is-active .floating-cta__text {
   opacity: 1;
   transform: translateY(0);
   transition-delay: 0.12s;
-}
-
-.floating-cta__btn:hover {
-  background: #a50164;
 }
 
 .floating-cta__btn:focus-visible {
@@ -270,8 +278,8 @@ header
 .mobile-menu__logo {
   background: url(/assets/images/common/mobile-menu_logo.png) no-repeat center /
     contain;
-  width: 19.6rem;
-  height: 2.4rem;
+  width: 9.36rem;
+  height: 2rem;
 }
 /* 모바일 메뉴 */
 .mobile-menu {
@@ -416,55 +424,59 @@ header
   color: var(--color-text-highlighted);
 }
 
-@media screen {
-  @media (min-width: 768px) and (max-width: 1199px) {
-    #header .gnb-list a {
-      font-size: 1.6rem;
-    }
-    #header .header-inner {
-      padding: 3.2rem 3.4rem;
-    }
-    #header .logo {
-      max-width: 12rem;
-      width: 100%;
-      height: 3rem;
-    }
-    #header .logo a {
-      display: block;
-      width: 12rem;
-      height: 3rem;
-    }
+/*
+   태블릿 768px ~ 1199px
+ */
+@media (min-width: 768px) and (max-width: 1199px) {
+  /* #header .gnb-list a {
+    font-size: 1.6rem;
+  }
+  #header .header-inner {
+    padding: 3.2rem 3.4rem;
+  }
+  #header .logo {
+    max-width: 12rem;
+    width: 100%;
+    height: 3rem;
+  }
+  #header .logo a {
+    display: block;
+    width: 12rem;
+    height: 3rem;
+  } */
+}
+
+/* 
+모바일 ~ 767px 
+*/
+@media screen and (max-width: 767px) {
+  #header {
+    height: 6.4rem;
   }
 
-  @media screen and (max-width: 767px) {
-    #header {
-      height: 6.4rem;
-    }
+  #header .header-inner {
+    padding: 0 1.6rem;
+  }
 
-    #header .header-inner {
-      padding: 0 1.6rem;
-    }
+  #header .logo {
+    min-width: 9.36rem;
+    width: 9.36rem;
+    height: 2rem;
+  }
+  #header .logo a {
+    display: block;
+    width: 9.36rem;
+    height: 2rem;
+  }
 
-    #header .logo {
-      min-width: 9.36rem;
-      width: 9.36rem;
-      height: 2rem;
-    }
-    #header .logo a {
-      display: block;
-      width: 9.36rem;
-      height: 2rem;
-    }
+  /* 모바일에서는 메뉴 숨김 */
+  #header .gnb {
+    display: none;
+  }
 
-    /* 모바일에서는 메뉴 숨김 */
-    #header .gnb {
-      display: none;
-    }
-
-    /* 모바일 메뉴 block */
-    #header .m_btn_menu {
-      display: block;
-    }
+  /* 모바일 메뉴 block */
+  #header .m_btn_menu {
+    display: block;
   }
 }
 
@@ -672,11 +684,18 @@ footer
   outline: none;
 }
 
-/* tablet */
+/*
+   태블릿 768px ~ 1199px
+ */
 @media (min-width: 768px) and (max-width: 1199px) {
+  #footer {
+    padding: 6rem;
+  }
 }
 
-/* mobile */
+/* 
+모바일 ~ 767px 
+*/
 @media (max-width: 767px) {
   #footer {
     padding: 5.6rem 3.2rem;

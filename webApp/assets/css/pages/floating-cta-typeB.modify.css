@@ -56,24 +56,33 @@
   justify-content: space-between;
   padding: 2rem 2rem 2rem 24rem;
   opacity: 1;
-  transition: all 0.3s ease;
+  /* 0430 
+  transition: all 0.3s ease;*/
   pointer-events: auto;
+
+  /* 0430 */
+  transition:
+    opacity 0.18s ease,
+    visibility 0s linear 0s;
 }
 
 /* hero 벗어나면 --full 숨김 */
 .floating-cta--typeB.is-reduced .cta-pill__inner--full {
   opacity: 0;
-  padding: 0;
+
+  /* 0430 
+  padding: 0;*/
   pointer-events: none;
 }
 
+/* 0430 */
 .floating-cta--typeB.is-reduced .cta-pill__inner--full .ani__icon-apply,
 .floating-cta--typeB.is-reduced .cta-pill__inner--full .hero__cta-text,
 .floating-cta--typeB.is-reduced .cta-pill__inner--full .hero__cta-link {
   display: none;
 }
 
-.ani__icon-apply {
+.cta-pill__inner--full .ani__icon-apply {
   position: absolute;
   width: 22rem;
   height: 22rem;
@@ -83,13 +92,13 @@
   pointer-events: none;
 }
 
-.ani__icon-apply img {
+.cta-pill__inner--full .ani__icon-apply img {
   width: 100%;
   height: 100%;
   object-fit: contain;
 }
 
-.hero__cta-text {
+.cta-pill__inner--full .hero__cta-text {
   font-family: var(--font-family-point);
   font-size: 3rem;
   color: #fff;
@@ -98,7 +107,7 @@
   white-space: nowrap;
 }
 
-.hero__cta-link {
+.cta-pill__inner--full .hero__cta-link {
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
@@ -116,7 +125,7 @@
   white-space: nowrap;
 }
 
-.hero__cta-link span img {
+.cta-pill__inner--full .hero__cta-link span img {
   width: 4rem;
   height: 4rem;
   display: block;
@@ -135,23 +144,32 @@
   gap: 3.2rem;
   text-decoration: none;
   opacity: 0;
-  transition: opacity 0.25s ease 0.15s; /* --full 사라진 후 등장 */
   pointer-events: none;
   white-space: nowrap;
   overflow: hidden;
+
+  /* 0430 */
+  transition:
+    opacity 0.2s ease,
+    visibility 0s linear 0.2s;
 }
 
 /* hero 벗어나면 --small 노출 */
 .floating-cta--typeB.is-reduced .cta-pill__inner--small {
   opacity: 1;
   pointer-events: auto;
+
+  /* 0430 */
+  transition:
+    opacity 0.22s ease 0.16s,
+    visibility 0s linear 0s;
 }
 
 .cta-pill__inner--small:hover .cta-pill {
   background: #a50164;
 }
 
-.floating-cta__text {
+.cta-pill__inner--small .floating-cta__text {
   font-family: var(--font-family-point);
   font-size: 3.2rem;
   font-weight: 400;
@@ -160,7 +178,7 @@
   opacity: 1;
 }
 
-.floating-cta__icon {
+.cta-pill__inner--small .floating-cta__icon {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -169,7 +187,7 @@
   flex-shrink: 0;
 }
 
-.floating-cta__icon img {
+.cta-pill__inner--small.floating-cta__icon img {
   width: 100%;
   height: 100%;
   object-fit: contain;
@@ -200,18 +218,22 @@
 }
 
 @media screen and (max-width: 767px) {
+  .section-b {
+    margin-top: 5rem !important;
+  }
   .mo-only {
     display: block;
   }
 
   .floating-cta--typeB {
-    bottom: 10rem;
+    bottom: 3rem;
   }
 
   .cta-pill {
     width: calc(100vw - 4rem);
     height: 23.6rem;
     border-radius: 4rem;
+    box-shadow: 0 1rem 2rem 0 rgba(0, 0, 0, 0.13);
   }
 
   .floating-cta--typeB.is-reduced .cta-pill {
@@ -227,32 +249,36 @@
     gap: 1.6rem;
   }
 
-  .ani__icon-apply {
+  .cta-pill__inner--full .ani__icon-apply {
     width: 14rem;
     height: 14rem;
   }
 
-  .hero__cta-text {
+  .cta-pill__inner--full .hero__cta-text {
     font-size: 2.2rem;
   }
 
-  .hero__cta-link {
+  .cta-pill__inner--full .hero__cta-link {
     font-size: 2rem;
     padding: 2rem 2.4rem 2rem 3.2rem;
     gap: 2rem;
+    justify-content: center;
+    max-width: none;
+    min-width: 27.2rem;
+    width: 100%;
   }
 
-  .hero__cta-link span img {
+  .cta-pill__inner--full .hero__cta-link span img {
     width: 3rem;
     height: 3rem;
   }
 
-  .floating-cta__text {
+  .cta-pill__inner--small .floating-cta__text {
     font-size: 2rem;
     margin-top: -0.3rem;
   }
 
-  .floating-cta__icon {
+  .cta-pill__inner--small .floating-cta__icon {
     width: 3.2rem;
     height: 3.2rem;
   }

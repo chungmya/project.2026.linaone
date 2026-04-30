@@ -9,10 +9,6 @@
   bottom: 6rem;
   transform: translate(-50%, 2rem);
   z-index: 1000;
-  transition:
-    opacity 0.4s ease,
-    visibility 0.4s ease,
-    transform 0.35s ease;
 }
 
 /* =========================================
@@ -22,23 +18,36 @@
 
 .cta-pill {
   position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: calc(100% - 4rem);
   max-width: 153rem;
-  width: 100%;
   height: 13.6rem;
-  border-radius: 10rem;
-  background: #ff1493;
-  box-shadow: 0 2rem 4rem 0 rgba(0, 0, 0, 0.16);
-  transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-  margin: 0 auto;
+  margin: 0;
+
+  background: transparent;
+  box-shadow: none;
 }
 
-/* hero 벗어나면 pill width 축소 */
+.cta-pill-bg {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  border-radius: 9999px;
+  background: #ff1493;
+  box-shadow: 0 2rem 4rem 0 rgba(0, 0, 0, 0.16);
+}
+
+/* 축소 */
 .floating-cta--typeB.is-reduced .cta-pill {
   max-width: 60rem;
-  width: 100%;
+  height: 11.2rem;
+}
+.floating-cta--typeB.is-reduced .cta-pill__inner--full {
+  max-width: 60rem;
   height: 11.2rem;
 }
 
@@ -54,13 +63,12 @@
   justify-content: space-between;
   padding: 2rem 2rem 2rem 24rem;
   opacity: 1;
-  transition: opacity 0.3s ease;
   pointer-events: auto;
 }
 
 /* hero 벗어나면 --full 숨김 */
 .floating-cta--typeB.is-reduced .cta-pill__inner--full {
-  opacity: 0;
+  /* opacity: 0; */
   pointer-events: none;
 }
 
@@ -126,15 +134,15 @@
   gap: 3.2rem;
   text-decoration: none;
   opacity: 0;
-  transition: opacity 0.25s ease 0.15s; /* --full 사라진 후 등장 */
   pointer-events: none;
   white-space: nowrap;
   overflow: hidden;
+  visibility: hidden;
 }
 
 /* hero 벗어나면 --small 노출 */
 .floating-cta--typeB.is-reduced .cta-pill__inner--small {
-  opacity: 1;
+  /* opacity: 1; */
   pointer-events: auto;
 }
 

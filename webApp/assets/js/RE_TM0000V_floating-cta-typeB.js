@@ -1,90 +1,57 @@
-gsap.registerPlugin(Flip);
+/**
+ * floating-cta--typeB 스크롤 제어
+ *
+ * PC / 태블릿:
+ * hero 완전히 벗어남 → .is-reduced 추가
+ *
+ * 모바일:
+ * hero 절반 지나면 → .is-reduced 추가
+ */
+(function () {
+  const cta = document.getElementById('floating-cta--typeB');
+  const heroSection = document.querySelector('.hero');
 
-const floatingCta = document.querySelector('.floating-cta--typeB');
-const pill = document.querySelector('.cta-pill');
-const full = document.querySelector('.cta-pill__inner--full');
-const small = document.querySelector('.cta-pill__inner--small');
+  if (!cta || !heroSection) return;
 
-function setFloatingReduced(isReduced) {
-  const state = Flip.getState(pill, full);
+  const mobileMedia = window.matchMedia('(max-width: 767px)');
 
-  floatingCta.classList.toggle('is-reduced', isReduced);
+  let ticking = false;
 
-  Flip.from(state, {
-    duration: 0.65,
-    ease: 'expo.out',
-    absolute: true,
-    nested: false,
-    prune: true,
-  });
+  function update() {
+    const heroRect = heroSection.getBoundingClientRect();
+    const isMobile = mobileMedia.matches;
 
-  gsap.killTweensOf([full, small]);
+    let shouldReduce;
 
-  if (isReduced) {
-    gsap
-      .timeline()
-      .to(
-        full,
-        {
-          autoAlpha: 0,
-          duration: 0.3,
-          ease: 'none',
-        },
-        0
-      )
-      .fromTo(
-        small,
-        {
-          autoAlpha: 0,
-        },
-        {
-          autoAlpha: 1,
-          duration: 0.5,
-          ease: 'power1.out',
-        },
-        0.24
-      );
-  } else {
-    gsap
-      .timeline()
-      .to(
-        small,
-        {
-          autoAlpha: 0,
-          duration: 0.1,
-          ease: 'none',
-        },
-        0
-      )
-      .fromTo(
-        full,
-        {
-          autoAlpha: 0,
-        },
-        {
-          autoAlpha: 1,
-          duration: 0.24,
-          ease: 'power1.out',
-        },
-        0.14
-      );
+    if (isMobile) {
+      // 모바일: hero의 절반 이상 스크롤되면 축소
+      const heroHalfPoint = heroSection.offsetHeight / 4;
+      const scrolledInHero = -heroRect.top;
+
+      shouldReduce = scrolledInHero >= heroHalfPoint;
+    } else {
+      // PC / 태블릿: hero가 화면 위로 완전히 벗어나면 축소
+      shouldReduce = heroRect.bottom <= 0;
+    }
+
+    cta.classList.toggle('is-reduced', shouldReduce);
+
+    ticking = false;
   }
-}
-const hero = document.querySelector('.hero');
-let isReduced = false;
 
-const observer = new IntersectionObserver(
-  ([entry]) => {
-    const nextReduced = !entry.isIntersecting;
+  window.addEventListener(
+    'scroll',
+    function () {
+      if (!ticking) {
+        requestAnimationFrame(update);
+        ticking = true;
+      }
+    },
+    { passive: true }
+  );
 
-    if (nextReduced === isReduced) return;
+  window.addEventListener('resize', update);
 
-    isReduced = nextReduced;
-    setFloatingReduced(isReduced);
-  },
-  {
-    threshold: 0,
-  }
-);
-
-observer.observe(hero);
+  // 새로고침 시 초기 상태 반영
+  update();
+})();

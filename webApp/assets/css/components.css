@@ -1192,6 +1192,7 @@ body.modal-open {
 
   .modal--default .modal-wrap {
     margin: 10vh 2rem;
+    padding: 0 4%;
   }
 
   .modal--full .modal-content,
