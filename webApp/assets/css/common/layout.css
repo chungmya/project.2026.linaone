@@ -115,6 +115,8 @@ floating-btn
     height: 7.2rem;
     border-radius: 10rem;
     padding: 2rem 4rem;
+  }
+  .floating-cta__inner {
     gap: 1.6rem;
   }
 
