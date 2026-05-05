@@ -51,8 +51,12 @@
   padding: 0 4rem;
 }
 .hero__inner {
-  background:
-    linear-gradient(143deg, #150f96 18.69%, #4e24ce 68.96%, #ff0198 177.57%),
+  background: linear-gradient(
+      143deg,
+      #150f96 18.69%,
+      #4e24ce 68.96%,
+      #ff0198 177.57%
+    ),
     #d9d9d9;
   border-radius: 8rem;
   display: flex;
@@ -94,9 +98,7 @@
   z-index: 5;
   margin-top: -6.8rem;
   padding: 0 15.5rem;
-  transition:
-    opacity 0.25s ease,
-    visibility 0.25s ease;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
 }
 
 .ani__icon-apply {
@@ -738,18 +740,8 @@
   height: 23.6rem;
   background-image: url('/assets/images/common/marquee_text.svg');
   background-repeat: repeat-x;
-  background-position: 0 100%;
+  background-position: 0 50%;
   background-size: auto 23.6rem;
-  animation: Marquee 20s linear infinite;
-}
-@keyframes Marquee {
-  from {
-    background-position-x: 0;
-  }
-
-  to {
-    background-position-x: -100rem;
-  }
 }
 
 /* ===== 부유 데코 아이콘 ===== */
@@ -793,10 +785,10 @@
 @keyframes float {
   0%,
   100% {
-    transform: translateY(0) rotate(-2deg);
+    transform: translateY(0);
   }
   50% {
-    transform: translateY(-1.8rem) rotate(2deg);
+    transform: translateY(-1.8rem);
   }
 }
 
@@ -979,9 +971,7 @@
 .income-chart__highlight {
   opacity: 0;
   transform: translateY(1rem);
-  transition:
-    opacity 0.5s ease,
-    transform 0.5s ease;
+  transition: opacity 0.5s ease, transform 0.5s ease;
 }
 
 /* 평균 소득 그래프가 보일 타이밍에 맞춰 등장 */

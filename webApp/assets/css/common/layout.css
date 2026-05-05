@@ -10,10 +10,7 @@ floating-btn
   z-index: 1000;
   opacity: 0;
   visibility: hidden;
-  transition:
-    opacity 0.4s ease,
-    visibility 0.4s ease,
-    transform 0.35s ease;
+  transition: opacity 0.4s ease, visibility 0.4s ease, transform 0.35s ease;
 }
 
 /*
@@ -41,10 +38,8 @@ floating-btn
   overflow: hidden;
   cursor: pointer;
   border: none;
-  transition:
-    width 0.5s cubic-bezier(0.22, 1, 0.36, 1),
-    padding 0.5s cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 0.3s ease,
+  transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    padding 0.5s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease,
     opacity 0.2s ease;
 }
 
@@ -76,9 +71,7 @@ floating-btn
   font-size: 3.2rem;
   color: var(--color-text-white);
   transform: translateY(0.4rem);
-  transition:
-    opacity 0.3s ease,
-    transform 0.3s ease;
+  transition: opacity 0.3s ease, transform 0.3s ease;
   opacity: 0;
   font-weight: 400;
   text-box-edge: cap alphabetic;
@@ -322,9 +315,7 @@ header
   pointer-events: auto;
   visibility: visible;
   opacity: 1;
-  transition:
-    opacity 0.3s ease,
-    visibility 0s linear 0s;
+  transition: opacity 0.3s ease, visibility 0s linear 0s;
 }
 
 .mobile-menu.is-open .mobile-menu__dim {
@@ -397,18 +388,20 @@ header
 /* 현재 페이지 */
 .mobile-gnb__list .active > a {
   color: var(--color-text-highlighted);
+  position: relative;
 }
 
 /* 점 표시 */
 .mobile-gnb__list .active > a::after {
   content: '';
-  display: inline-block;
-  width: 1.2rem;
-  height: 1.2rem;
-  margin-left: 1.2rem;
+  width: 0.6rem;
+  height: 0.6rem;
+  margin-left: 0.8rem;
   border-radius: 50%;
   background-color: var(--color-text-highlighted);
-  flex: 0 0 auto;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
 }
 
 /* 접근성 */
