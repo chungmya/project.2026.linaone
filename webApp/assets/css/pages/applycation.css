@@ -165,7 +165,8 @@ main.css랑 공통, 위치 다르면 부모클래스 추가 modifier
   font-size: var(--font-size-h4-pc, 2.6rem);
   line-height: 136%;
   letter-spacing: -0.26px;
-  padding-top: var(--padding-top-40);
+  text-box-edge: cap alphabetic;
+  text-box-trim: trim-both;
 }
 .character-cta__icon {
   max-width: 4rem;
@@ -387,6 +388,7 @@ main.css랑 공통, 위치 다르면 부모클래스 추가 modifier
 
   .experience-item {
     flex-direction: row;
+    justify-content: flex-start;
     padding: 2rem;
     border-radius: 10rem;
     gap: 1.6rem;
@@ -480,7 +482,8 @@ main.css랑 공통, 위치 다르면 부모클래스 추가 modifier
 }
 .tl-step__btn > span {
   position: relative;
-  padding-top: var(--padding-top-30);
+  text-box-edge: cap alphabetic;
+  text-box-trim: trim-both;
 }
 .tl-step__btn--navy {
   background: #150f96;
@@ -784,7 +787,7 @@ main.css랑 공통, 위치 다르면 부모클래스 추가 modifier
   .section--experience {
     padding: 0 2rem !important;
   }
-
+  /*
   .process--timeline {
     max-width: 80rem;
   }
@@ -803,5 +806,5 @@ main.css랑 공통, 위치 다르면 부모클래스 추가 modifier
   }
   .tl-step.final-step::after {
     right: 15%;
-  }
+  } */
 }

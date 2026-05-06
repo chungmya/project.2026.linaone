@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>라이나 TMR</title>
+  <title>메인 | 라이나 TMR</title>
   <!--@include-->
   <script type="text/javascript" src="/includes/head.js"></script>
 </head>
@@ -16,20 +16,20 @@
       <!-- <script type="text/javascript" src="/includes/header.js"></script> -->
       <div class="header-inner">
         <h1 class="logo">
-          <a href="RE_TM0000V.html" aria-label="라이나원 리크루팅 메인으로 이동"><span class="blind">라이나Go 로고</span></a>
+          <a href="javascript:void(0);" aria-label="라이나원 리크루팅 메인으로 이동"><span class="blind">라이나Go 로고</span></a>
         </h1>
         <nav class="gnb" aria-label="메뉴">
           <ul class="gnb-list">
             <li class="active">
-              <a href="#">라이나 TMR</a>
+              <a href="javascript:void(0);">라이나 TMR</a>
             </li>
             <li>
-              <a href="#">지원 자격</a>
+              <a href="javascript:void(0);">지원 자격</a>
             </li>
             <li>
-              <a href="#">TMR 이야기</a>
+              <a href="javascript:void(0);">TMR 이야기</a>
             </li>
-            <li><a href="#">지원 방법</a></li>
+            <li><a href="javascript:void(0);">지원 방법</a></li>
           </ul>
         </nav>
         <button type="button" class="m_btn_menu"><span class="blind">모바일 메뉴</span></button>
@@ -40,7 +40,7 @@
         <div class="mobile-menu__dim"></div>
         <div class="mobile-menu__panel">
           <div class="mobile-menu__head">
-            <a href="#" aria-label="라이나원 리크루팅 메인으로 이동" class="mobile-menu__logo"><span
+            <a href="javascript:void(0);" aria-label="라이나원 리크루팅 메인으로 이동" class="mobile-menu__logo"><span
                 class="mobile-menu__title blind">라이나온 로고</span></a>
             <button type="button" class="mobile-menu__close" aria-label="모바일 메뉴 닫기">
               <span class="blind">메뉴 닫기</span>
@@ -49,10 +49,10 @@
 
           <nav class="mobile-gnb" aria-label="모바일 메뉴">
             <ul class="mobile-gnb__list">
-              <li class="active"><a href="#">라이나 TMR</a></li>
-              <li><a href="#">지원 자격</a></li>
-              <li><a href="#">TMR 이야기</a></li>
-              <li><a href="#">지원 방법</a></li>
+              <li class="active"><a href="javascript:void(0);">라이나 TMR</a></li>
+              <li><a href="javascript:void(0);">지원 자격</a></li>
+              <li><a href="javascript:void(0);">TMR 이야기</a></li>
+              <li><a href="javascript:void(0);">지원 방법</a></li>
             </ul>
           </nav>
         </div>
@@ -86,9 +86,10 @@
               </div>
               <p class="hero__cta-text">혼자 고민 말고 라이나<br class="mo-only"> TMR과 함께 준비하세요</p>
             </div>
-            <a class="hero__cta-link" href="RE_AP0000P.html">
+            <a href="javascript:void(0);" class="hero__cta-link" role="button" aria-haspopup="dialog">
               <span class="text-apply">상담신청 바로가기</span>
-              <span><img src="/assets/images/common/button_arrow__pink.svg" alt=""></span></a>
+              <span><img src="/assets/images/common/button_arrow__pink.svg" alt="이동 버튼"></span>
+            </a>
           </div>
         </div>
       </section>
@@ -145,10 +146,18 @@
 
           <!-- 더 많은 소득도 가능한가요? -->
           <section class="section section--income">
-
-            <!-- 데코 아이콘-돈다발 -->
-            <div class="income-deco income-deco--money" aria-hidden="true">
-              <img src="/assets/images/common/image_money.png" alt="">
+            <div class="income-deco-inner">
+              <!-- 데코 아이콘-돈다발 -->
+              <div class="income-deco income-deco--money" aria-hidden="true">
+                <img src="/assets/images/common/image_money.png" alt="">
+              </div>
+              <!-- 데코 아이콘-동전-->
+              <div class="income-deco income-deco--coin-top" aria-hidden="true">
+                <img src="/assets/images/common/image_coin_top.png" alt="">
+              </div>
+              <div class="income-deco income-deco--coin-mid" aria-hidden="true">
+                <img src="/assets/images/common/image_coin_bottom.png" alt="">
+              </div>
             </div>
 
             <div class="section--income__area">
@@ -157,15 +166,6 @@
               </div>
 
               <div class="section-inner">
-                <!-- 데코 아이콘-동전-->
-                <div class="income-deco income-deco--coin-top" aria-hidden="true">
-                  <img src="/assets/images/common/image_coin_top.png" alt="">
-                </div>
-                <div class="income-deco income-deco--coin-mid" aria-hidden="true">
-                  <img src="/assets/images/common/image_coin_bottom.png" alt="">
-                </div>
-
-
                 <div class="section-head section-head--white motion fade-up">
                   <h3 class="section-head__title">더 많은 소득도<br class="mo-only"> 가능한가요?</h3>
                   <p class="section-head__desc"><span class="point">전국 약 4,700명의<br class="mo-only"> 월 평균소득</span>을
@@ -175,9 +175,8 @@
 
                 <!-- 그래프 카드 -->
                 <div class="income-card">
-
                   <div class="income-card__inner">
-                    <div class="motion fade-up .delay-1">
+                    <div class="motion fade-up delay-1">
                       <p class="income-card__title">
                         TMR의 월 평균 소득은<br>
                         <strong class="income-card__highlight highlighter-blue ">498만원</strong>이에요
@@ -272,7 +271,7 @@
                     <strong class="benefit-card__title">다양한<br> 프로모션과 혜택</strong>
                     <p class="benefit-card__desc">
                       매월 지급되는 수당 외에도 다양한 프로모션을
-                      통해<br class="pc-only"> 추가 혜택을 얻을 수 있습니다.
+                      통해 추가 혜택을 받을 수 있습니다.
                     </p>
                   </div>
                   <div class="benefit-card__media">
@@ -286,8 +285,7 @@
                   <div class="benefit-card__text">
                     <strong class="benefit-card__title">체계적인<br> 교육 시스템 완비</strong>
                     <p class="benefit-card__desc">
-                      영업 경험이 없어도 빠르게 적응하고 성장할 수 있는<br class="pc-only">
-                      체계적인 교육 시스템이 마련되어 있습니다.
+                      영업 경험이 없어도 빠르게 적응하고 성장할 수 있는 체계적인 교육 시스템이 마련되어 있습니다.
                     </p>
                   </div>
                   <div class="benefit-card__media">
@@ -340,13 +338,14 @@
     </footer>
 
     <div id="floating-cta" class="floating-cta">
-      <a href="RE_AP0000P.html" class="floating-cta__btn" aria-label="상담신청 바로가기">
-        <span class="floating-cta__inner">
+      <a href="javascript:void(0)" class="floating-cta__btn" aria-label="상담신청 바로가기" role="button"
+        aria-haspopup="dialog">
+        <div class="floating-cta__inner">
           <p class="floating-cta__text">상담신청 바로가기</p>
           <p class="floating-cta__icon" aria-hidden="true"><img src="/assets/images/common/icon_arrow_floating.svg"
               alt="신청 바로 가기 아이콘">
-        </span>
-        </p>
+          </p>
+        </div>
       </a>
     </div>
   </div>

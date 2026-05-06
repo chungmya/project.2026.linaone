@@ -113,40 +113,155 @@
                       <button type="button" class="btn-clear" aria-label="입력값 삭제"></button>
                     </div>
                   </div>
-                  <div class="terms-check-item">
-                    <div class="terms-check-head">
+                  <div class="terms-wrap">
+                    <!-- 전체 동의 -->
+                    <div class="terms-check-item terms-check-all">
                       <div class="chk">
-                        <input type="checkbox" id="chk-apply" name="chk-apply" />
-                        <label for="chk-apply">
-                          <span>개인정보 수집 및 이용 동의(필수)</span>
+                        <input type="checkbox" id="terms-all" class="js-terms-all" />
+                        <label for="terms-all">
+                          <span>전체 동의(선택 동의 포함, 개별 동의 가능)</span>
                         </label>
                       </div>
-                      <div class="chk-apply">
-                        <button type="button" class="terms-toggle" aria-expanded="false" aria-controls="terms-panel-1">
-                          <span class="blind">개인정보 수집 및 이용 동의(필수) 내용펼치기</span>
+                    </div>
+
+                    <!-- 필수 -->
+                    <div class="terms-check-item">
+                      <div class="terms-check-head">
+                        <div class="chk">
+                          <input type="checkbox" id="terms-required" class="js-terms-check" data-required="true" />
+                          <label for="terms-required">
+                            <span>개인정보 수집 및 이용 동의(필수)</span>
+                          </label>
+                        </div>
+
+                        <button type="button" class="terms-toggle" aria-expanded="false"
+                          aria-controls="terms-panel-required">
+                          <span class="blind">개인정보 수집 및 이용 동의(필수) 내용 펼치기</span>
                           <span class="icon-arrow" aria-hidden="true"></span>
                         </button>
                       </div>
-                    </div>
-                    <div class="terms-accordion-collapse" id="terms-panel-1" hidden tabindex="-1">
-                      <div class="terms-accordion-body">
-                        <div class="accordion-text-title">개인(신용) 정보의 수집 · 이용에 관한 사항</div>
-                        <div class="accordion-text-title-sub">
-                          당사 및 당사 업무수탁자는 「개인정보보호법」에 따라 귀하의 개인정보를 다음과 같이 수집·이용하며, 전화, 문자, 모바일 메신저를 통한 채용 광고정보 안내 수신에
-                          동의 한다는 내용입니다.<br> 동의를 원치 않으면 거부 하실
-                          수 있으나, 채용정보 안내가 제한됩니다. 이에 대하여 동의하십니까?
+
+                      <div class="terms-accordion-collapse" id="terms-panel-required" hidden>
+                        <div class="terms-accordion-body">
+                          <div class="terms-table-scroll">
+                            <table class="terms-table">
+                              <caption>개인정보 수집 및 이용 동의 필수 항목</caption>
+                              <tbody>
+                                <tr>
+                                  <th scope="row">수집·이용 목적</th>
+                                  <td>
+                                    <ul class="terms-purpose-list">
+                                      <li>회사의 보험설계사 위촉 심사(서류 전형, 면접 전형 등) 및 위촉과 관련된 사전 업무 전반
+                                      </li>
+                                      <li>회사와 계약이 체결된 보험대리점(라이나생명 또는 라이나손해보험 대리점)의 보험설계사의 위촉 심사(서류 전형, 면접 전형 등) 및 위촉 관련
+                                        사전 업무 전반</li>
+                                      <li>본인 확인, 지원자와의 원활한 의사소통 및 정보 전달을 위한 업무
+                                      </li>
+                                    </ul>
+                                  </td>
+                                </tr>
+                                <tr>
+                                  <th scope="row">수집·이용 항목</th>
+                                  <td>이름, 연락처, 생년월일, 직장 근무 지역, 경력 여부</td>
+                                </tr>
+                                <tr>
+                                  <th scope="row">보유 및 이용기간</th>
+                                  <td>
+                                    <strong>동의일로부터 1년까지
+                                      동의일로부터 1년까지 (단, 정보주체의 삭제 요청시 지체없이 삭제)</strong>
+                                  </td>
+                                </tr>
+                                <tr>
+                                  <th scope="row">거부 권리 및 불이익</th>
+                                  <td>
+                                    귀하는 개인정보 수집 및 이용에 대한 동의를 거부할 수 있으나,
+                                    동의하지 않을 경우 상담 등 리크루팅 업무 진행이 제한될 수 있습니다.
+                                  </td>
+                                </tr>
+                              </tbody>
+                            </table>
+                          </div>
                         </div>
-                        <ul class="accordion-text-list">
-                          <li>
-                            개인(신용)정보의 수집·이용 목적 : 수집정보를 담당부서에 제공, 지원자에게 채용 정보 안내
-                          </li>
-                          <li>
-                            보험회사가 수집·이용할 개인(신용)정보의 내용 : 이름, 휴대폰번호, 거주지역, TM경력 유무, 생년월일, 성별
-                          </li>
-                          <li>
-                            개인(신용)정보의 보유·이용 기간 : 수집·이용 동의일로부터 1년
-                          </li>
-                        </ul>
+                      </div>
+                    </div>
+
+                    <!-- 선택 -->
+                    <div class="terms-check-item">
+                      <div class="terms-check-head">
+                        <div class="chk">
+                          <input type="checkbox" id="terms-optional" class="js-terms-check" />
+                          <label for="terms-optional">
+                            <span>개인정보 수집 및 이용 동의(선택)</span>
+                          </label>
+                        </div>
+
+                        <button type="button" class="terms-toggle" aria-expanded="false"
+                          aria-controls="terms-panel-optional">
+                          <span class="blind">개인정보 수집 및 이용 동의(선택) 내용 펼치기</span>
+                          <span class="icon-arrow" aria-hidden="true"></span>
+                        </button>
+                      </div>
+
+                      <div class="terms-accordion-collapse" id="terms-panel-optional" hidden>
+                        <div class="terms-accordion-body">
+                          <div class="terms-table-scroll">
+                            <table class="terms-table">
+                              <caption>개인정보 수집 및 이용 동의 선택 항목</caption>
+                              <tbody>
+                                <tr>
+                                  <th scope="row">수집·이용 목적</th>
+                                  <td>
+                                    <strong>회사 또는 회사와 계약이 체결된 보험회사, 보험대리점의 보험설계사 모집 정보 제공 및 제안 등 안내</strong>
+                                  </td>
+                                </tr>
+                                <tr>
+                                  <th scope="row">수집·이용 항목</th>
+                                  <td>이름, 연락처, 생년월일, 희망 근무 지역, 경력 여부</td>
+                                </tr>
+                                <tr>
+                                  <th scope="row">보유 및 이용기간</th>
+                                  <td>
+                                    <strong>동의일로부터 1년까지
+                                      (단, 정보주체의 삭제 요청시 지체없이 삭제)
+                                    </strong>
+                                  </td>
+                                </tr>
+                                <tr>
+                                  <th scope="row">거부 권리 및 불이익</th>
+                                  <td>
+                                    귀하는 개인정보 수집 및 이용에 대한 동의를 거부할 수 있으나, 회사에서 제공하는 보험설계사 리크루팅 정보 등을 받아볼 수 없습니다.
+                                  </td>
+                                </tr>
+                              </tbody>
+                            </table>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- 광고성 수신 -->
+                    <div class="terms-check-item">
+                      <div class="terms-check-head">
+                        <div class="chk">
+                          <input type="checkbox" id="terms-marketing" class="js-terms-check" />
+                          <label for="terms-marketing">
+                            <span>광고성 전화, 문자(카카오톡 등 SNS 메시지) 수신 동의(선택)</span>
+                          </label>
+                        </div>
+
+                        <button type="button" class="terms-toggle" aria-expanded="false"
+                          aria-controls="terms-panel-marketing">
+                          <span class="blind">광고성 수신 동의 내용 펼치기</span>
+                        </button>
+                      </div>
+
+                      <div class="terms-accordion-collapse" id="terms-panel-marketing" hidden>
+                        <div class="terms-accordion-body">
+                          <p class="terms-text">
+                            보험설계사 모집, 리크루팅 안내, 이벤트 및 광고성 정보 등을 전화, 문자,
+                            카카오톡 등 SNS 메시지로 수신하는 것에 동의합니다.
+                          </p>
+                        </div>
                       </div>
                     </div>
                   </div>

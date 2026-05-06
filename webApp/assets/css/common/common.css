@@ -220,7 +220,7 @@ a:focus {
  */
 @media (min-width: 768px) and (max-width: 1199px) {
   .pc-only {
-    display: none;
+    display: block;
   }
   .mo-only {
     display: none;

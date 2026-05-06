@@ -4,10 +4,9 @@ document.addEventListener('DOMContentLoaded', function () {
   console.log('common loaded');
   initAccordion();
   initMobileMenu();
-  initFooterDropdown();
   initInputClear();
   initFloatingCta();
-  initTermsAccordion();
+  initTermsAgreement();
   selectComplete();
   initScrollMotion();
   toggleModal();
@@ -213,49 +212,6 @@ function initMobileMenu() {
   });
 }
 
-// ****drop down box****
-function initFooterDropdown() {
-  const dropdowns = document.querySelectorAll('[data-dropdown]');
-
-  dropdowns.forEach((dropdown) => {
-    const button = dropdown.querySelector('.family_site__btn');
-    const list = dropdown.querySelector('.family_site__list');
-
-    if (!button || !list) return;
-
-    const open = () => {
-      dropdown.classList.add('is-open');
-      button.setAttribute('aria-expanded', 'true'); //스크린 리더용
-      list.hidden = false;
-    };
-    const close = () => {
-      dropdown.classList.remove('is-open');
-      button.setAttribute('aria-expanded', 'false'); //스크린 리더용
-      list.hidden = true;
-    };
-
-    button.addEventListener('click', () => {
-      const isOpen = dropdown.classList.contains('is-open');
-      if (isOpen) close();
-      else open();
-    });
-
-    //바깥 클릭하면 닫기
-    document.addEventListener('click', (e) => {
-      if (!dropdown.contains(e.target)) {
-        close();
-      }
-    });
-
-    //ESC누르면 닫기
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        close();
-      }
-    });
-  });
-}
-
 // ****input clear btn****
 function initInputClear() {
   const clearInputs = document.querySelectorAll('.form-input.clear');
@@ -380,27 +336,66 @@ function initFloatingCta() {
 }
 
 // ****initTermsAccordion 약관 동의****
-function initTermsAccordion() {
-  const toggleButtons = document.querySelectorAll('.terms-toggle');
+function initTermsAgreement() {
+  const termsWrap = document.querySelector('.terms-wrap');
+  if (!termsWrap) return;
+
+  const allCheck = termsWrap.querySelector('.js-terms-all');
+  const checks = Array.from(termsWrap.querySelectorAll('.js-terms-check'));
+  const requiredChecks = checks.filter(
+    (check) => check.dataset.required === 'true'
+  );
+  const applyBtn = termsWrap.querySelector('.apply-btn');
+  const toggleButtons = termsWrap.querySelectorAll('.terms-toggle');
+
+  function updateAllCheckState() {
+    const checkedCount = checks.filter((check) => check.checked).length;
+
+    allCheck.checked = checkedCount === checks.length;
+    allCheck.indeterminate = checkedCount > 0 && checkedCount < checks.length;
+  }
+
+  function updateApplyButton() {
+    const isRequiredChecked = requiredChecks.every((check) => check.checked);
+
+    if (applyBtn) {
+      applyBtn.disabled = !isRequiredChecked;
+    }
+  }
+
+  function updateState() {
+    updateAllCheckState();
+    updateApplyButton();
+  }
+
+  allCheck.addEventListener('change', () => {
+    checks.forEach((check) => {
+      check.checked = allCheck.checked;
+    });
+
+    allCheck.indeterminate = false;
+    updateApplyButton();
+  });
+
+  checks.forEach((check) => {
+    check.addEventListener('change', updateState);
+  });
 
   toggleButtons.forEach((button) => {
     button.addEventListener('click', () => {
-      const isExpanded = button.getAttribute('aria-expanded') === 'true';
       const panelId = button.getAttribute('aria-controls');
       const panel = document.getElementById(panelId);
+      const isExpanded = button.getAttribute('aria-expanded') === 'true';
 
-      if (isExpanded) {
-        // 닫기
-        button.setAttribute('aria-expanded', 'false');
-        panel.hidden = true;
-      } else {
-        // 열기
-        button.setAttribute('aria-expanded', 'true');
-        panel.hidden = false;
-        panel.focus(); // tabindex="-1"은 HTML에 이미 있으므로 생략 가능
+      button.setAttribute('aria-expanded', String(!isExpanded));
+
+      if (panel) {
+        panel.hidden = isExpanded;
       }
     });
   });
+
+  updateState();
 }
 
 // modal 바닥 페이지 스크롤 막기
@@ -486,6 +481,7 @@ function playVideo(button) {
       <iframe
         src="${url}${url.includes('?') ? '&' : '?'}autoplay=1&mute=1&rel=0"
         title="유튜브 영상 플레이어"
+        frameborder="0"
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
         allowfullscreen>
       </iframe>

@@ -176,18 +176,6 @@ section01 .section--tmrbegin
     margin: 0 auto;
   }
 
-  /* .tmrbegin-item {
-    width: 15rem;
-    height: 15rem;
-  } */
-
-  /* 5번째(마지막) 단독 가운데 */
-  /* .tmrbegin-item:last-child {
-    width: 11rem;
-    height: 11rem;
-    margin: 0 auto;
-  } */
-
   .process-info__item {
     flex-direction: column;
     gap: 0.8rem;

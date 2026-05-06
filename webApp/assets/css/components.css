@@ -16,7 +16,7 @@ button {
 
 button:focus-visible {
   outline: 1px dotted #474747;
-  border-radius: 1rem;
+  border-radius: 0.1rem;
 }
 
 /*
@@ -190,175 +190,6 @@ button:focus-visible {
 .btn.secondary.focus:focus-visible {
   outline: 1px dotted #474747;
   outline-offset: 0.2rem;
-}
-
-/*
- * table
- * --------------------------------------
- */
-.table {
-  width: 100%;
-  border-top: 2px solid #1e2124;
-  border-collapse: collapse;
-}
-
-.table thead th {
-  padding: 1.6rem 1.2rem;
-  background: #eeeeee;
-  font-weight: 700;
-  text-align: center;
-  border-bottom: 1px solid #cdd1d5;
-  border-right: 1px solid #cdd1d5;
-}
-.table thead th:last-child {
-  border-right: none;
-}
-
-.table tbody td {
-  padding: 1.6rem 1.2rem;
-  border-bottom: 1px solid #e6e8ea;
-  border-right: 1px solid #e6e8ea;
-  vertical-align: middle;
-}
-.table tbody td:last-child {
-  border-right: none;
-}
-
-.table tbody tr th[scope='row'] {
-  border-bottom: 1px solid #cdd1d5;
-  border-right: 1px solid #cdd1d5;
-  font-weight: 400;
-  background-color: #eeeeee;
-  padding: 1.6rem 1.2rem;
-  text-align: center;
-}
-
-.table tbody tr:hover {
-  background-color: #f9fafb;
-}
-
-.table .left {
-  text-align: left;
-}
-
-.table .right {
-  text-align: right;
-}
-
-.table-empty {
-  padding: 4rem 0;
-  text-align: center;
-  color: #6d7882;
-}
-
-.table.zebra tbody tr:nth-child(even) {
-  background-color: #fafafa;
-}
-
-.table.bordered th,
-.table.bordered td {
-  border: 1px solid #e6e8ea;
-}
-
-.table.sm th,
-.table.sm td {
-  padding: 1rem 0.8rem;
-  font-size: 1.4rem;
-}
-
-.table-wrap {
-  width: 100%;
-  overflow-x: auto;
-}
-
-/*
- * Form
- * --------------------------------------
- */
-
-/* ===================================
- checkbox 
- =====================================*/
-.chk {
-  display: inline-flex;
-  align-items: center;
-  position: relative;
-}
-.chk label > span {
-  display: inline-flex;
-  align-items: center;
-  justify-content: flex-start;
-  line-height: 1.4;
-}
-.chk input[type='checkbox'] {
-  position: absolute;
-  opacity: 0;
-  width: 0;
-  height: 0;
-  margin: 0;
-}
-.chk input[type='checkbox'] + label {
-  position: relative;
-  padding-left: 3.6rem;
-  cursor: pointer;
-  line-height: 2.4rem;
-  color: var(--color-text-body, #1f2732);
-  font-size: var(--body-medium-pc, 1.6rem);
-}
-.chk label::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 2.4rem;
-  height: 2.4rem;
-  background: url('/assets/images/common/icon_chk_defalut.svg') no-repeat left
-    bottom / contain;
-}
-.chk input[type='checkbox']:checked + label::before {
-  display: block;
-  position: absolute;
-  top: 50%;
-  left: 0;
-  transform: translateY(-50%);
-  content: '';
-  width: 2.4rem;
-  height: 2.4rem;
-  background: url('/assets/images/common/icon_chk_checked.svg') no-repeat left
-    bottom / contain;
-}
-
-.chk input[type='checkbox']:disabled + label::before {
-  display: block;
-  position: absolute;
-  top: 50%;
-  left: 0;
-  transform: translateY(-50%);
-  content: '';
-  width: 1.6rem;
-  height: 1.6rem;
-  background: url('/assets/images/common/icon_chk_disable.svg') no-repeat left
-    bottom / contain;
-}
-
-.chk input[type='checkbox']:disabled:checked + label::before {
-  display: block;
-  position: absolute;
-  top: 50%;
-  left: 0;
-  transform: translateY(-50%);
-  content: '';
-  width: 1.6rem;
-  height: 1.6rem;
-  background: url('/assets/images/common/icon_chk_disChecked.svg') no-repeat
-    left bottom / contain;
-}
-
-/* focus */
-.chk input[type='checkbox']:focus-visible + label::before {
-  outline: 2px solid #256ef4;
-  outline-offset: 2px;
 }
 
 /* ===================================
@@ -1349,43 +1180,136 @@ body.modal-open {
 Modal 약관 동의, 성향 테스트 결과, 성향 테스트 content 관련 스타일
 ========================================================= */
 /* ---- 약관 동의 ---- */
-.terms-check-item {
-  margin-top: 2.4rem;
-  color: var(--color-text-body, #1f2732);
+
+.terms-wrap {
+  width: 100%;
+  margin-top: 4rem;
 }
 
+.terms-wrap .chk input[type='checkbox'] {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  margin: 0;
+  overflow: hidden;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.terms-check-item:first-child {
+  margin-bottom: 1.6rem;
+}
+
+/* 전체 동의 */
+.terms-check-all {
+  padding: 2rem 1.6rem;
+  border-radius: 1.2rem;
+  background: #f1f5f9;
+}
+.terms-check-all .chk label {
+  padding-left: 3.6rem;
+}
+.terms-check-all .chk label > span {
+  font-weight: 700;
+  color: var(--color-text-state-disabled, #9aa5b3);
+  font-size: var(--body-medium-pc, 1.8rem);
+}
+
+.terms-check-all .chk label::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 2.4rem;
+  height: 2.4rem;
+  background-image: url('/assets/images/common/icon_chk-all_defalut.svg');
+  background-repeat: no-repeat;
+  background-position: 0% 50%;
+  background-size: contain;
+  transform: translateY(-50%);
+}
+.terms-check-all .chk input[type='checkbox']:checked + label::before {
+  background-image: url('/assets/images/common/icon_chk-all_disChecked.svg');
+}
+
+.terms-check-all .chk input[type='checkbox']:checked + label > span {
+  color: #150f96;
+}
 .terms-check-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 1.6rem 0;
+  gap: 1.6rem;
+  padding: 1.2rem 0;
 }
-.terms-check-head .chk-apply {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-.terms-toggle {
+
+.terms-check-head .chk {
   position: relative;
-  width: 4rem;
-  height: 4rem;
-  flex: 0 0 auto;
+  min-width: 0;
+  flex: 1;
+}
+
+.chk input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.chk label {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-start;
+  padding-left: 3.2rem;
+  font-size: var(--body-small-pc, 1.6rem);
+  line-height: 1.5;
   cursor: pointer;
-  display: flex;
+  word-break: keep-all;
+  color: var(--color-text-body, #1f2732);
+}
+
+.chk label::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 2.4rem;
+  height: 2.4rem;
+  background-image: url('/assets/images/common/icon_chk_defalut.svg');
+  background-repeat: no-repeat;
+  background-position: 0% 50%;
+  background-size: contain;
+  transform: translateY(-50%);
+}
+
+.chk input:checked + label::before {
+  background-image: url('/assets/images/common/icon_chk_disChecked.svg');
+}
+
+.terms-toggle {
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
 }
+
 .terms-toggle .icon-arrow {
-  display: inline-block;
-  width: 2.4rem;
-  height: 2.4rem;
-  background: url('/assets/images/common/icon_select_arrow.svg') no-repeat
+  display: block;
+  width: 2rem;
+  height: 2rem;
+  background: url('/assets/images/common/icon_term-toggle.svg') no-repeat
     center / contain;
-  transform: rotate(180deg);
   transition: transform 0.25s ease;
 }
+
 .terms-toggle[aria-expanded='true'] .icon-arrow {
-  transform: rotate(0);
+  transform: rotate(180deg);
 }
 
 .terms-accordion-collapse[hidden] {
@@ -1393,36 +1317,102 @@ Modal 약관 동의, 성향 테스트 결과, 성향 테스트 content 관련 �
 }
 
 .terms-accordion-body {
-  padding: 3.2rem 2.4rem 3.2rem 2.4rem;
-  font-size: 1.6rem;
+  padding: 1.6rem;
+  border-radius: 0.8rem;
+  background-color: #f1f5f9;
+  color: #45556c;
+}
+
+.terms-table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.terms-table {
+  width: 100%;
+  /* min-width: 52rem; */
+  border-collapse: collapse;
+  table-layout: fixed;
+  background: #fff;
+  font-size: var(--caption-pc, 1.4rem);
   line-height: 1.5;
   color: var(--color-text-caption, #45556c);
-  background-color: #f1f5f9;
 }
 
-.accordion-text-title {
-  margin-bottom: 1.2rem;
-  font-weight: var(--font-weight-extrabold, 700);
-  color: #1e2124;
-  font-size: 1.6rem;
-}
-
-.accordion-text-title-sub + .accordion-text-title-sub {
-  margin-top: 0.6rem;
-}
-
-.accordion-text-list {
-  margin-top: 1.2rem;
-  padding-left: 1.6rem;
-}
-.accordion-text-list li {
-  position: relative;
-  margin-bottom: 0.8rem;
-}
-.accordion-text-list li::before {
-  content: '•';
+.terms-table caption {
+  overflow: hidden;
   position: absolute;
-  left: -1.6rem;
+  width: 1px;
+  height: 1px;
+  clip: rect(0, 0, 0, 0);
+}
+
+.terms-table th,
+.terms-table td {
+  padding: 1.2rem;
+  border: 1px solid #d8e1ec;
+  vertical-align: middle;
+  line-height: 1.45;
+  word-break: keep-all;
+}
+
+.terms-table th {
+  font-weight: 700;
+  text-align: center;
+}
+
+.terms-table strong {
+  color: #020618;
+  font-weight: 800;
+  text-decoration: underline;
+  font-size: var(--body-small-pc, 1.6rem);
+}
+
+.terms-text {
+  margin: 0;
+  word-break: keep-all;
+}
+
+.apply-btn {
+  width: 100%;
+  height: 5.6rem;
+  margin-top: 2.4rem;
+  border: 0;
+  border-radius: 1.2rem;
+  background: #2438d8;
+  color: #fff;
+  font-size: 1.6rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.apply-btn:disabled {
+  background: #d8e1ec;
+  color: #8a9bb0;
+  cursor: not-allowed;
+}
+.terms-purpose-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.terms-purpose-list > li {
+  position: relative;
+  padding-left: 0.8rem;
+}
+.terms-purpose-list > li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.85rem;
+  width: 0.2rem;
+  height: 0.2rem;
+  border-radius: 50%;
+  background-color: #45556c;
+}
+
+.terms-purpose-list > li + li {
+  margin-top: 0.6rem;
 }
 
 /* 상담 성향 테스트 */
@@ -1431,7 +1421,7 @@ Modal 약관 동의, 성향 테스트 결과, 성향 테스트 content 관련 �
 }
 .test-progress__steps {
   display: flex;
-  gap: 0.8rem;
+  gap: 0.4rem;
   width: 100%;
   height: 0.4rem;
 }
@@ -1489,7 +1479,7 @@ Modal 약관 동의, 성향 테스트 결과, 성향 테스트 content 관련 �
   display: block;
 }
 .counselTest__title .question {
-  margin-top: 0.4rem;
+  margin-top: 0.8rem;
   color: var(--color-text-title, #020618);
   font-size: var(--font-size-h3-pc, 3rem);
 }
@@ -1497,7 +1487,7 @@ Modal 약관 동의, 성향 테스트 결과, 성향 테스트 content 관련 �
 .counselTest__option-ab {
   display: flex;
   flex-direction: column;
-  gap: 1.2rem;
+  gap: 0.8rem;
   margin-top: 4rem;
 }
 
@@ -1515,7 +1505,7 @@ Modal 약관 동의, 성향 테스트 결과, 성향 테스트 content 관련 �
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  min-height: 9.2rem;
+
   height: auto;
   padding: 2.4rem;
   border: 1px solid #d9e0e8;
@@ -1660,7 +1650,7 @@ Modal 약관 동의, 성향 테스트 결과, 성향 테스트 content 관련 �
 .test-result__title {
   font-family: var(--font-family-point);
   color: var(--color-text-strong, #020618);
-  font-size: 4rem;
+  font-size: var(--font-size-h2-pc, 4rem);
   line-height: 1.36;
   letter-spacing: -0.3px;
   text-align: center;
@@ -1668,13 +1658,11 @@ Modal 약관 동의, 성향 테스트 결과, 성향 테스트 content 관련 �
 }
 .test-result__title span {
   display: block;
-  margin-bottom: 0.4rem;
-  font-size: var(--font-size-h4-pc, 2.6rem);
-  color: var(--color-text-state-selected, #150f96);
+  margin-bottom: 0.8rem;
+  font-size: var(--font-size-h3-pc, 3rem);
 }
-.test-result__title .strong {
-  color: var(--color-text-title, #020618);
-  font-size: var(--font-size-h3-pc);
+.test-result__title strong {
+  color: var(--color-text-state-selected, #150f96);
 }
 .test-result__img {
   max-width: 18rem;
@@ -1698,15 +1686,70 @@ Modal 약관 동의, 성향 테스트 결과, 성향 테스트 content 관련 �
   overflow: hidden;
 }
 
-/* 반응형 */
+/* 
+모바일 ~ 767px 
+*/
 @media screen and (max-width: 767px) {
   /* 약관 동의 */
-  .accordion-text-title {
+  .terms-check-all {
+    padding: 1.4rem;
+    border-radius: 1rem;
+  }
+
+  .terms-check-head {
+    padding: 1.2rem 0;
+    gap: 0.8rem;
+  }
+
+  .chk label {
+    padding-left: 2.8rem;
     font-size: 1.4rem;
   }
-  .accordion-text-title-sub,
-  .accordion-text-list li {
-    font-size: 1.4rem;
+
+  .chk label::before {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .chk label::after {
+    top: 0.58rem;
+    left: 0.5rem;
+    width: 0.8rem;
+    height: 0.45rem;
+  }
+
+  .terms-toggle {
+    width: 3.2rem;
+    height: 3.2rem;
+  }
+
+  .terms-toggle .icon-arrow {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .terms-accordion-body {
+    padding: 1.2rem;
+    font-size: 1.3rem;
+  }
+
+  .terms-table {
+    min-width: 46rem;
+    font-size: 1.2rem;
+  }
+
+  .terms-table th,
+  .terms-table td {
+    padding: 1rem;
+  }
+
+  .terms-table th {
+    width: 10rem;
+  }
+
+  .apply-btn {
+    height: 5.2rem;
+    font-size: 1.5rem;
   }
 
   /* 상담 성향 테스트 */
@@ -1722,6 +1765,7 @@ Modal 약관 동의, 성향 테스트 결과, 성향 테스트 content 관련 �
   }
   .option-btn {
     padding: 2rem;
+    min-height: 6.4rem;
   }
 
   /* 테스트 결과 페이지 */
@@ -1791,7 +1835,7 @@ Accordion
 .cust-accordion .accordion-item {
   max-width: 122rem;
   width: 100%;
-  padding: 4rem;
+  padding: 4.8rem 4rem 4.2rem 4rem;
   background: #fff;
   border-radius: 4rem;
   transition: all 0.3s ease;
@@ -1819,6 +1863,16 @@ Accordion
   padding: 0;
   margin: 0;
 }
+
+.cust-accordion
+  .accordion-item
+  .accordion-header
+  .accordion-button
+  .question-txt,
+.cust-accordion .accordion-item .accordion-header .accordion-button .question {
+  text-box-edge: cap alphabetic;
+  text-box-trim: trim-both;
+}
 .cust-accordion .accordion-item .accordion-header .accordion-button .question {
   margin-right: 1.2rem;
 }
@@ -1841,7 +1895,7 @@ Accordion
 
 /* 답변 */
 .cust-accordion .accordion-item .accordion-collapse .accordion-body {
-  padding-top: 1.6rem;
+  padding-top: 2rem;
   font-size: 2rem;
   line-height: 1.5;
   color: var(--color-text-body, #1f2732);
@@ -1895,7 +1949,7 @@ Accordion
   }
 
   .cust-accordion .accordion-item {
-    padding: 2.4rem 1.6rem;
+    padding: 2.6rem 1.6rem 2.2rem 1.6rem;
     border-radius: 2.4rem;
   }
 
@@ -1912,6 +1966,19 @@ Accordion
     margin-right: 0.8rem;
   }
 
+  .cust-accordion
+    .accordion-item
+    .accordion-header
+    .accordion-button
+    .question-txt,
+  .cust-accordion
+    .accordion-item
+    .accordion-header
+    .accordion-button
+    .question {
+    text-box-trim: none;
+  }
+
   .cust-accordion .accordion-item .accordion-collapse .accordion-body {
     padding-top: 1.2rem;
     font-size: 1.7rem;
@@ -1922,8 +1989,8 @@ Accordion
     .accordion-item.open
     .accordion-header
     .accordion-button::after {
-    width: 2.13rem;
-    height: 2.13rem;
+    width: 2rem;
+    height: 2rem;
     top: 0;
     transform: translateY(0);
   }
@@ -1933,13 +2000,6 @@ Accordion
    태블릿 768px ~ 1199px
  */
 @media (min-width: 768px) and (max-width: 1199px) {
-  .cust-accordion {
-    gap: 1rem;
-    padding: 0 4rem;
-    max-width: 60rem;
-    margin: 0 auto;
-  }
-
   .cust-accordion .accordion-item {
     padding: 3.2rem;
     border-radius: 3rem;

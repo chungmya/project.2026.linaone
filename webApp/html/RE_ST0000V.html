@@ -22,15 +22,15 @@
         <nav class="gnb" aria-label="메뉴">
           <ul class="gnb-list">
             <li>
-              <a href="#">라이나 TMR</a>
+              <a href="javascript:void(0);">라이나 TMR</a>
             </li>
             <li>
-              <a href="#">지원 자격</a>
+              <a href="javascript:void(0);">지원 자격</a>
             </li>
             <li class="active">
-              <a href="#">TMR 이야기</a>
+              <a href="javascript:void(0);">TMR 이야기</a>
             </li>
-            <li><a href="#">지원 방법</a></li>
+            <li><a href="javascript:void(0);">지원 방법</a></li>
           </ul>
         </nav>
         <button type="button" class="m_btn_menu"><span class="blind">모바일 메뉴</span></button>
@@ -41,7 +41,7 @@
         <div class="mobile-menu__dim"></div>
         <div class="mobile-menu__panel">
           <div class="mobile-menu__head">
-            <a href="#" aria-label="라이나원 리크루팅 메인으로 이동" class="mobile-menu__logo"><span
+            <a href="javascript:void(0);" aria-label="라이나원 리크루팅 메인으로 이동" class="mobile-menu__logo"><span
                 class="mobile-menu__title blind">라이나온 로고</span></a>
             <button type="button" class="mobile-menu__close" aria-label="모바일 메뉴 닫기">
               <span class="blind">메뉴 닫기</span>
@@ -50,10 +50,10 @@
 
           <nav class="mobile-gnb" aria-label="모바일 메뉴">
             <ul class="mobile-gnb__list">
-              <li><a href="#">라이나 TMR</a></li>
-              <li><a href="#">지원 자격</a></li>
-              <li class="active"><a href="#">TMR 이야기</a></li>
-              <li><a href="#">지원 방법</a></li>
+              <li><a href="javascript:void(0);">라이나 TMR</a></li>
+              <li><a href="javascript:void(0);">지원 자격</a></li>
+              <li class="active"><a href="javascript:void(0);">TMR 이야기</a></li>
+              <li><a href="javascript:void(0);">지원 방법</a></li>
             </ul>
           </nav>
         </div>
@@ -88,7 +88,7 @@
               </div>
               <p class="hero__cta-text">나만의 성공 스토리를<br class="mo-only"> 만들어 볼까요?</p>
             </div>
-            <a class="hero__cta-link" target="RE_AP0000P.html">
+            <a class="hero__cta-link" role="button" aria-haspopup="dialog">
               <span class="text-apply">상담신청 바로가기</span><span><img src="/assets/images/common/button_arrow__pink.svg"
                   alt=""></span></a>
           </div>
@@ -196,7 +196,8 @@
           <section class="section section--story">
             <div class="section-head motion fade-up ">
               <h3 class="section-head__title">라이나를 선택한 이유</h3>
-              <p class="section-head__desc">라이나인들이 만들어 나가는 <span class="point">라이나의 이야기</span>를 들어보세요.</p>
+              <p class="section-head__desc">라이나인들이 만들어 나가는<br class="mo-only"> <span class="point">라이나의 이야기</span>를
+                들어보세요.</p>
             </div>
             <div class="interview-area">
               <ul class="story-list motion-group stagger">
@@ -293,11 +294,14 @@
     </footer>
 
     <div id="floating-cta" class="floating-cta">
-      <a href="RE_AP0000P.html" class="floating-cta__btn" aria-label="상담신청 바로가기 바로가기">
-        <p class="floating-cta__text">상담신청 바로가기</p>
-        <p class="floating-cta__icon" aria-hidden="true"><img src="/assets/images/common/icon_arrow_floating.svg"
-            alt="">
-        </p>
+      <a href="javascript:void(0)" class="floating-cta__btn" aria-label="상담신청 바로가기" role="button"
+        aria-haspopup="dialog">
+        <div class="floating-cta__inner">
+          <p class="floating-cta__text">상담신청 바로가기</p>
+          <p class="floating-cta__icon" aria-hidden="true"><img src="/assets/images/common/icon_arrow_floating.svg"
+              alt="신청 바로 가기 아이콘">
+          </p>
+        </div>
       </a>
     </div>
   </div>

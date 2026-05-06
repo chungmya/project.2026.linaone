@@ -10,7 +10,10 @@ floating-btn
   z-index: 1000;
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.4s ease, visibility 0.4s ease, transform 0.35s ease;
+  transition:
+    opacity 0.4s ease,
+    visibility 0.4s ease,
+    transform 0.35s ease;
 }
 
 /*
@@ -38,8 +41,10 @@ floating-btn
   overflow: hidden;
   cursor: pointer;
   border: none;
-  transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1),
-    padding 0.5s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease,
+  transition:
+    width 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    padding 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.3s ease,
     opacity 0.2s ease;
 }
 
@@ -71,7 +76,9 @@ floating-btn
   font-size: 3.2rem;
   color: var(--color-text-white);
   transform: translateY(0.4rem);
-  transition: opacity 0.3s ease, transform 0.3s ease;
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
   opacity: 0;
   font-weight: 400;
   text-box-edge: cap alphabetic;
@@ -258,16 +265,28 @@ header
 
 /* 햄버거 아이콘 */
 #header .m_btn_menu {
-  display: none;
-  background: url(/assets/images/common/icon_menu.svg) no-repeat center /
-    contain;
+  position: relative;
   width: 2.4rem;
   height: 2.4rem;
+  padding: 0;
+  border: 0;
+  background: none;
   background-size: 2.4rem;
   cursor: pointer;
 }
+#header .m_btn_menu::after {
+  content: '';
+  position: absolute;
+  width: 2.4rem;
+  height: 2.4rem;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: url('/assets/images/common/icon_menu.svg') no-repeat center /
+    contain;
+}
 .mobile-menu__head {
-  padding: 0 1.6rem 0 2rem;
+  padding: 0 1.6rem;
   height: 6.4rem;
 }
 .mobile-menu__logo {
@@ -315,7 +334,9 @@ header
   pointer-events: auto;
   visibility: visible;
   opacity: 1;
-  transition: opacity 0.3s ease, visibility 0s linear 0s;
+  transition:
+    opacity 0.3s ease,
+    visibility 0s linear 0s;
 }
 
 .mobile-menu.is-open .mobile-menu__dim {
@@ -354,9 +375,10 @@ header
 }
 .mobile-menu__close {
   position: relative;
-  width: 2.4;
+  width: 2.4rem;
   height: 2.4rem;
   background: transparent;
+  padding: 0;
 }
 
 .mobile-menu__close::before {
@@ -383,6 +405,12 @@ header
   padding: 2.4rem 3.2rem;
   font-size: 2rem;
   color: #1e2124;
+}
+
+.mobile-menu__close:focus-visible,
+#header .m_btn_menu:focus-visible {
+  outline: 1px dotted #474747;
+  border-radius: 0.1rem;
 }
 
 /* 현재 페이지 */
@@ -548,13 +576,10 @@ footer
 #footer .list_priv a:last-child:before {
   content: none;
 }
-#footer .list_priv a:hover,
+
 #footer .list_priv a:focus-visible {
-  color: #000;
-}
-#footer .list_priv a:focus-visible {
-  outline: 2px solid #256ef4;
-  outline-offset: 2px;
+  outline: 1px solid #256ef4;
+  outline-offset: 1px;
 }
 
 /* .footer-bottom */
