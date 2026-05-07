@@ -424,6 +424,7 @@ input[type='password'].error {
   justify-content: flex-start;
   align-items: center;
   gap: 0.8rem;
+  font-weight: 700;
 }
 
 .form-input.clear input {
@@ -486,6 +487,7 @@ input[type='password'].error {
   input[type='email'],
   input[type='password'] {
     height: 5.6rem;
+    font-size: var(--body-medium-mo, 1.6rem);
   }
 
   input[type='text']::placeholder,
@@ -494,6 +496,10 @@ input[type='password'].error {
   input[type='email']::placeholder,
   input[type='password']::placeholder {
     font-size: var(--body-medium-mo, 1.6rem);
+  }
+
+  .form-tit {
+    font-size: var(--body-small-mo, 1.4rem);
   }
 }
 
@@ -570,7 +576,8 @@ select.sm {
   background-image: url('/assets/images/common/icon_select_arrow.svg');
   background-repeat: no-repeat;
   background-position: right 1.2rem center;
-  background-size: 2.4rem;
+  background-size: 2rem;
+  font-weight: 400;
 }
 
 /* ★ 핵심: 선택되었을 때의 스타일 */
@@ -604,6 +611,7 @@ select.sm {
   padding: 1.2rem 1.6rem;
   cursor: pointer;
   font-size: 1.6rem;
+  font-weight: 400;
 }
 
 .custom-select .select-options li:hover {
@@ -614,6 +622,16 @@ select.sm {
 /* sm 사이즈 대응 */
 .custom-select.sm {
   flex: 1;
+}
+
+@media screen and (max-width: 767px) {
+  .custom-select .select-label {
+    font-size: var(--body-medium-mo, 1.6rem);
+    height: 5.6rem;
+  }
+  .custom-select .select-label.is-selected {
+    font-size: var(--body-medium-mo, 1.6rem);
+  }
 }
 
 /* =========================================================
@@ -632,7 +650,7 @@ select.sm {
   height: 3.6rem;
   padding: 0 1.6rem;
 
-  border: 1px solid #cdd1d5;
+  border: 1px solid #e2e8f0;
   border-radius: 2rem;
 
   background: #fff;
@@ -671,7 +689,8 @@ select.sm {
 }
 
 .group-check.square label {
-  font-size: var(--font-body-md, 1.8rem);
+  font-size: var(--body-medium-pc, 1.8rem);
+  font-weight: 400;
   color: var(--color-text-body, #1f2732);
   cursor: pointer;
   transition:
@@ -706,6 +725,16 @@ select.sm {
 .group-check.square input[type='radio']:checked + label::after {
   background: url('/assets/images/common/icon_radio_check_checked.svg')
     no-repeat center / cover;
+}
+
+/* 
+모바일 ~ 767px 
+*/
+@media screen and (max-width: 767px) {
+  .group-check.square label {
+    font-size: var(--body-medium-mo, 1.6rem);
+    height: 5.6rem;
+  }
 }
 
 /* =========================================================
@@ -1197,18 +1226,15 @@ Modal 약관 동의, 성향 테스트 결과, 성향 테스트 content 관련 �
   -webkit-appearance: none;
 }
 
-.terms-check-item:first-child {
-  margin-bottom: 1.6rem;
-}
-
 /* 전체 동의 */
 .terms-check-all {
   padding: 2rem 1.6rem;
   border-radius: 1.2rem;
   background: #f1f5f9;
+  margin-bottom: 1.6rem;
 }
 .terms-check-all .chk label {
-  padding-left: 3.6rem;
+  padding-left: 4rem;
 }
 .terms-check-all .chk label > span {
   font-weight: 700;
@@ -1221,8 +1247,8 @@ Modal 약관 동의, 성향 테스트 결과, 성향 테스트 content 관련 �
   position: absolute;
   left: 0;
   top: 50%;
-  width: 2.4rem;
-  height: 2.4rem;
+  width: 2.8rem;
+  height: 2.8rem;
   background-image: url('/assets/images/common/icon_chk-all_defalut.svg');
   background-repeat: no-repeat;
   background-position: 0% 50%;
@@ -1241,7 +1267,7 @@ Modal 약관 동의, 성향 테스트 결과, 성향 테스트 content 관련 �
   align-items: center;
   justify-content: space-between;
   gap: 1.6rem;
-  padding: 1.2rem 0;
+  padding: 1.2rem 1.6rem;
 }
 
 .terms-check-head .chk {
@@ -1272,14 +1298,13 @@ Modal 약관 동의, 성향 테스트 결과, 성향 테스트 content 관련 �
   content: '';
   position: absolute;
   left: 0;
-  top: 50%;
+  top: 0;
   width: 2.4rem;
   height: 2.4rem;
   background-image: url('/assets/images/common/icon_chk_defalut.svg');
   background-repeat: no-repeat;
-  background-position: 0% 50%;
+  background-position: 0% 0%;
   background-size: contain;
-  transform: translateY(-50%);
 }
 
 .chk input:checked + label::before {
@@ -1305,11 +1330,12 @@ Modal 약관 동의, 성향 테스트 결과, 성향 테스트 content 관련 �
   height: 2rem;
   background: url('/assets/images/common/icon_term-toggle.svg') no-repeat
     center / contain;
+  transform: rotate(180deg);
   transition: transform 0.25s ease;
 }
 
 .terms-toggle[aria-expanded='true'] .icon-arrow {
-  transform: rotate(180deg);
+  transform: rotate(0);
 }
 
 .terms-accordion-collapse[hidden] {
@@ -1318,19 +1344,13 @@ Modal 약관 동의, 성향 테스트 결과, 성향 테스트 content 관련 �
 
 .terms-accordion-body {
   padding: 1.6rem;
-  border-radius: 0.8rem;
+  border-radius: 1.2rem;
   background-color: #f1f5f9;
   color: #45556c;
 }
 
-.terms-table-scroll {
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-}
-
 .terms-table {
   width: 100%;
-  /* min-width: 52rem; */
   border-collapse: collapse;
   table-layout: fixed;
   background: #fff;
@@ -1347,12 +1367,16 @@ Modal 약관 동의, 성향 테스트 결과, 성향 테스트 content 관련 �
   clip: rect(0, 0, 0, 0);
 }
 
+.terms-table-col-title {
+  width: 14rem;
+}
+
 .terms-table th,
 .terms-table td {
   padding: 1.2rem;
-  border: 1px solid #d8e1ec;
+  border: 1px solid #e2e8f0;
   vertical-align: middle;
-  line-height: 1.45;
+  line-height: 1.5;
   word-break: keep-all;
 }
 
@@ -1363,7 +1387,7 @@ Modal 약관 동의, 성향 테스트 결과, 성향 테스트 content 관련 �
 
 .terms-table strong {
   color: #020618;
-  font-weight: 800;
+  font-weight: 700;
   text-decoration: underline;
   font-size: var(--body-small-pc, 1.6rem);
 }
@@ -1691,36 +1715,40 @@ Modal 약관 동의, 성향 테스트 결과, 성향 테스트 content 관련 �
 */
 @media screen and (max-width: 767px) {
   /* 약관 동의 */
+  .terms-wrap {
+    margin-top: 3.2rem;
+  }
+
+  /* 전체 동의 텍스트 */
   .terms-check-all {
-    padding: 1.4rem;
-    border-radius: 1rem;
+    padding: 1.6rem 1.2rem;
+    margin-bottom: 0.8rem;
   }
-
-  .terms-check-head {
-    padding: 1.2rem 0;
-    gap: 0.8rem;
-  }
-
-  .chk label {
+  .terms-check-all .chk label {
     padding-left: 2.8rem;
-    font-size: 1.4rem;
   }
-
-  .chk label::before {
+  .terms-check-all .chk label > span {
+    font-size: var(--body-medium-mo, 1.6rem);
+  }
+  .terms-check-all .chk label::before {
     width: 2rem;
     height: 2rem;
   }
-
-  .chk label::after {
-    top: 0.58rem;
-    left: 0.5rem;
-    width: 0.8rem;
-    height: 0.45rem;
+  .terms-check-head {
+    padding: 1.2rem;
+    gap: 1.2rem;
   }
-
+  .chk label {
+    padding-left: 2.8rem;
+  }
+  .chk label::before {
+    width: 2rem;
+    height: 2rem;
+    top: 0.2rem;
+  }
   .terms-toggle {
-    width: 3.2rem;
-    height: 3.2rem;
+    width: 2rem;
+    height: 2rem;
   }
 
   .terms-toggle .icon-arrow {
@@ -1729,13 +1757,15 @@ Modal 약관 동의, 성향 테스트 결과, 성향 테스트 content 관련 �
   }
 
   .terms-accordion-body {
-    padding: 1.2rem;
     font-size: 1.3rem;
   }
 
   .terms-table {
-    min-width: 46rem;
-    font-size: 1.2rem;
+    font-size: var(--caption-mo, 1.3rem);
+  }
+
+  .terms-table-col-title {
+    width: 9.6rem;
   }
 
   .terms-table th,
@@ -1744,7 +1774,11 @@ Modal 약관 동의, 성향 테스트 결과, 성향 테스트 content 관련 �
   }
 
   .terms-table th {
-    width: 10rem;
+    width: 9.6rem;
+  }
+
+  .terms-table strong {
+    font-size: var(--body-small-mo, 1.4rem);
   }
 
   .apply-btn {
