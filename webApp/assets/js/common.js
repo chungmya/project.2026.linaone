@@ -22,23 +22,74 @@ function getScrollY() {
 (function () {
   let lastFocusedEl = null;
   let openedId = null;
+  let removeFocusTrap = null;
 
   function getWrap(id) {
     return document.getElementById(id);
   }
 
   function getModalRoot(wrapEl) {
-    // wrap(#SampleModal)의 상위 .modal 찾기
     return wrapEl?.closest('[data-modal]') || wrapEl?.closest('.modal');
   }
 
   function lockScroll() {
-    // 간단 스크롤 락 (퍼블용)
     document.body.style.overflow = 'hidden';
   }
 
   function unlockScroll() {
     document.body.style.overflow = '';
+  }
+
+  function getFocusableElements(container) {
+    const selectors = [
+      'a[href]',
+      'button:not([disabled]):not([aria-hidden="true"])',
+      'input:not([disabled]):not([type="hidden"])',
+      'select:not([disabled])',
+      'textarea:not([disabled])',
+      '[tabindex]:not([tabindex="-1"])',
+    ].join(',');
+
+    return [...container.querySelectorAll(selectors)].filter((el) => {
+      return !el.hidden && el.offsetParent !== null;
+    });
+  }
+
+  function setFocusTrap(container) {
+    function onKeydown(e) {
+      if (e.key !== 'Tab') return;
+
+      const focusableEls = getFocusableElements(container);
+
+      // 포커스 가능한 요소가 없으면 wrap에 머무르게
+      if (!focusableEls.length) {
+        e.preventDefault();
+        container.focus();
+        return;
+      }
+
+      const firstEl = focusableEls[0];
+      const lastEl = focusableEls[focusableEls.length - 1];
+      const activeEl = document.activeElement;
+
+      if (e.shiftKey) {
+        if (activeEl === firstEl || activeEl === container) {
+          e.preventDefault();
+          lastEl.focus();
+        }
+      } else {
+        if (activeEl === lastEl) {
+          e.preventDefault();
+          firstEl.focus();
+        }
+      }
+    }
+
+    container.addEventListener('keydown', onKeydown);
+
+    return function cleanup() {
+      container.removeEventListener('keydown', onKeydown);
+    };
   }
 
   function open({ id } = {}) {
@@ -54,27 +105,34 @@ function getScrollY() {
       return;
     }
 
-    // 다른 모달이 열려 있으면 닫고 열기(겹침 방지)
-    if (openedId && openedId !== id) close({ id: openedId });
+    // 다른 모달 열려 있으면 닫기
+    if (openedId && openedId !== id) {
+      close({ id: openedId });
+    }
 
     openedId = id;
     lastFocusedEl = document.activeElement;
 
-    // show
     modalRoot.classList.add('is-open');
     modalRoot.style.display = 'block';
 
-    // 접근성: 포커스 이동
-    const focusTarget =
-      modalRoot.querySelector('.modal-title') ||
-      modalRoot.querySelector(
-        'input:not([disabled]), select:not([disabled]), textarea:not([disabled])'
-      ) ||
-      wrap;
+    // wrap 자체도 포커스 받을 수 있게
+    wrap.setAttribute('tabindex', '-1');
 
-    if (focusTarget === wrap) {
-      wrap.setAttribute('tabindex', '-1');
-    }
+    // 포커스 트랩 시작
+    removeFocusTrap = setFocusTrap(wrap);
+
+    // 접근성: 첫 포커스 대상
+    // 주의:
+    // 닫기 버튼(.modal-close)을 첫 포커스로 보내지 않음
+    // 새로고침 직후 / 모달 오픈 직후 포커스가 X 버튼에 먼저 가면
+    // 사용 흐름상 부자연스럽고, 스크린리더에서도 닫기만 먼저 읽혀서 어색할 수 있음
+    const focusTarget =
+      wrap.querySelector(
+        'input:not([disabled]), select:not([disabled]), textarea:not([disabled]), button:not(.modal-close):not([disabled]), a[href]'
+      ) ||
+      wrap.querySelector('.modal-title') ||
+      wrap;
 
     requestAnimationFrame(() => {
       focusTarget.focus();
@@ -90,13 +148,16 @@ function getScrollY() {
     const modalRoot = getModalRoot(wrap);
     if (!modalRoot) return;
 
-    // hide
     modalRoot.classList.remove('is-open');
     modalRoot.style.display = 'none';
 
+    if (removeFocusTrap) {
+      removeFocusTrap();
+      removeFocusTrap = null;
+    }
+
     unlockScroll();
 
-    // 포커스 복귀
     if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
       lastFocusedEl.focus();
     }
@@ -105,7 +166,7 @@ function getScrollY() {
     openedId = null;
   }
 
-  // dim 클릭 닫기 + 내부 클릭은 무시
+  // dim 클릭 시 닫기
   document.addEventListener('click', (e) => {
     const dim = e.target.closest('[data-modal-dim]');
     if (!dim) return;
@@ -113,21 +174,20 @@ function getScrollY() {
     const modalRoot = dim.closest('[data-modal]') || dim.closest('.modal');
     if (!modalRoot) return;
 
-    // 현재 열린 모달 wrap id 찾기
     const wrap = modalRoot.querySelector('.modal-wrap[id]');
     if (!wrap) return;
 
     close({ id: wrap.id });
   });
 
-  // ESC 닫기 (열려 있을 때만)
+  // ESC 닫기
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
     if (!openedId) return;
+
     close({ id: openedId });
   });
 
-  // 전역 노출 (onclick 그대로 사용 가능)
   window.POPUP = window.POPUP || {};
   window.POPUP.modal = { open, close };
 })();
