@@ -65,13 +65,20 @@ function getScrollY() {
     modalRoot.style.display = 'block';
 
     // 접근성: 포커스 이동
-    // 닫기 버튼 있으면 그걸로, 없으면 wrap 자체로
-    const closeBtn = modalRoot.querySelector('.modal-close');
-    if (closeBtn) closeBtn.focus();
-    else {
+    const focusTarget =
+      modalRoot.querySelector('.modal-title') ||
+      modalRoot.querySelector(
+        'input:not([disabled]), select:not([disabled]), textarea:not([disabled])'
+      ) ||
+      wrap;
+
+    if (focusTarget === wrap) {
       wrap.setAttribute('tabindex', '-1');
-      wrap.focus();
     }
+
+    requestAnimationFrame(() => {
+      focusTarget.focus();
+    });
 
     lockScroll();
   }
@@ -401,26 +408,12 @@ function initTermsAgreement() {
 // modal 바닥 페이지 스크롤 막기
 function toggleModal(modal, isOpen) {
   if (isOpen) {
-    scrollY = window.scrollY;
-
     document.body.classList.add('modal-open');
     document.documentElement.classList.add('modal-open');
-
-    document.body.style.position = 'fixed';
-    document.body.style.top = `-${scrollY}px`;
-    document.body.style.width = '100%';
-
     modal.classList.add('is-open');
   } else {
     document.body.classList.remove('modal-open');
     document.documentElement.classList.remove('modal-open');
-
-    document.body.style.position = '';
-    document.body.style.top = '';
-    document.body.style.width = '';
-
-    window.scrollTo(0, scrollY);
-
     modal.classList.remove('is-open');
   }
 }

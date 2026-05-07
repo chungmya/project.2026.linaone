@@ -4,7 +4,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>라이나 TMR</title>
+  <title>메인 | 라이나 TMR 신청 작성 모달 페이지</title>
+  <meta name="description" content="라이나 TMR 상담신청 페이지입니다.">
   <!--@include-->
   <script type="text/javascript" src="/includes/head.js"></script>
   <script>
@@ -41,16 +42,15 @@
             <div class="modal-content">
 
               <div class="modal-header">
-                <h1 class="modal-title" id="apply_Modal_title">상담 신청</h1>
+                <h1 class="modal-title" id="apply_Modal_title" tabindex="-1">상담 신청</h1>
               </div>
 
               <div class="modal-body">
                 <div class="modal-body-wrap">
                   <div class="form-list">
                     <p class="form-tit"><strong class="essential">이름</strong></p>
-                    <div class="form-input clear">
+                    <div class="form-input">
                       <input type="text" placeholder="이름 입력 " />
-                      <button type="button" class="btn-clear" aria-label="입력값 삭제"></button>
                     </div>
                   </div>
                   <div class="form-list">
@@ -108,10 +108,6 @@
 
                   <div class="form-list">
                     <p class="form-tit"><strong>추천인 이름</strong></p>
-                    <div class="form-input clear">
-                      <input type="text" placeholder="이름 입력 " />
-                      <button type="button" class="btn-clear" aria-label="입력값 삭제"></button>
-                    </div>
                   </div>
                   <div class="terms-wrap">
                     <!-- 전체 동의 -->
@@ -142,7 +138,7 @@
                       </div>
 
                       <div class="terms-accordion-collapse" id="terms-panel-required" hidden>
-                        <div class="terms-accordion-body">
+                        <div class="terms-accordion-body" tabindex="-1">
                           <div class="terms-table-scroll">
                             <table class="terms-table">
                               <caption>개인정보 수집 및 이용 동의 필수 항목</caption>
@@ -207,7 +203,7 @@
                       </div>
 
                       <div class="terms-accordion-collapse" id="terms-panel-optional" hidden>
-                        <div class="terms-accordion-body">
+                        <div class="terms-accordion-body" tabindex="-1">
                           <div class="terms-table-area">
                             <table class="terms-table">
                               <caption>개인정보 수집 및 이용 동의 선택 항목</caption>
@@ -281,8 +277,8 @@
                 </div>
               </div>
 
-              <button type="button" class="modal-close" onclick="POPUP.modal.close({id:'apply_Modal'})"><span
-                  class="blind">닫기</span></button>
+              <button type="button" class="modal-close" onclick="POPUP.modal.close({id:'apply_Modal'})"
+                aria-label="닫기"><span class="blind">닫기</span></button>
             </div>
           </div>
         </div>

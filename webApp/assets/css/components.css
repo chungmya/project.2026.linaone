@@ -14,9 +14,15 @@ button {
   align-items: center;
 }
 
+/* 키보드 포커스일 때만 표시 */
+button:focus {
+  outline: none;
+}
+
 button:focus-visible {
   outline: 1px dotted #474747;
   border-radius: 0.1rem;
+  outline-offset: 1px;
 }
 
 /*
@@ -142,21 +148,6 @@ button:focus-visible {
   border: none;
 }
 
-.btn:focus-visible,
-.btn.primary:focus-visible {
-  outline: 1px solid #0a0755;
-}
-
-.btn.focus,
-.btn.primary.focus {
-  outline: 1px solid #0a0755;
-}
-
-.btn.focus:focus-visible,
-.btn.primary.focus:focus-visible {
-  outline: none;
-}
-
 /* secondary */
 .btn.secondary {
   background-color: #fff;
@@ -177,19 +168,6 @@ button:focus-visible {
 .btn.secondary:disabled {
   background-color: #e2e8f0;
   color: var(--color-text-state-disabled);
-}
-
-.btn:focus-visible:focus,
-.btn.primary:focus,
-.btn.secondary.focus:focus {
-  outline: 1px dotted #474747;
-  outline-offset: 0.2rem;
-}
-.btn:focus-visible:focus-visible,
-.btn.primary:focus-visible,
-.btn.secondary.focus:focus-visible {
-  outline: 1px dotted #474747;
-  outline-offset: 0.2rem;
 }
 
 /* ===================================
@@ -251,7 +229,7 @@ button:focus-visible {
 
 /* focus */
 .rdo input[type='radio']:focus-visible + label::before {
-  outline: 2px solid var(--color-surface-secondary, #150f96);
+  outline: 1px dotted var(--color-surface-secondary, #474747);
   outline-offset: 2px;
 }
 
@@ -426,40 +404,6 @@ input[type='password'].error {
   gap: 0.8rem;
   font-weight: 700;
 }
-
-.form-input.clear input {
-  width: 100%;
-  padding-right: 4rem;
-  position: relative;
-}
-
-.form-input .btn-clear {
-  position: absolute;
-  top: 50%;
-  right: 0;
-  transform: translateY(-50%);
-  border: none;
-  background: transparent;
-  cursor: pointer;
-  display: none;
-}
-
-/* X 아이콘 */
-.form-input .btn-clear::before {
-  content: '';
-  background: url('/assets/images/common/icon_input_clear.svg') no-repeat 50%
-    50% / contain;
-  display: block;
-  width: 4rem;
-  height: 4rem;
-  background-size: 2rem;
-}
-
-/* 값 있을 때 표시 */
-.form-input.has-value .btn-clear {
-  display: block;
-}
-
 .form-email {
   display: flex;
   gap: 0.8rem;
@@ -765,7 +709,8 @@ body.modal-open {
 .modal--default .modal-body,
 .modal--full .modal-body,
 .modal--full-scroll .modal-body {
-  min-height: 58.6rem;
+  /* height: 100%; 0507 */
+  height: auto;
 }
 
 /* 바디 내부 높이 제한 없음 */
@@ -780,6 +725,13 @@ body.modal-open {
   position: fixed;
   inset: 0;
   z-index: 9999;
+}
+
+/* 모달 타이틀 포커스 검은 실선 삭제 */
+.modal .modal-title[tabindex='-1']:focus,
+.modal .modal-title[tabindex='-1']:focus-visible {
+  outline: none;
+  box-shadow: none;
 }
 
 .modal.is-open {
@@ -805,7 +757,7 @@ body.modal-open {
   position: relative;
   background: #fff;
   overflow: hidden;
-  border-radius: 1.6rem;
+  border-radius: 2.4rem;
   display: flex;
   flex-direction: column;
   max-height: 100%;
@@ -846,6 +798,7 @@ body.modal-open {
   right: 2.4rem;
   top: 2.65rem;
 }
+
 .modal-close::after {
   content: '';
   position: absolute;
@@ -890,9 +843,11 @@ body.modal-open {
   height: calc(100dvh - 5rem);
   margin: 2% auto;
 }
+/* 0507 
 .modal--full .modal-content {
-  height: 100%;
+ height: 100%; 
 }
+ */
 .modal--full .modal-header {
   height: 8.8rem;
 }
@@ -1040,6 +995,10 @@ body.modal-open {
 
 /*---- 반응형 ----*/
 @media screen and (max-width: 767px) {
+  .modal-content {
+    border-radius: 1.6rem;
+  }
+
   /* 풀 모달 */
   .modal--full .modal-wrap,
   .modal--full-scroll .modal-wrap,
@@ -1136,7 +1095,7 @@ body.modal-open {
   }
   /* 푸터 */
   .modal--default .modal-footer {
-    padding: 1.2rem 0.8rem;
+    padding: 1.2rem;
   }
 
   /* ..modal--compact */
@@ -1347,6 +1306,14 @@ Modal 약관 동의, 성향 테스트 결과, 성향 테스트 content 관련 �
   border-radius: 1.2rem;
   background-color: #f1f5f9;
   color: #45556c;
+}
+.terms-accordion-body:focus {
+  outline: 1px dotted #474747;
+  outline-offset: 1px;
+}
+
+.terms-accordion-body:focus:not(:focus-visible) {
+  outline: 1px dotted #474747;
 }
 
 .terms-table {
@@ -1706,7 +1673,7 @@ Modal 약관 동의, 성향 테스트 결과, 성향 테스트 content 관련 �
 
 /* 이벤트 팝업 */
 .event-modlal-content {
-  border-radius: 1.6rem;
+  border-radius: 1.2rem;
   overflow: hidden;
 }
 
@@ -1852,6 +1819,11 @@ Modal 약관 동의, 성향 테스트 결과, 성향 테스트 content 관련 �
     width: 100%;
     height: auto;
   }
+
+  /* 이벤트 팝업 */
+  .event-modlal-content {
+    border-radius: 1rem;
+  }
 }
 
 /*  */
@@ -1922,9 +1894,8 @@ Accordion
   .accordion-item
   .accordion-header
   .accordion-button:focus-visible {
-  outline: 2px solid #256ef4;
-  outline-offset: 2px;
-  border-radius: 0.6rem;
+  outline: 1px dotted #474747;
+  border-radius: 0.1rem;
 }
 
 /* 답변 */
