@@ -979,7 +979,7 @@
 .income-deco--coin-top {
   width: clamp(15rem, 16.6vw, 23.9rem);
   height: auto;
-  bottom: 43vh;
+  bottom: 36rem;
   left: 0;
   animation: float 3.6s ease-in-out infinite;
 }
@@ -987,7 +987,7 @@
 .income-deco--coin-mid {
   width: clamp(13rem, 14.38vw, 20.7rem);
   height: auto;
-  bottom: 19vh;
+  bottom: 19rem;
   left: 8%;
   animation: float 4.2s ease-in-out infinite reverse;
 }

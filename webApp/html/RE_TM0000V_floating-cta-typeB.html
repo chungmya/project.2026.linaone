@@ -40,12 +40,12 @@
       </section>
       <!-- //상단 배너 -->
 
-      <div id="contents" class="page-content section-b">
+      <div id="contents" class="page-content">
         <div class="page-content__inner">
 
           <!-- 라이나 TMR로 함께하면, -->
           <section class="section section--support">
-            <div class="section-head motion fade-up">
+            <div class="section-head section-head--with-floating">
               <h3 class="section-head__title">라이나 TMR로 함께하면,</h3>
               <p class="section-head__desc"><span class="point">원하는 만큼 보장받으면서 <br class="mo-only">시작</span>할 수 있어요.</p>
             </div>
@@ -92,10 +92,18 @@
 
           <!-- 더 많은 소득도 가능한가요? -->
           <section class="section section--income">
-
-            <!-- 데코 아이콘-돈다발 -->
-            <div class="income-deco income-deco--money" aria-hidden="true">
-              <img src="/assets/images/common/image_money.png" alt="">
+            <div class="income-deco-inner">
+              <!-- 데코 아이콘-돈다발 -->
+              <div class="income-deco income-deco--money" aria-hidden="true">
+                <img src="/assets/images/common/image_money.png" alt="">
+              </div>
+              <!-- 데코 아이콘-동전-->
+              <div class="income-deco income-deco--coin-top" aria-hidden="true">
+                <img src="/assets/images/common/image_coin_top.png" alt="">
+              </div>
+              <div class="income-deco income-deco--coin-mid" aria-hidden="true">
+                <img src="/assets/images/common/image_coin_bottom.png" alt="">
+              </div>
             </div>
 
             <div class="section--income__area">
@@ -104,15 +112,6 @@
               </div>
 
               <div class="section-inner">
-                <!-- 데코 아이콘-동전-->
-                <div class="income-deco income-deco--coin-top" aria-hidden="true">
-                  <img src="/assets/images/common/image_coin_top.png" alt="">
-                </div>
-                <div class="income-deco income-deco--coin-mid" aria-hidden="true">
-                  <img src="/assets/images/common/image_coin_bottom.png" alt="">
-                </div>
-
-
                 <div class="section-head section-head--white motion fade-up">
                   <h3 class="section-head__title">더 많은 소득도<br class="mo-only"> 가능한가요?</h3>
                   <p class="section-head__desc"><span class="point">전국 약 4,700명의<br class="mo-only"> 월 평균소득</span>을
@@ -122,9 +121,8 @@
 
                 <!-- 그래프 카드 -->
                 <div class="income-card">
-
                   <div class="income-card__inner">
-                    <div class="motion fade-up .delay-1">
+                    <div class="motion fade-up delay-1">
                       <p class="income-card__title">
                         TMR의 월 평균 소득은<br>
                         <strong class="income-card__highlight highlighter-blue ">498만원</strong>이에요
@@ -175,7 +173,7 @@
             </div>
           </section>
 
-          <!-- 더 많은 소득도 가능한가요? -->
+          <!-- TMR로 성공하고 싶다면? -->
           <section class="section section--benefit">
             <div class="section-head motion fade-up">
               <h3 class="section-head__title">TMR로 <br class="mo-only">성공하고 싶다면,</h3>
@@ -219,7 +217,7 @@
                     <strong class="benefit-card__title">다양한<br> 프로모션과 혜택</strong>
                     <p class="benefit-card__desc">
                       매월 지급되는 수당 외에도 다양한 프로모션을
-                      통해<br class="pc-only"> 추가 혜택을 얻을 수 있습니다.
+                      통해 추가 혜택을 받을 수 있습니다.
                     </p>
                   </div>
                   <div class="benefit-card__media">
@@ -233,8 +231,7 @@
                   <div class="benefit-card__text">
                     <strong class="benefit-card__title">체계적인<br> 교육 시스템 완비</strong>
                     <p class="benefit-card__desc">
-                      영업 경험이 없어도 빠르게 적응하고 성장할 수 있는<br class="pc-only">
-                      체계적인 교육 시스템이 마련되어 있습니다.
+                      영업 경험이 없어도 빠르게 적응하고 성장할 수 있는 체계적인 교육 시스템이 마련되어 있습니다.
                     </p>
                   </div>
                   <div class="benefit-card__media">
@@ -284,8 +281,6 @@
   </div>
 
   <script src="/assets/js/common.js"></script>
-  <!-- <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/Flip.min.js"></script> -->
   <script src="/assets/js/RE_TM0000V_floating-cta-typeB.js"></script>
 </body>
 
