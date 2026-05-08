@@ -754,7 +754,15 @@
   max-width: 84.6rem;
   width: 100%;
   margin: 0 auto;
-  position: relative;
+}
+.income-card::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  background: #fff;
+  border-radius: inherit;
+  z-index: -1;
+  pointer-events: none;
 }
 
 .income-card__inner {

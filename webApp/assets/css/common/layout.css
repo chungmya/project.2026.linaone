@@ -371,7 +371,6 @@ header
   align-items: center;
   justify-content: space-between;
   min-height: 4rem;
-  margin-bottom: 2rem;
 }
 .mobile-menu__title {
   font-size: 2rem;
@@ -399,7 +398,7 @@ header
   background-size: 2.4rem;
 }
 .mobile-gnb {
-  padding: 0.8rem 0 3.2rem 0;
+  padding-top: 0.8rem;
 }
 .mobile-gnb__list li {
   border-bottom: 1px solid #e2e8f0;
@@ -707,11 +706,9 @@ footer
 모바일 ~ 767px 
 */
 @media (max-width: 767px) {
-  #footer {
-    padding: 5.6rem 3.2rem;
-  }
   #footer .footer-inner {
     font-size: var(--body-small-mo);
+    padding: 5.6rem 3.2rem;
   }
 
   /* .footer-top  */

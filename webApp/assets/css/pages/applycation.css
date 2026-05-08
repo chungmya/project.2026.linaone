@@ -314,7 +314,7 @@ main.css랑 공통, 위치 다르면 부모클래스 추가 modifier
 .experience-item__info .desc {
   color: var(--color-text-caption, #45556c);
   font-size: 2rem;
-  letter-spacing: -1px;
+  letter-spacing: -0.4px;
 }
 
 /* 태블렛 */
@@ -340,9 +340,6 @@ main.css랑 공통, 위치 다르면 부모클래스 추가 modifier
   .experience-item__info .title {
     font-size: 2.5rem;
   }
-  /* .experience-item__info .desc {
-    font-size: 1.8rem;
-  } */
 }
 
 /* 모바일 */
@@ -412,6 +409,7 @@ main.css랑 공통, 위치 다르면 부모클래스 추가 modifier
 
   .experience-item__info .desc {
     font-size: 1.7rem;
+    letter-spacing: -0.34px;
   }
 }
 

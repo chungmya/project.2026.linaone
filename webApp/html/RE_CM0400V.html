@@ -4,12 +4,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>라이나 TMR erorr 페이지</title>
-  <!--@include-->
+  <title>erorr 페이지 | 라이나 TMR</title>
+
   <style>
     @font-face {
       font-family: 'Pretendard';
-      src: url('assets/fonts/Pretendard/Pretendard-Regular.woff2') format('woff2');
+      src:
+        url('/assets/fonts/Pretendard/woff2/Pretendard-Regular.woff2') format('woff2'),
+        url('/assets/fonts/Pretendard/woff/Pretendard-Regular.woff') format('woff');
       font-weight: 400;
       font-style: normal;
       font-display: swap;
@@ -18,7 +20,9 @@
     /* Medium */
     @font-face {
       font-family: 'Pretendard';
-      src: url('assets/fonts/Pretendard/Pretendard-Medium.woff2') format('woff2');
+      src:
+        url('/assets/fonts/Pretendard/woff2/Pretendard-Medium.woff2') format('woff2'),
+        url('/assets/fonts/Pretendard/woff/Pretendard-Medium.woff') format('woff');
       font-weight: 500;
       font-style: normal;
       font-display: swap;
@@ -51,7 +55,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      min-height: 100vh;
+      min-height: 100dvh;
       padding: 0;
       text-align: center;
     }
@@ -153,6 +157,13 @@
       outline: none;
     }
 
+
+    @media (min-width: 768px) and (max-width: 1199px) {
+      html {
+        font-size: 50%;
+      }
+    }
+
     @media screen and (max-width: 768px) {
       .error-wrap {
         gap: 2.4rem;
@@ -215,7 +226,7 @@
       </div>
     </div>
     <div class="erro-wrap__btn">
-      <a href="RE_TM0000V.html" class="btn-home">메인으로</a>
+      <a href="javascript:void(0);" class="btn-home">메인으로</a>
 
     </div>
   </div>
