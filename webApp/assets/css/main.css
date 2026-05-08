@@ -6,8 +6,6 @@
   flex-direction: column;
   align-items: center;
   margin: 0 auto;
-  /* max-width: 192rem;
-  width: 100%; */
 }
 #main {
   flex: 1;
@@ -32,7 +30,6 @@
   #main {
     min-height: calc(100vh - 6.4rem);
     margin-top: 6.4rem;
-    overflow: hidden;
   }
 }
 
@@ -716,8 +713,8 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: url('/assets/images/common/bg_gradient.png') no-repeat 50% 50% /
-    100% 100%;
+  background: url('/assets/images/common/bg_gradient.svg') no-repeat 50% 50% /
+    cover;
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -1303,6 +1300,10 @@
     font-size: var(--font-size-h3-mo, 2rem);
   }
 
+  .benefit-card__text {
+    padding-right: 0;
+  }
+
   .benefit-card__desc {
     font-size: var(--body-medium-mo, 1.6rem);
   }
@@ -1327,85 +1328,4 @@
   .benefit-list .benefit-card--4 {
     order: 3;
   }
-}
-
-/* =========================================================
-========================================================= */
-.txt-interview {
-  font-size: 1.6rem;
-  line-height: 1.62;
-  color: #364153;
-}
-.txt-interview strong {
-  color: #ff0198;
-  display: block;
-  font-size: 1.8rem;
-}
-.txt-interview + .txt-interview {
-  margin-top: 2.4rem;
-}
-
-/* ----------
-layout-card 
--------------
-*/
-.layout-card {
-  padding: 2rem;
-  border: 1px solid #d4d4d4;
-  border-radius: 1rem;
-  margin-bottom: 0.5rem;
-  position: relative;
-}
-.card-tit {
-  margin: 0 0 0.8rem;
-  font-size: 1.8rem;
-  font-weight: 700;
-  color: #1e2124;
-}
-
-.card-txt {
-  margin: 0;
-  font-size: 1.5rem;
-  line-height: 1.6;
-  color: #464c53;
-}
-
-.layout-card.cardls-link:hover,
-.layout-card.cardls-link:active,
-.layout-card.cardls-link.active {
-  border: 1px solid #ff0198;
-}
-
-.layout-card.cardls-link:focus-visible {
-  outline: 1px dotted #000;
-  outline-offset: 0.1rem;
-}
-
-@media screen and (max-width: 767px) {
-  .layout-card {
-    padding: 1.6rem;
-  }
-
-  .card-tit {
-    font-size: 1.6rem;
-  }
-
-  .card-txt {
-    font-size: 1.4rem;
-  }
-}
-
-/* =========================================================
-Layout
-========================================================= */
-.layout-col2 {
-  display: flex;
-  flex-wrap: nowrap;
-  justify-content: center;
-  gap: 20px;
-}
-.map-list {
-  overflow-y: auto;
-  height: 69.7rem;
-  padding-right: 1rem;
 }

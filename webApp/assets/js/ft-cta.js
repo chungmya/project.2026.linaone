@@ -47,11 +47,11 @@
       const overlapRatio = isMobile ? 0.8 : 0.5;
       const minBottom = isMobile ? 10 : 80;
 
-      cta.style.bottom =
-        Math.max(
-          distanceFromViewportBottom - currentCtaHeight * overlapRatio,
-          minBottom
-        ) + 'px';
+      // cta.style.bottom =
+      //   Math.max(
+      //     distanceFromViewportBottom - currentCtaHeight * overlapRatio,
+      //     minBottom
+      //   ) + 'px';
     } else {
       cta.style.bottom = isMobile ? '10px' : '80px';
     }

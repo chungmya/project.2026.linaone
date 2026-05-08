@@ -4,9 +4,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>메인 | 라이나 TMR</title>
+  <title>라이나 TMR</title>
   <!--@include-->
-  <script type="text/javascript" src="/includes/head.js"></script>
+  <!-- <script type="text/javascript" src="/includes/head.js"></script> -->
+  <link rel="preload" href="/fonts/JalnanGothic.woff2" as="font" type="font/woff2" crossorigin />
+
+  <link rel="stylesheet" href="/assets/css/common/common.css" />
+  <link rel="stylesheet" href="/assets/css/common/layout.css" />
+
+  <link rel="stylesheet" href="/assets/css/components.css" />
+  <link rel="stylesheet" href="/assets/css/main.css" />
 </head>
 
 <body>
@@ -78,20 +85,6 @@
             </p>
           </div>
         </div>
-
-        <div class="hero__cta">
-          <div class="hero__cta-btn motion fade-up delay-2">
-            <div class="ani-area">
-              <div class="ani__icon-apply"><img src="/assets/images/common/image_chat.gif" alt="" loading="lazy">
-              </div>
-              <p class="hero__cta-text">혼자 고민 말고 라이나<br class="mo-only"> TMR과 함께 준비하세요</p>
-            </div>
-            <a href="javascript:void(0);" class="hero__cta-link" role="button" aria-haspopup="dialog">
-              <span class="text-apply">상담신청 바로가기</span>
-              <span><img src="/assets/images/common/button_arrow__pink.svg" alt="이동 버튼"></span>
-            </a>
-          </div>
-        </div>
       </section>
       <!-- //상단 배너 -->
 
@@ -100,7 +93,7 @@
 
           <!-- 라이나 TMR로 함께하면, -->
           <section class="section section--support">
-            <div class="section-head motion fade-up">
+            <div class="section-head section-head--with-floating">
               <h3 class="section-head__title">라이나 TMR로 함께하면,</h3>
               <p class="section-head__desc"><span class="point">원하는 만큼 보장받으면서 <br class="mo-only">시작</span>할 수 있어요.</p>
             </div>
@@ -124,7 +117,8 @@
                     </div>
                     <p class="reward-summary__month">다음 달</p>
                     <p class="reward-summary__desc"><strong
-                        class="reward-summary__amount highlighter-skyblue">200만원</strong> 보장</p>
+                        class="reward-summary__amount highlighter-skyblue">200만원</strong>
+                      보장</p>
                   </div>
                 </li>
               </ul>
@@ -298,60 +292,45 @@
 
         </div>
       </div>
+
+
+      <!-- floating-cta -->
+      <div id="floating-cta--typeB" class="floating-cta--typeB">
+
+        <!-- 배경 pill: 항상 존재, width · 내부 콘텐츠만 전환 -->
+        <div class="cta-pill">
+
+          <!-- 상태 1: hero 영역 내 (넓은 형태) -->
+          <div class="cta-pill__inner cta-pill__inner--full">
+            <div class="ani__icon-apply">
+              <img src="/assets/images/common/image_chat.gif" alt="" loading="lazy">
+            </div>
+            <p class="hero__cta-text">혼자 고민 말고 라이나 TMR과<br class="mo-only"> 함께 준비하세요</p>
+            <a class="hero__cta-link" href="RE_AP0000P.html">
+              <span class="text-apply">상담신청 바로가기</span>
+              <span><img src="/assets/images/common/button_arrow__pink.svg" alt=""></span>
+            </a>
+          </div>
+
+          <!-- 상태 2: hero 영역 벗어난 후 (축소형) -->
+          <a class="cta-pill__inner cta-pill__inner--small" href="RE_AP0000P.html" aria-label="상담신청 바로가기">
+            <span class="floating-cta__text">상담신청 바로가기</span>
+            <span class="floating-cta__icon" aria-hidden="true">
+              <img src="/assets/images/common/icon_arrow_floating.svg" alt="">
+            </span>
+          </a>
+        </div>
+      </div>
     </main>
     <footer id="footer" class="footer">
       <!-- @include -->
-      <!-- <script type="text/javascript" src="/includes/footer.js"></script> -->
-      <div class="footer-inner">
-        <div class="footer-top">
-          <div class="footer-logo"><span class="blind">라이나원</span></div>
-          <ul class="notice">
-            <li class="number">
-              <p><span>Tel.</span>1566-0865</p>
-            </li>
-            <li class="fax">
-
-              <p><span>Fax.</span>02-6363-9099</p>
-            </li>
-          </ul>
-        </div>
-        <div class="footer-middle">
-          <div class="list_priv">
-            <a href="https://www.linaone.com/front/pc/footer/personalInfo" target="_blank" id="openPopup_1"
-              aria-label="개인정보처리방침 링크이동">개인정보처리방침</a>
-          </div>
-        </div>
-        <div class="footer-bottom">
-          <div class="list_corp">
-            <ul>
-              <li>서울특별시 종로구 삼봉로 48(청진동 188) 라이나타워</li>
-            </ul>
-            <ul>
-              <li><b>대표이사</b>석승현</li>
-              <li><b>사업자등록번호</b>101-86-82935</li>
-              <li><b>대리점등록번호</b>제2013098032호</li>
-            </ul>
-            <p class="copyright">©LINA One Co., Ltd. All Rights Reserved.</p>
-          </div>
-        </div>
-      </div>
+      <script type="text/javascript" src="/includes/footer.js"></script>
     </footer>
 
-    <div id="floating-cta" class="floating-cta">
-      <a href="javascript:void(0)" class="floating-cta__btn" aria-label="상담신청 바로가기" role="button"
-        aria-haspopup="dialog">
-        <div class="floating-cta__inner">
-          <p class="floating-cta__text">상담신청 바로가기</p>
-          <p class="floating-cta__icon" aria-hidden="true"><img src="/assets/images/common/icon_arrow_floating.svg"
-              alt="신청 바로 가기 아이콘">
-          </p>
-        </div>
-      </a>
-    </div>
   </div>
 
   <script src="/assets/js/common.js"></script>
-
+  <script src="/assets/js/ft-cta"></script>
 </body>
 
 </html>
