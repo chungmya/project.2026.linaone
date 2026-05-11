@@ -55,7 +55,7 @@
       const overlapRatio = isMobile ? 0.3 : 0.5;
 
       const minBottom = isMobile ? 10 : 80;
-      const maxBottom = isMobile ? 230 : 160;
+      const maxBottom = isMobile ? 300 : 400;
 
       const desiredBottom =
         viewportHeight - heroRect.bottom - ctaHeight * (1 - overlapRatio);

@@ -169,7 +169,6 @@ main.css랑 공통, 위치 다르면 부모클래스 추가 modifier
   justify-content: center;
   gap: 3.2rem;
   margin: 0 auto;
-  box-shadow: 0 15.2px 30.4px 0 rgba(0, 0, 0, 0.16);
 }
 .character-cta__text {
   font-family: var(--font-family-point);
@@ -239,8 +238,10 @@ main.css랑 공통, 위치 다르면 부모클래스 추가 modifier
   padding: 0 4rem;
 }
 .section--experience__inner {
-  background: url('/assets/images/common/bg_gradient.png') no-repeat center /
-    100% 100%;
+  background: url('/assets/images/common/bg_gradient-pc.jpg');
+  background-repeat: no-repeat;
+  background-position: 50% 50%;
+  background-size: cover;
   padding-top: 14rem;
   text-align: center;
   color: var(--color-text-white, #fff);
@@ -269,8 +270,8 @@ main.css랑 공통, 위치 다르면 부모클래스 추가 modifier
   text-decoration-line: underline;
   text-decoration-style: solid;
   text-decoration-skip-ink: auto;
-  text-decoration-thickness: 9.5%;
-  text-underline-offset: 0.5rem;
+  text-decoration-thickness: 6%;
+  text-underline-offset: 0.4rem;
 }
 
 .experience-card {
@@ -378,6 +379,7 @@ main.css랑 공통, 위치 다르면 부모클래스 추가 modifier
     padding: 0 0.8rem;
   }
   .section--experience__inner {
+    background-image: url('/assets/images/common/bg_gradient-mo.jpg');
     border-radius: 4rem;
     padding-top: 8rem;
     height: 60rem;
