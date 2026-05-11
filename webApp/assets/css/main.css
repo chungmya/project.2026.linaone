@@ -708,13 +708,17 @@
   position: relative;
 }
 
-/* 배경 워터마크 텍스트 */
+/* 배경, 워터마크 텍스트 */
 .section--income__bg {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: url('/assets/images/common/bg_gradient.svg') no-repeat 50% 50% /
-    cover;
+
+  background-image: url('/assets/images/common/bg_gradient-pc.jpg');
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: 50% 50%;
+
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -1099,8 +1103,16 @@
     margin-bottom: 5.6rem;
   }
 
+  /* 배경, 워터마크 텍스트 */
   .income-bg__text {
     display: none;
+  }
+
+  .section--income__bg {
+    background-image: url('/assets/images/common/bg_gradient-mo.jpg');
+    border-radius: 4rem;
+    background-clip: padding-box;
+    border: 1px solid transparent;
   }
 
   .section-inner {
