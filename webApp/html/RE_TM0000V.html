@@ -4,70 +4,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>홈 | 라이나 TMR</title>
-  <meta name="description" content="라이나 TMR 메인 페이지입니다.">
+  <title>홈 | 라이나GO</title>
+  <meta name="description" content="라이나GO 메인 페이지입니다.">
+  <meta name="format-detection" content="telephone=no, address=no, email=no">
 
   <link rel="preload" href="/assets/fonts/Jalnan2/Jalnan2TTF.woff2" as="font" type="font/woff2" crossorigin>
 
   <!--@include-->
-  <!-- <script type="text/javascript" src="/includes/head.js"></script> -->
-
-  <link rel="stylesheet" href="/assets/css/common/common.css" />
-  <link rel="stylesheet" href="/assets/css/common/layout.css" />
-  <link rel="stylesheet" href="/assets/css/components.css" />
-
-  <link rel="stylesheet" href="/assets/css/main.css" />
+  <script type="text/javascript" src="/includes/head.js"></script>
 </head>
 
-<body>
+<body data-page="tmr">
   <div class="wrap" id="wrap">
     <header id="header">
       <!-- @include -->
-      <!-- <script type="text/javascript" src="/includes/header.js"></script> -->
-      <div class="header-inner">
-        <h1 class="logo">
-          <a href="javascript:void(0);" aria-label="라이나원 리크루팅 메인으로 이동"><span class="blind">라이나Go 로고</span></a>
-        </h1>
-        <nav class="gnb" aria-label="메뉴">
-          <ul class="gnb-list">
-            <li class="active">
-              <a href="javascript:void(0);">라이나 TMR</a>
-            </li>
-            <li>
-              <a href="javascript:void(0);">지원 자격</a>
-            </li>
-            <li>
-              <a href="javascript:void(0);">TMR 이야기</a>
-            </li>
-            <li><a href="javascript:void(0);">지원 방법</a></li>
-          </ul>
-        </nav>
-        <button type="button" class="m_btn_menu"><span class="blind">모바일 메뉴</span></button>
-      </div>
-
-      <!-- mobile menu -->
-      <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
-        <div class="mobile-menu__dim"></div>
-        <div class="mobile-menu__panel">
-          <div class="mobile-menu__head">
-            <a href="javascript:void(0);" aria-label="라이나원 리크루팅 메인으로 이동" class="mobile-menu__logo"><span
-                class="mobile-menu__title blind">라이나온 로고</span></a>
-            <button type="button" class="mobile-menu__close" aria-label="모바일 메뉴 닫기">
-              <span class="blind">메뉴 닫기</span>
-            </button>
-          </div>
-
-          <nav class="mobile-gnb" aria-label="모바일 메뉴">
-            <ul class="mobile-gnb__list">
-              <li class="active"><a href="javascript:void(0);">라이나 TMR</a></li>
-              <li><a href="javascript:void(0);">지원 자격</a></li>
-              <li><a href="javascript:void(0);">TMR 이야기</a></li>
-              <li><a href="javascript:void(0);">지원 방법</a></li>
-            </ul>
-          </nav>
-        </div>
-      </div>
+      <script type="text/javascript" src="/includes/header.js"></script>
     </header>
+
     <main id="main" class="page-main">
       <!-- 상단 배너 -->
       <section class="hero" aria-label="메인 배너">
@@ -79,9 +32,9 @@
             <span class="hero__obj hero__obj-04 hero__obj--step motion motion--late fade-up delay-2"></span>
           </div>
           <div class="main__content motion fade-up">
-            <p class="main__title main-title--TM">
+            <h2 class="main__title main-title--TM">
               <span class="sr-only">라이나 TMR은,</span>
-            </p>
+            </h2>
             <p class="main__desc">
               고객이 불안 없이 생활할 수 있도록 <br class="mo-only">다양한 보험 상품을 전화로 안내하고<br>
               라이프스타일에 맞는 맞춤 설계와<br class="mo-only"> 가입을 돕는 전문 상담원입니다.
@@ -105,7 +58,7 @@
                 <li class="reward-summary__item motion slide-right delay-2">
                   <div class="reward-summary__inner">
                     <div class="reward-summary__img">
-                      <img src="/assets/images/common/intro-01__icon_01.png" alt="지급 첫 달 아이콘">
+                      <img src="/assets/images/common/intro-01__icon_01.png" alt="">
                     </div>
                     <p class="reward-summary__month">지급 첫 달</p>
                     <p class="reward-summary__desc"><strong
@@ -116,7 +69,7 @@
                 <li class="reward-summary__item motion slide-right delay-4">
                   <div class="reward-summary__inner">
                     <div class="reward-summary__img">
-                      <img src="/assets/images/common/intro-01__icon_02.png" alt="다음 달 아이콘">
+                      <img src="/assets/images/common/intro-01__icon_02.png" alt="">
                     </div>
                     <p class="reward-summary__month">다음 달</p>
                     <p class="reward-summary__desc"><strong
@@ -128,7 +81,7 @@
               <!-- 플러스 아이콘 -->
               <div class="reward-summary__divider" aria-hidden="true">
                 <img src="/assets/images/common/icon-divider.svg" alt=""
-                  class="eward-summary__divider-img motion fade-up delay-5">
+                  class="reward-summary__divider-img motion fade-up delay-5">
               </div>
             </div>
             <div class="foot-note foot-note--center motion fade-up delay-6">
@@ -181,13 +134,14 @@
                       <p class="foot-note">* 26년 03월 기준</p>
                     </div>
 
-                    <div class="income-chart" role="img" aria-label="TMR 월 평균 소득 막대 그래프">
+                    <div class="income-chart" role="img"
+                      aria-label="TMR 월 평균 소득 막대 그래프. 중위 40% 403만원, 평균 소득 498만원, 상위 30% 877만원.">
                       <div class="income-chart__bars">
                         <!-- 하위 40% -->
                         <div class="income-chart__col motion">
                           <span class="income-chart__label-top">403만원</span>
                           <div class="income-chart__bar income-chart__bar--low"><img
-                              src="/assets/images/common/section--income_info_01.png" alt="막대 그래프"
+                              src="/assets/images/common/section--income_info_01.png" alt=""
                               class="income-chart__bar-img"></div>
                           <span class="income-chart__label-bot">중위 40%</span>
                         </div>
@@ -200,7 +154,7 @@
                           </div>
                           <div class="income-chart__bar income-chart__bar--middle">
                             <span class="income-chart__bubble-dot motion"></span>
-                            <img src="/assets/images/common/section--income_info_02.png" alt="막대 그래프"
+                            <img src="/assets/images/common/section--income_info_02.png" alt=""
                               class="income-chart__bar-img">
                           </div>
                           <span class="income-chart__label-bot">평균 소득</span>
@@ -209,7 +163,7 @@
                         <div class="income-chart__col motion">
                           <span class="income-chart__label-top">877만원</span>
                           <div class="income-chart__bar income-chart__bar--high"><img
-                              src="/assets/images/common/section--income_info_03.png" alt="막대 그래프"
+                              src="/assets/images/common/section--income_info_03.png" alt=""
                               class="income-chart__bar-img">
                           </div>
                           <span class="income-chart__label-bot">상위 30%</span>
@@ -308,7 +262,7 @@
             <div class="ani__icon-apply">
               <img src="/assets/images/common/image_chat.gif" alt="" loading="lazy">
             </div>
-            <p class="hero__cta-text">혼자 고민 말고 라이나 TMR과<br class="mo-only"> 함께 준비하세요</p>
+            <p class="hero__cta-text">혼자 고민 말고 라이나<br class="mo-only"> TMR과 함께 준비하세요</p>
             <a class="hero__cta-link" href="RE_AP0000P.html">
               <span class="text-apply">상담신청 바로가기</span>
               <span><img src="/assets/images/common/button_arrow__pink.svg" alt=""></span>
@@ -333,9 +287,12 @@
 
   </div>
 
+
+  <!-- js -->
   <script src="/assets/js/common.js"></script>
+
   <!-- cta 버튼 js -->
-  <script src="/assets/js/ft-cta"></script>
+  <script src="/assets/js/ft-cta.js"></script>
 </body>
 
 </html>

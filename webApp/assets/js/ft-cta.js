@@ -26,59 +26,56 @@
 
     let shouldReduce;
 
+    // ─── CTA 축소 기준 ─────────────────────────────────
     if (isMobile) {
-      const reducePoint = heroSection.offsetHeight / 4;
+      const reducePoint = heroSection.offsetHeight / 8;
       const scrolledInHero = Math.max(-heroRect.top, 0);
 
       shouldReduce = scrolledInHero >= reducePoint;
     } else {
-      shouldReduce = heroRect.bottom < vh && heroRect.bottom <= ctaHeight + 80;
+      shouldReduce = heroRect.bottom <= 0;
     }
 
     const wasReduced = cta.classList.contains('is-reduced');
 
-    cta.classList.toggle('is-reduced', shouldReduce);
-
     // ─── CTA 위치 조정 ─────────────────────────────────
     if (!shouldReduce && heroRect.bottom > 0) {
-      const viewportHeight = window.innerHeight;
-      const distanceFromViewportBottom = viewportHeight - heroRect.bottom;
-      const currentCtaHeight = cta.offsetHeight;
-      const overlapRatio = isMobile ? 0.8 : 0.5;
-      const minBottom = isMobile ? 10 : 80;
+      const viewportHeight = window.visualViewport
+        ? window.visualViewport.height
+        : window.innerHeight;
 
-      // cta.style.bottom =
-      //   Math.max(
-      //     distanceFromViewportBottom - currentCtaHeight * overlapRatio,
-      //     minBottom
-      //   ) + 'px';
+      const ctaHeight = cta.offsetHeight;
+
+      /**
+       * overlapRatio
+       * 0.5 = CTA 높이의 절반이 hero 안쪽에 걸침
+       * 0.4 = CTA가 hero 밖으로 더 내려옴
+       * 0.6 = CTA가 hero 안쪽으로 더 올라감
+       */
+      const overlapRatio = isMobile ? 0.3 : 0.5;
+
+      const minBottom = isMobile ? 10 : 80;
+      const maxBottom = isMobile ? 230 : 160;
+
+      const desiredBottom =
+        viewportHeight - heroRect.bottom - ctaHeight * (1 - overlapRatio);
+
+      const newBottom = Math.min(Math.max(desiredBottom, minBottom), maxBottom);
+
+      cta.style.bottom = `${newBottom}px`;
     } else {
-      cta.style.bottom = isMobile ? '10px' : '80px';
+      cta.style.bottom = isMobile ? '12px' : '80px';
     }
 
+    // 위치 계산 후 축소 클래스 적용
+    cta.classList.toggle('is-reduced', shouldReduce);
+
     // ─── section-head--with-floating 노출 제어 ─────────────────
+
     if (sectionHead) {
       if (isMobile) {
-        const justReduced = shouldReduce && !wasReduced;
-        const justExpanded = !shouldReduce && wasReduced;
-
-        if (justReduced) {
-          // 축소형으로 바뀐 순간: 3초 뒤 문구 노출
-          clearTimeout(sectionHeadTimer);
-
-          sectionHeadTimer = setTimeout(function () {
-            sectionHead.classList.add('is-visible');
-          });
-        }
-
-        if (justExpanded || !shouldReduce) {
-          // 역스크롤하거나 넓은 형태일 때: 즉시 숨김
-          clearTimeout(sectionHeadTimer);
-          sectionHead.classList.remove('is-visible');
-        }
+        sectionHead.classList.toggle('is-visible', shouldReduce);
       } else {
-        // PC / 태블릿은 항상 노출
-        clearTimeout(sectionHeadTimer);
         sectionHead.classList.add('is-visible');
       }
     }

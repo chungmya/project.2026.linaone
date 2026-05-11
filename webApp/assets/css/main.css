@@ -312,18 +312,17 @@
   }
   .hero__inner {
     border-radius: 4rem;
-    height: clamp(48rem, 65vh, 54rem);
-    /* height: 48rem; */
+    height: 42.4rem;
+    /* height: clamp(48rem, 65vh, 54rem); */
   }
 
   .main__content {
-    /* margin-top: -10rem; */
     padding: 0;
   }
-
+  /* 
   .main__title {
     font-size: 4rem;
-  }
+  } */
 
   /* main__title svg 이미지 */
   .main-title--TM {
@@ -863,17 +862,17 @@
 /* 하위 40% */
 .income-chart__bar--low .income-chart__bar-img {
   transition-delay: 0.1s;
-  transition-duration: 1.3s;
+  transition-duration: 0.8s;
 }
 /* 평균 소득: 더 느리게 */
 .income-chart__bar--middle .income-chart__bar-img {
-  transition-delay: 0.4s;
-  transition-duration: 1.5s;
+  transition-delay: 0.5s;
+  transition-duration: 1s;
 }
 /* 상위 30% */
 .income-chart__bar--high .income-chart__bar-img {
   transition-delay: 0.1s;
-  transition-duration: 1.3s;
+  transition-duration: 0.8s;
 }
 
 /* 위 라벨 (금액) */
@@ -941,7 +940,7 @@
 .income-chart__col.is-show .income-chart__highlight {
   opacity: 1;
   transform: translateY(0);
-  transition-delay: 1.5s;
+  transition-delay: 1s;
 }
 
 .income-chart__bubble-dot {

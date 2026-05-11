@@ -1,6 +1,6 @@
 (function () {
   const str = `
-                 <div class="footer-inner">
+<div class="footer-inner">
         <div class="footer-top">
           <div class="footer-logo"><span class="blind">라이나원</span></div>
           <ul class="notice">
@@ -8,7 +8,6 @@
               <p><span>Tel.</span>1566-0865</p>
             </li>
             <li class="fax">
-
               <p><span>Fax.</span>02-6363-9099</p>
             </li>
           </ul>

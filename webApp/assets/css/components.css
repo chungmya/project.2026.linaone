@@ -699,7 +699,7 @@ body.modal-open {
   height: 100%;
   -webkit-overflow-scrolling: none;
 }
-.modal-full .modal-body {
+.modal--full .modal-body {
   touch-action: pan-y;
   -webkit-overflow-scrolling: touch;
 }
@@ -849,11 +849,6 @@ body.modal-open {
   height: calc(100dvh - 5rem);
   margin: 2% auto;
 }
-/* 0507 
-.modal--full .modal-content {
- height: 100%; 
-}
- */
 .modal--full .modal-header {
   height: 8.8rem;
 }
@@ -1543,8 +1538,8 @@ Modal 약관 동의, 성향 테스트 결과, 성향 테스트 content 관련 �
 .test-result {
   position: relative;
   width: 100%;
-  aspect-ratio: 530 / 583;
   min-height: 100%;
+  height: auto;
 
   background-image: linear-gradient(
     180deg,
@@ -1552,21 +1547,15 @@ Modal 약관 동의, 성향 테스트 결과, 성향 테스트 content 관련 �
     rgba(255, 255, 255, 0) 99.02%
   );
 
+  /* 0511 */
   overflow: hidden;
+  aspect-ratio: 530 / 583;
 }
 .test-result::before {
   content: '';
   position: absolute;
   inset: 0;
   border: 2px solid #1f2732;
-}
-
-/* 배경 가운데 블러셔 */
-.test-result__frame {
-  background-image: url('/assets/images/common/blur_white.png');
-  background-repeat: no-repeat;
-  background-position: 50% 50%;
-  background-size: cover;
 }
 
 /* ===== 프레임 래퍼 (3분할 이미지 조합) ===== */
@@ -1578,10 +1567,15 @@ Modal 약관 동의, 성향 테스트 결과, 성향 테스트 content 관련 �
   align-items: center;
   z-index: 1;
   overflow: hidden;
+
+  /* 배경 가운데 블러셔 */
+  background-image: url('/assets/images/common/blur_white.png');
+  background-repeat: no-repeat;
+  background-position: 50% 50%;
+  background-size: cover;
 }
 .frame-result__top,
 .frame-result__bottom {
-  /* position: relative; */
   width: 100%;
   height: 6rem;
 }
@@ -1763,8 +1757,9 @@ Modal 약관 동의, 성향 테스트 결과, 성향 테스트 content 관련 �
 
   /* 테스트 결과 페이지 */
   .test-result {
+    position: relative;
+    width: 100%;
     height: auto;
-    display: block;
   }
 
   .test-result::before {
@@ -1804,12 +1799,6 @@ Modal 약관 동의, 성향 테스트 결과, 성향 테스트 content 관련 �
   .test-result__desc {
     font-size: 1.6rem;
     padding: 0;
-  }
-
-  .test-result {
-    position: relative;
-    width: 100%;
-    height: auto;
   }
 
   /* 이벤트 팝업 */

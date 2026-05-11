@@ -281,7 +281,7 @@
 
   .cta-pill {
     width: calc(100vw - 4rem);
-    height: 23.6rem;
+    height: 17rem;
     border-radius: 4rem;
     box-shadow: 0 1rem 2rem 0 rgba(0, 0, 0, 0.13);
   }
@@ -294,36 +294,40 @@
 
   .cta-pill__inner--full {
     flex-direction: column;
-    padding: 0 2.4rem 2.4rem 2.4rem;
+    padding: 3.2rem 2rem 2rem 2rem;
     justify-content: flex-end;
     gap: 1.6rem;
   }
 
   .cta-pill__inner--full .ani__icon-apply {
-    width: 14rem;
-    height: 14rem;
+    width: 12rem;
+    height: 12rem;
     left: 50%;
-    top: 2%;
-    transform: translate(-50%, -50%);
+    top: -53%;
+    transform: translate(-50%, 0%);
   }
 
   .cta-pill__inner--full .hero__cta-text {
     font-size: 2rem;
+    line-height: 1.36;
   }
 
   .cta-pill__inner--full .hero__cta-link {
-    font-size: 2rem;
-    padding: 2rem 2.4rem 2rem 3.2rem;
+    font-size: var(--font-size-h4-mo, 1.8rem);
     gap: 1.2rem;
     justify-content: center;
+
+    padding: 1.4rem 4rem 1.4rem 4.8rem;
     max-width: none;
     min-width: 27.2rem;
     width: 100%;
   }
-
+  .hero__cta-link .text-apply {
+    text-box-trim: none;
+  }
   .cta-pill__inner--full .hero__cta-link span img {
-    width: 3rem;
-    height: 3rem;
+    width: 2rem;
+    height: 2rem;
   }
 
   .cta-pill__inner--small {
