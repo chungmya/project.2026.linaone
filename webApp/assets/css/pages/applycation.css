@@ -2,6 +2,14 @@
 지원자격 RE_CA0000V
 ========================================================= */
 
+.main__title {
+  margin: 0;
+  font-family: var(--font-family-point);
+  font-size: 9.6rem;
+  color: var(--color-text-white);
+  letter-spacing: -0.64px;
+}
+
 /* hero 오브젝트 */
 /* ===========================================================
 main.css랑 공통, 위치 다르면 부모클래스 추가 modifier
@@ -29,6 +37,10 @@ main.css랑 공통, 위치 다르면 부모클래스 추가 modifier
   모바일
   */
 @media screen and (max-width: 767px) {
+  .main__title {
+    font-size: 4rem;
+  }
+
   .bg-objects--sub01 .hero__obj--chain {
     top: 50%;
   }

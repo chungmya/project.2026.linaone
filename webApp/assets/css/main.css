@@ -312,13 +312,17 @@
   }
   .hero__inner {
     border-radius: 4rem;
-    /* height: clamp(48rem, 65vh, 54rem); */
-    height: 48rem;
+    height: clamp(48rem, 65vh, 54rem);
+    /* height: 48rem; */
   }
 
   .main__content {
     /* margin-top: -10rem; */
     padding: 0;
+  }
+
+  .main__title {
+    font-size: 4rem;
   }
 
   /* main__title svg 이미지 */
@@ -327,10 +331,6 @@
     background: url('/assets/images/contents/hero_title_TM_mo.svg') no-repeat
       center / contain;
   }
-
-  /* .main__title {
-    font-size: 4rem;
-  } */
 
   .main__desc {
     margin-top: 1.6rem;

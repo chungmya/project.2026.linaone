@@ -5,6 +5,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>라이나 TMR</title>
+
+  <link rel="preload" href="/assets/fonts/Jalnan2/Jalnan2TTF.woff2" as="font" type="font/woff2" crossorigin>
+
   <!--@include-->
   <script type="text/javascript" src="/includes/head.js"></script>
   <link rel="stylesheet" href="/assets/css/pages/tmrstory.css" />
@@ -81,18 +84,6 @@
           </div>
         </div>
 
-        <div class="hero__cta">
-          <div class="hero__cta-btn motion fade-up delay-2">
-            <div class="ani-area">
-              <div class="ani__icon-apply"><img src="/assets/images/common/image_chat.gif" alt="" loading="lazy">
-              </div>
-              <p class="hero__cta-text">나만의 성공 스토리를<br class="mo-only"> 만들어 볼까요?</p>
-            </div>
-            <a class="hero__cta-link" role="button" aria-haspopup="dialog">
-              <span class="text-apply">상담신청 바로가기</span><span><img src="/assets/images/common/button_arrow__pink.svg"
-                  alt=""></span></a>
-          </div>
-        </div>
       </section>
       <!-- //상단 배너 -->
 
@@ -288,25 +279,46 @@
         </div>
       </div>
     </main>
+
     <footer id="footer" class="footer">
       <!-- @include -->
       <script type="text/javascript" src="/includes/footer.js"></script>
     </footer>
 
-    <div id="floating-cta" class="floating-cta">
-      <a href="javascript:void(0)" class="floating-cta__btn" aria-label="상담신청 바로가기" role="button"
-        aria-haspopup="dialog">
-        <div class="floating-cta__inner">
-          <p class="floating-cta__text">상담신청 바로가기</p>
-          <p class="floating-cta__icon" aria-hidden="true"><img src="/assets/images/common/icon_arrow_floating.svg"
-              alt="신청 바로 가기 아이콘">
-          </p>
+    <!-- floating-cta -->
+    <div id="floating-cta--typeB" class="floating-cta--typeB">
+
+      <!-- 배경 pill: 항상 존재, width · 내부 콘텐츠만 전환 -->
+      <div class="cta-pill">
+
+        <!-- 상태 1: hero 영역 내 (넓은 형태) -->
+        <div class="cta-pill__inner cta-pill__inner--full">
+          <div class="ani__icon-apply">
+            <img src="/assets/images/common/image_chat.gif" alt="" loading="lazy">
+          </div>
+          <p class="hero__cta-text">나만의 성공 스토리를<br class="mo-only"> 만들어 볼까요?</p>
+          <a class="hero__cta-link" href="RE_AP0000P.html">
+            <span class="text-apply">상담신청 바로가기</span>
+            <span><img src="/assets/images/common/button_arrow__pink.svg" alt=""></span>
+          </a>
         </div>
-      </a>
+
+        <!-- 상태 2: hero 영역 벗어난 후 (축소형) -->
+        <a class="cta-pill__inner cta-pill__inner--small" href="RE_AP0000P.html" aria-label="상담신청 바로가기">
+          <span class="floating-cta__text">상담신청 바로가기</span>
+          <span class="floating-cta__icon" aria-hidden="true">
+            <img src="/assets/images/common/icon_arrow_floating.svg" alt="">
+          </span>
+        </a>
+      </div>
     </div>
+
+
   </div>
 
   <script src="/assets/js/common.js"></script>
+  <!-- cta 버튼 js -->
+  <script src="/assets/js/ft-cta"></script>
 </body>
 
 </html>

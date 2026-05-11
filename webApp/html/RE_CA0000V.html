@@ -6,9 +6,10 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>지원 자격 | 라이나 TMR</title>
   <meta name="description" content="라이나 TMR 지원 자격과 신청 조건을 확인할 수 있는 페이지입니다.">
-  <!--@include-->
-  <link rel="preload" href="/fonts/JalnanGothic.woff2" as="font" type="font/woff2" crossorigin />
 
+  <link rel="preload" href="/assets/fonts/Jalnan2/Jalnan2TTF.woff2" as="font" type="font/woff2" crossorigin>
+
+  <!--@include-->
   <link rel="stylesheet" href="/assets/css/common/common.css" />
   <link rel="stylesheet" href="/assets/css/common/layout.css" />
 
@@ -84,20 +85,6 @@
               아무런 경험이 없어도 괜찮아요.<br>
               경험이 있다면 프로신입으로<br class="mo-only"> 시작할 수 있어요.
             </p>
-          </div>
-        </div>
-
-        <div class="hero__cta">
-          <div class="hero__cta-btn motion fade-up delay-2">
-            <div class="ani-area">
-              <div class="ani__icon-apply"><img src="/assets/images/common/image_chat.gif" alt="" loading="lazy">
-              </div>
-              <p class="hero__cta-text">프로신입 가능 여부를<br class="mo-only"> 확인하세요</p>
-            </div>
-
-            <a href="javascript:void(0);" class="hero__cta-link" role="button" aria-haspopup="dialog">
-              <span class="text-apply">상담신청 바로가기</span><span><img src="/assets/images/common/button_arrow__pink.svg"
-                  alt=""></span></a>
           </div>
         </div>
       </section>
@@ -278,27 +265,45 @@
 
         </div>
       </div>
+
+      <!-- floating-cta -->
+      <div id="floating-cta--typeB" class="floating-cta--typeB">
+
+        <!-- 배경 pill: 항상 존재, width · 내부 콘텐츠만 전환 -->
+        <div class="cta-pill">
+
+          <!-- 상태 1: hero 영역 내 (넓은 형태) -->
+          <div class="cta-pill__inner cta-pill__inner--full">
+            <div class="ani__icon-apply">
+              <img src="/assets/images/common/image_chat.gif" alt="" loading="lazy">
+            </div>
+            <p class="hero__cta-text">프로신입 가능 여부를<br class="mo-only"> 확인하세요</p>
+            <a class="hero__cta-link" href="RE_AP0000P.html">
+              <span class="text-apply">상담신청 바로가기</span>
+              <span><img src="/assets/images/common/button_arrow__pink.svg" alt=""></span>
+            </a>
+          </div>
+
+          <!-- 상태 2: hero 영역 벗어난 후 (축소형) -->
+          <a class="cta-pill__inner cta-pill__inner--small" href="RE_AP0000P.html" aria-label="상담신청 바로가기">
+            <span class="floating-cta__text">상담신청 바로가기</span>
+            <span class="floating-cta__icon" aria-hidden="true">
+              <img src="/assets/images/common/icon_arrow_floating.svg" alt="">
+            </span>
+          </a>
+        </div>
+      </div>
+
     </main>
     <footer id="footer" class="footer">
       <!-- @include -->
       <script type="text/javascript" src="/includes/footer.js"></script>
     </footer>
-
-    <div id="floating-cta" class="floating-cta">
-      <a href="javascript:void(0)" class="floating-cta__btn" aria-label="상담신청 바로가기" role="button"
-        aria-haspopup="dialog">
-        <div class="floating-cta__inner">
-          <p class="floating-cta__text">상담신청 바로가기</p>
-          <p class="floating-cta__icon" aria-hidden="true"><img src="/assets/images/common/icon_arrow_floating.svg"
-              alt="신청 바로 가기 아이콘">
-          </p>
-        </div>
-      </a>
-    </div>
   </div>
 
   <script src="/assets/js/common.js"></script>
-  <script src="/assets/js/gsap.js"></script>
+  <!-- cta 버튼 js -->
+  <script src="/assets/js/ft-cta"></script>
 </body>
 
 </html>

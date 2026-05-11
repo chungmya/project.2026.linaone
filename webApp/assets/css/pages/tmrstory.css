@@ -1,6 +1,13 @@
 /* =========================================================
 TMR 이야기 	RE_ST0000V
 ========================================================= */
+.main__title {
+  margin: 0;
+  font-family: var(--font-family-point);
+  font-size: 9.6rem;
+  color: var(--color-text-white);
+  letter-spacing: -0.64px;
+}
 
 /* hero 오브젝트 */
 /* ===========================================================
@@ -39,6 +46,10 @@ main.css랑 공통, 위치 다르면 부모클래스 추가 modifier
   모바일
   */
 @media screen and (max-width: 767px) {
+  .main__title {
+    font-size: 4rem;
+  }
+
   .bg-objects--sub02 .hero__obj--pill {
     left: 17.5rem;
   }

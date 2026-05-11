@@ -284,9 +284,6 @@ TYPOGRAPHY
   font-style: normal;
   font-display: swap;
 }
-/* url('/assets/fonts/Jalnan2/Jalnan2TTF.woff2') format('woff'),
-    url('/assets/fonts/Jalnan2/Jalnan2.otf') format('opentype'),
-    url('/assets/fonts/Jalnan2/Jalnan2TTF.ttf') format('truetype'); */
 
 /* prettier-ignore */
 h1, h2, h3, h4, h5, h6 { font-weight: 400; }
