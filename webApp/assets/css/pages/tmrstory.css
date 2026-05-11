@@ -127,10 +127,11 @@ main.css랑 공통, 위치 다르면 부모클래스 추가 modifier
   height: 100%;
   object-fit: cover;
   border: 0;
+  transition: transform 0.3s ease-out;
 }
 
 .story-thumb:hover > img {
-  transform: scale(1.05);
+  transform: scale(1.2);
 }
 
 /* 플레이 아이콘 */
