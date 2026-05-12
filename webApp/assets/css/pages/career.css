@@ -32,15 +32,6 @@ main.css랑 공통, 위치 다르면 부모클래스 추가 modifier
 }
 
 /* 
-테블렛
-*/
-/* @media (min-width: 768px) and (max-width: 1023px) {
-  .main-title--CA {
-    height: 10rem;
-  }
-} */
-
-/* 
   모바일
   */
 @media screen and (max-width: 767px) {
@@ -365,6 +356,10 @@ main.css랑 공통, 위치 다르면 부모클래스 추가 modifier
   }
   .experience-item__info .title {
     font-size: 2.5rem;
+  }
+
+  .experience-item__info .empty {
+    display: block;
   }
 }
 

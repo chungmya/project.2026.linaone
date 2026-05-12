@@ -267,6 +267,7 @@ main.css랑 공통, 위치 다르면 부모클래스 추가 modifier
     padding: 2.4rem;
     border-radius: 2.4rem;
     flex: 1;
+    max-width: 100%;
   }
   .user-info {
     margin-bottom: 1.6rem;
