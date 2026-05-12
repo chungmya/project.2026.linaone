@@ -3,8 +3,12 @@
 ========================================================= */
 
 .main-title--PR {
-  background: url('/assets/images/contents/hero_title_PR_pc.svg') no-repeat
-    center / 100% auto;
+  background-image: url('/assets/images/contents/hero_title_PR_pc.svg');
+
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% auto;
+
   max-width: 115rem;
   width: 100%;
   height: 13.1rem;
@@ -16,7 +20,7 @@ main.css랑 공통, 위치 다르면 부모클래스 추가 modifier
 ============================================================== */
 .bg-objects--sub03 .hero__obj--spring {
   background-image: url('/assets/images/common/hero__object-PR-01.png');
-  top: clamp(-10rem, -4.5vw, -5rem);
+  /* top: clamp(-10rem, -4.5vw, -5rem); */
   left: 23%;
 }
 .bg-objects--sub03 .hero__obj--doughnut {
@@ -38,8 +42,8 @@ main.css랑 공통, 위치 다르면 부모클래스 추가 modifier
 
 @media screen and (max-width: 767px) {
   .main-title--PR {
-    background: url('/assets/images/contents/hero_title_PR_mo.svg') no-repeat
-      center / 100% auto;
+    background-image: url('/assets/images/contents/hero_title_PR_mo.svg');
+
     max-width: 24.8rem;
     height: 10.8rem;
   }
@@ -54,7 +58,7 @@ main.css랑 공통, 위치 다르면 부모클래스 추가 modifier
   .bg-objects--sub03 .hero__obj--flower {
     width: clamp(20.4rem, 50vw, 22rem);
     left: 31%;
-    bottom: -8rem;
+    /* bottom: -8rem; */
   }
   .bg-objects--sub03 .hero__obj--blur {
     bottom: 6rem;

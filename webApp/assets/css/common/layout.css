@@ -180,7 +180,7 @@
    PC(768px~): 항상 노출
    ========================================= */
 
-.section-head--with-floating {
+/* .section-head--with-floating {
   opacity: 0;
   transform: translateY(2rem);
   transition:
@@ -191,7 +191,7 @@
 .section-head--with-floating.is-visible {
   opacity: 1;
   transform: translateY(0);
-}
+} */
 
 /* =========================================
    반응형
@@ -203,11 +203,11 @@
 
 /* PC / 태블릿 공통 */
 @media screen and (min-width: 768px) {
-  .section-head--with-floating {
+  /* .section-head--with-floating {
     opacity: 1;
     transform: translateY(0);
     transition: none;
-  }
+  } */
 }
 
 /* 태블릿 (768px ~ 1199px) */

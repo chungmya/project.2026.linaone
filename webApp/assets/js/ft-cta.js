@@ -13,7 +13,7 @@
 (function () {
   const cta = document.getElementById('floating-cta--typeB');
   const heroSection = document.querySelector('.hero');
-  const sectionHead = document.querySelector('.section-head--with-floating');
+  // const sectionHead = document.querySelector('.section-head--with-floating');
 
   if (!cta || !heroSection) return;
 
@@ -43,13 +43,13 @@
 
     // ─── section-head--with-floating 노출 제어 ─────────────────
 
-    if (sectionHead) {
-      if (isMobile) {
-        sectionHead.classList.toggle('is-visible', shouldReduce);
-      } else {
-        sectionHead.classList.add('is-visible');
-      }
-    }
+    // if (sectionHead) {
+    //   if (isMobile) {
+    //     sectionHead.classList.toggle('is-visible', shouldReduce);
+    //   } else {
+    //     sectionHead.classList.add('is-visible');
+    //   }
+    // }
 
     ticking = false;
   }
