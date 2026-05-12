@@ -122,21 +122,18 @@ function getScrollY() {
     // 포커스 트랩 시작
     removeFocusTrap = setFocusTrap(wrap);
 
-    // 접근성: 첫 포커스 대상
-    // 주의:
-    // 닫기 버튼(.modal-close)을 첫 포커스로 보내지 않음
-    // 새로고침 직후 / 모달 오픈 직후 포커스가 X 버튼에 먼저 가면
-    // 사용 흐름상 부자연스럽고, 스크린리더에서도 닫기만 먼저 읽혀서 어색할 수 있음
+    const title = wrap.querySelector('.modal-title');
+
+    if (title) {
+      title.setAttribute('tabindex', '-1');
+    }
+
     const focusTarget =
       wrap.querySelector(
-        'input:not([disabled]), select:not([disabled]), textarea:not([disabled]), button:not(.modal-close):not([disabled]), a[href]'
+        'input:not([disabled]), select:not([disabled]), textarea:not([disabled])'
       ) ||
-      wrap.querySelector('.modal-title') ||
+      title ||
       wrap;
-
-    requestAnimationFrame(() => {
-      focusTarget.focus();
-    });
 
     lockScroll();
   }

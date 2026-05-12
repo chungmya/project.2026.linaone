@@ -27,6 +27,9 @@
 }
 
 @media screen and (max-width: 767px) {
+  #wrap {
+    min-width: 36rem;
+  }
   #main {
     min-height: calc(100vh - 6.4rem);
     margin-top: 6.4rem;
@@ -46,7 +49,6 @@
 .hero {
   position: relative;
   width: 100%;
-  /* max-width: 184rem; */
   margin: 0 auto;
   padding: 0 4rem;
 }
@@ -54,38 +56,33 @@
   background:
     linear-gradient(143deg, #150f96 18.69%, #4e24ce 68.96%, #ff0198 177.57%),
     #d9d9d9;
-  border-radius: 8rem;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 100%;
-  height: 64rem;
   position: relative;
   overflow: hidden;
+
+  width: 100%;
+  height: 68rem;
+  border-radius: 8rem;
+
+  padding: 21.7rem 3.2rem 0 3.2rem;
 }
 
 .main__content {
   text-align: center;
   z-index: 5;
   position: relative;
-  margin-top: -4rem;
+}
+
+.main__title {
+  margin: 0 auto;
 }
 
 /* main__title svg 이미지 */
 .main-title--TM {
-  width: 100%;
-  height: 13.4rem;
-  margin: 0;
   background: url('/assets/images/contents/hero_title_TM_pc.svg') no-repeat
-    center / contain;
+    center / auto 100%;
+  width: 100%;
+  height: 13.1rem;
 }
-/* .main__title {
-  margin: 0;
-  font-family: var(--font-family-point);
-  font-size: 9.6rem;
-  color: var(--color-text-white);
-  letter-spacing: -0.64px;
-} */
 
 .main__desc {
   margin-top: 2.4rem;
@@ -213,7 +210,7 @@
   width: clamp(20.4rem, 18.75vw, 36rem);
   aspect-ratio: 1 / 1;
   right: 11%;
-  bottom: clamp(-12rem, -4.25vw, -7rem);
+  bottom: clamp(-12rem, -4.25vw, -9rem);
   background-image: url('/assets/images/common/hero__object-03.png');
 }
 .hero__obj-04 {
@@ -274,9 +271,6 @@
     transform: scale(0.9);
     transform-origin: top center;
   }
-  .main__content {
-    margin-top: -5rem;
-  }
 
   /* 오브젝트 */
   .hero__obj-01 {
@@ -310,25 +304,30 @@
   .hero {
     padding: 0 0.8rem;
   }
+
   .hero__inner {
     border-radius: 4rem;
-    height: 42.4rem;
-    /* height: clamp(48rem, 65vh, 54rem); */
+    min-height: 44rem;
+    min-width: 34.4rem;
+    height: clamp(44rem, 122vw, 50rem);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
   }
 
   .main__content {
-    padding: 0;
+    margin-top: -6rem;
   }
-  /* 
-  .main__title {
-    font-size: 4rem;
-  } */
 
   /* main__title svg 이미지 */
   .main-title--TM {
-    height: 5.4rem;
     background: url('/assets/images/contents/hero_title_TM_mo.svg') no-repeat
-      center / contain;
+      center / auto 100%;
+    height: 5.4rem;
   }
 
   .main__desc {
@@ -390,28 +389,28 @@
 
   /* 오브젝트 */
   .hero__obj-01 {
-    width: clamp(9.6rem, 30.9vw, 12.8rem);
-    top: -4.8rem;
+    width: clamp(9.6rem, 25.9vw, 12.8rem);
+    top: -4.2rem;
     left: 17rem;
   }
 
   .hero__obj-02 {
-    width: clamp(9.6rem, 30.9vw, 14.4rem);
-    top: 54%;
-    right: -6.2rem;
+    width: clamp(9.6rem, 25.9vw, 12.8rem);
+    top: 51%;
+    right: -3.5rem;
   }
 
   .hero__obj-03 {
-    width: clamp(16.4rem, 54.4vw, 22rem);
-    left: 34%;
+    width: clamp(16.4rem, 45vw, 20rem);
+    left: 40%;
     right: auto;
-    bottom: -8rem;
+    bottom: -4.5rem;
   }
 
   .hero__obj-04 {
-    width: clamp(8rem, 27.7vw, 11.4rem);
-    left: -4rem;
-    bottom: 6rem;
+    width: clamp(8rem, 21.7vw, 11.4rem);
+    left: -2.5rem;
+    bottom: 8rem;
   }
 }
 
@@ -428,7 +427,7 @@
 /* 모바일 */
 @media screen and (max-width: 767px) {
   #contents {
-    /* margin-top: 5rem; */
+    min-width: 36rem;
     width: 100%;
     overflow: hidden;
   }
@@ -962,7 +961,7 @@
 /* 평균 소득 그래프가 보일 타이밍에 맞춰 등장 */
 .income-chart__col.is-show .income-chart__bubble-dot {
   opacity: 1;
-  transition-delay: 1.5s;
+  transition-delay: 1s;
 }
 
 /* ===== 부유 데코 아이콘 ===== */
@@ -1157,7 +1156,7 @@
     margin-top: 2.9rem;
   }
   .income-chart__bars {
-    height: 17.9rem;
+    height: 19rem;
     gap: 0;
   }
   .income-chart__col {
@@ -1170,7 +1169,12 @@
   .income-chart__bar img {
     max-width: 6.2rem;
     width: 100%;
-    height: auto;
+  }
+  .income-chart__bar--low .income-chart__bar-img {
+    height: 5rem;
+  }
+  .income-chart__bar--middle .income-chart__bar-img {
+    height: 7.2rem;
   }
   .income-chart__bar--high .income-chart__bar-img {
     height: 12.4rem;
@@ -1186,6 +1190,13 @@
   .income-chart__label-bot {
     font-size: 1.6rem;
     margin-top: 1.4rem;
+  }
+
+  .income-chart__bubble-dot {
+    width: 0.8rem;
+    height: 0.8rem;
+    outline: 0.2rem solid #fff;
+    margin-bottom: -0.4rem;
   }
 
   /* ========= 데코 이미지 ========= */
@@ -1210,13 +1221,13 @@
   .income-deco--money {
     width: 22rem;
     height: 22rem;
-    bottom: -13rem;
+    bottom: -14rem;
     right: -23vw;
   }
 
   /* 막대 하단 검은 실선 */
   .income-chart__baseline {
-    bottom: 21%;
+    bottom: 19%;
   }
 }
 

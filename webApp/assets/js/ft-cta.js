@@ -1,10 +1,14 @@
 /**
  * floating-cta--typeB 스크롤 제어
- * PC / 태블릿: hero 완전히 벗어남 → .is-reduced
- * 모바일: hero 1/4 이상 스크롤 → .is-reduced
- * 모바일: 넓은 형태일 때 section-head 숨김,
- *         축소형 전환 후 3초 뒤 section-head 노출,
- *         역스크롤 시 즉시 숨김
+ *
+ * PC / 태블릿:
+ * hero 하단이 화면 상단에서 200px 지점에 도달하면 축소
+ *
+ * 모바일:
+ * hero 높이의 1/8 이상 스크롤되면 축소
+ *
+ * 모바일: 넓은 형태일 때 section-head 숨김, 축소형 전환 후section-head 노출,
+ * 역스크롤 시 즉시 숨김
  */
 (function () {
   const cta = document.getElementById('floating-cta--typeB');
@@ -16,58 +20,25 @@
   const mobileMedia = window.matchMedia('(max-width: 767px)');
 
   let ticking = false;
-  let sectionHeadTimer = null;
 
   function update() {
     const heroRect = heroSection.getBoundingClientRect();
     const isMobile = mobileMedia.matches;
-    const vh = window.innerHeight;
-    const ctaHeight = cta.offsetHeight;
 
-    let shouldReduce;
+    let shouldReduce = false;
 
-    // ─── CTA 축소 기준 ─────────────────────────────────
     if (isMobile) {
+      // 모바일: hero 높이의 1/8 지점까지 스크롤되면 축소
       const reducePoint = heroSection.offsetHeight / 8;
       const scrolledInHero = Math.max(-heroRect.top, 0);
 
       shouldReduce = scrolledInHero >= reducePoint;
     } else {
-      shouldReduce = heroRect.bottom <= 0;
+      // PC / 태블릿: hero가 아직 화면에 200px 남아 있어도 축소
+      // 완전히 벗어난 뒤 축소하려면 0으로 변경
+      shouldReduce = heroRect.bottom <= 200;
     }
 
-    const wasReduced = cta.classList.contains('is-reduced');
-
-    // ─── CTA 위치 조정 ─────────────────────────────────
-    if (!shouldReduce && heroRect.bottom > 0) {
-      const viewportHeight = window.visualViewport
-        ? window.visualViewport.height
-        : window.innerHeight;
-
-      const ctaHeight = cta.offsetHeight;
-
-      /**
-       * overlapRatio
-       * 0.5 = CTA 높이의 절반이 hero 안쪽에 걸침
-       * 0.4 = CTA가 hero 밖으로 더 내려옴
-       * 0.6 = CTA가 hero 안쪽으로 더 올라감
-       */
-      const overlapRatio = isMobile ? 0.3 : 0.5;
-
-      const minBottom = isMobile ? 10 : 80;
-      const maxBottom = isMobile ? 300 : 400;
-
-      const desiredBottom =
-        viewportHeight - heroRect.bottom - ctaHeight * (1 - overlapRatio);
-
-      const newBottom = Math.min(Math.max(desiredBottom, minBottom), maxBottom);
-
-      cta.style.bottom = `${newBottom}px`;
-    } else {
-      cta.style.bottom = isMobile ? '12px' : '80px';
-    }
-
-    // 위치 계산 후 축소 클래스 적용
     cta.classList.toggle('is-reduced', shouldReduce);
 
     // ─── section-head--with-floating 노출 제어 ─────────────────

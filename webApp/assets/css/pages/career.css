@@ -2,12 +2,11 @@
 지원자격 RE_CA0000V
 ========================================================= */
 
-.main__title {
-  margin: 0;
-  font-family: var(--font-family-point);
-  font-size: 9.6rem;
-  color: var(--color-text-white);
-  letter-spacing: -0.64px;
+.main-title--CA {
+  background: url('/assets/images/contents/hero_title_CA_pc.svg') no-repeat
+    center / 100% auto;
+  width: 102.9rem;
+  height: 13.1rem;
 }
 
 /* hero 오브젝트 */
@@ -37,8 +36,12 @@ main.css랑 공통, 위치 다르면 부모클래스 추가 modifier
   모바일
   */
 @media screen and (max-width: 767px) {
-  .main__title {
-    font-size: 4rem;
+  .main-title--CA {
+    background: url('/assets/images/contents/hero_title_CA_mo.svg') no-repeat
+      center / auto 100%;
+    width: 22.6rem;
+    height: 10.8rem;
+    margin: 0 auto;
   }
 
   .bg-objects--sub01 .hero__obj--chain {

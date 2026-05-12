@@ -5,7 +5,7 @@
 .floating-cta--typeB {
   position: fixed;
   z-index: 100;
-  bottom: 8rem;
+  bottom: 5.6rem;
   display: flex;
   justify-content: center;
   max-width: 184rem;
@@ -170,7 +170,7 @@
   border-radius: 999px;
 }
 
-.cta-pill__inner--small:hover {
+.floating-cta--typeB.is-reduced .cta-pill__inner--small:hover {
   opacity: 0.8;
 }
 
@@ -214,6 +214,7 @@
 @media screen and (min-width: 768px) and (max-width: 1199px) {
   .floating-cta--typeB {
     padding: 0 5rem;
+    bottom: 1rem;
   }
 
   .cta-pill {
@@ -230,7 +231,7 @@
 @media screen and (min-width: 768px) and (max-width: 820px) {
   .floating-cta--typeB {
     padding: 0 4rem;
-    bottom: 6rem;
+    bottom: 1rem;
   }
 
   .cta-pill {
@@ -276,12 +277,13 @@
 
   .floating-cta--typeB {
     padding: 0;
-    bottom: 1rem;
+    bottom: 2.4rem;
   }
 
   .cta-pill {
-    width: calc(100vw - 4rem);
-    height: 17rem;
+    width: calc(100vw - 3.2rem);
+    min-width: 32.8rem;
+    height: 19.4rem;
     border-radius: 4rem;
     box-shadow: 0 1rem 2rem 0 rgba(0, 0, 0, 0.13);
   }
@@ -294,7 +296,7 @@
 
   .cta-pill__inner--full {
     flex-direction: column;
-    padding: 3.2rem 2rem 2rem 2rem;
+    padding: 5.6rem 2rem 2rem 2rem;
     justify-content: flex-end;
     gap: 1.6rem;
   }
@@ -303,8 +305,8 @@
     width: 12rem;
     height: 12rem;
     left: 50%;
-    top: -53%;
-    transform: translate(-50%, 0%);
+    top: -3%;
+    transform: translate(-50%, -50%);
   }
 
   .cta-pill__inner--full .hero__cta-text {
@@ -900,8 +902,8 @@ footer
    태블릿 768px ~ 1199px
  */
 @media (min-width: 768px) and (max-width: 1199px) {
-  #footer {
-    padding: 6rem;
+  #footer .footer-inner {
+    padding: 8rem;
   }
 }
 

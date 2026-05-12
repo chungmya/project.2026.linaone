@@ -19,10 +19,12 @@
 
 <body data-page="career">
   <div class="wrap" id="wrap">
+
     <header id="header">
       <!-- @include -->
       <script type="text/javascript" src="/includes/header.js"></script>
     </header>
+
     <main id="main" class="page-main">
       <!-- 상단 배너 -->
       <section class="hero" aria-label="메인 배너">
@@ -34,8 +36,9 @@
             <span class="hero__obj hero__obj-04 hero__obj--hashblur motion motion--late fade-up delay-2"></span>
           </div>
           <div class="main__content motion fade-up">
-            <h2 class="main__title">
-              라이나 TMR, 도전하세요
+            <h2 class="main__title main-title--CA">
+              <span class="sr-only">라이나 TMR
+                도전하세요</span>
             </h2>
             <p class="main__desc">
               아무런 경험이 없어도 괜찮아요.<br>
@@ -214,39 +217,8 @@
               <div class="tl-row tl-step final-step motion-item fade-in">
                 <div class="tl-step__btn tl-step__btn--navy-lg"><span>TM 전문가로 성장!</span></div>
               </div>
-
             </div>
           </section>
-
-
-        </div>
-      </div>
-
-      <!-- floating-cta -->
-      <div id="floating-cta--typeB" class="floating-cta--typeB">
-
-        <!-- 배경 pill: 항상 존재, width · 내부 콘텐츠만 전환 -->
-        <div class="cta-pill">
-
-          <!-- 상태 1: hero 영역 내 (넓은 형태) -->
-          <div class="cta-pill__inner cta-pill__inner--full">
-            <div class="ani__icon-apply">
-              <img src="/assets/images/common/image_chat.gif" alt="" loading="lazy">
-            </div>
-            <p class="hero__cta-text">프로신입 가능 여부를<br class="mo-only"> 확인하세요</p>
-            <a class="hero__cta-link" href="RE_AP0000P.html">
-              <span class="text-apply">상담신청 바로가기</span>
-              <span><img src="/assets/images/common/button_arrow__pink.svg" alt=""></span>
-            </a>
-          </div>
-
-          <!-- 상태 2: hero 영역 벗어난 후 (축소형) -->
-          <a class="cta-pill__inner cta-pill__inner--small" href="RE_AP0000P.html" aria-label="상담신청 바로가기">
-            <span class="floating-cta__text">상담신청 바로가기</span>
-            <span class="floating-cta__icon" aria-hidden="true">
-              <img src="/assets/images/common/icon_arrow_floating.svg" alt="">
-            </span>
-          </a>
         </div>
       </div>
     </main>
@@ -255,6 +227,35 @@
       <!-- @include -->
       <script type="text/javascript" src="/includes/footer.js"></script>
     </footer>
+
+    <!-- floating-cta -->
+    <div id="floating-cta--typeB" class="floating-cta--typeB">
+
+      <!-- 배경 pill: 항상 존재, width · 내부 콘텐츠만 전환 -->
+      <div class="cta-pill">
+
+        <!-- 상태 1: hero 영역 내 (넓은 형태) -->
+        <div class="cta-pill__inner cta-pill__inner--full">
+          <div class="ani__icon-apply">
+            <img src="/assets/images/common/image_chat.gif" alt="" loading="lazy">
+          </div>
+          <p class="hero__cta-text">프로신입 가능 여부를<br class="mo-only"> 확인하세요</p>
+          <a class="hero__cta-link" href="RE_AP0000P.html">
+            <span class="text-apply">상담신청 바로가기</span>
+            <span><img src="/assets/images/common/button_arrow__pink.svg" alt=""></span>
+          </a>
+        </div>
+
+        <!-- 상태 2: hero 영역 벗어난 후 (축소형) -->
+        <a class="cta-pill__inner cta-pill__inner--small" href="RE_AP0000P.html" aria-label="상담신청 바로가기">
+          <span class="floating-cta__text">상담신청 바로가기</span>
+          <span class="floating-cta__icon" aria-hidden="true">
+            <img src="/assets/images/common/icon_arrow_floating.svg" alt="">
+          </span>
+        </a>
+      </div>
+    </div>
+
   </div>
 
   <script src="/assets/js/common.js"></script>
