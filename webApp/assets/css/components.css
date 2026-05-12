@@ -865,7 +865,7 @@ body.modal-open {
 }
 
 .modal--full-scroll .modal-content {
-  height: 100%;
+  height: auto;
 }
 
 .modal--full-scroll .modal-header {
