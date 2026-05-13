@@ -804,6 +804,12 @@ body.modal-open {
   max-height: 100%;
 }
 
+.modal--compact .modal-content,
+.modal--default .modal-content,
+.modal--sm .modal-content {
+  position: relative;
+}
+
 /* ---- 모달헤더 ---- */
 .modal-header {
   flex: 0 0 auto;
