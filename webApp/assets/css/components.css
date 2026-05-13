@@ -795,7 +795,7 @@ body.modal-open {
 }
 
 .modal-content {
-  position: relative;
+  /* position: relative; */
   background: #fff;
   overflow: hidden;
   border-radius: 2.4rem;
