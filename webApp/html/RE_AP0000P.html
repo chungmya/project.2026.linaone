@@ -63,8 +63,8 @@
                     </div>
                   </div>
 
-                  <!-- 필수 입력 미기재시 .error 추가 -->
-                  <div class="form-list error">
+                  <!-- 케이스 필수 입력 미기재시 -->
+                  <div class="form-list">
                     <div class="form-top">
                       <p class="form-tit"><strong class="essential">연락처</strong></p>
                       <p class="msg-box error">필수 항목입니다.</p>
@@ -75,13 +75,15 @@
                         oninput="this.value=this.value.replace(/[^0-9]/g,'')" maxlength="11" class="error" />
                     </div>
                   </div>
-                  <div class="form-list">
+                  <!-- //케이스 필수 입력 미기재시 -->
+
+                  <div class="form-list error">
                     <div class="form-top">
                       <p class="form-tit"><strong class="essential">성별</strong></p>
                     </div>
                     <div class="form-input">
                       <div class="group-check square">
-                        <input type="radio" name="opt" id="opt01">
+                        <input type="radio" name="opt" id="opt01" class="">
                         <label for="opt01">여자</label>
                       </div>
                       <div class="group-check square">
@@ -94,6 +96,7 @@
                     <div class="form-top">
                       <p class="form-tit"><strong class="essential">연령대</strong></p>
                     </div>
+
                     <div class="form-input select-box custom-select">
                       <button type="button" class="select-label">선택</button>
                       <ul class="select-options">
@@ -110,7 +113,7 @@
                       <p class="form-tit"><strong class="essential">희망 근무 지역</strong></p>
                     </div>
                     <div class="form-input form-area select-box">
-                      <div class="custom-select sm">
+                      <div class="custom-select sm ">
                         <button type="button" class="select-label">시/도</button>
                         <ul class="select-options">
                           <li data-value="서울">서울</li>

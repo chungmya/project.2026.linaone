@@ -590,6 +590,11 @@ select.sm {
   flex: 1;
 }
 
+/* error 상태 */
+.custom-select.error .select-label {
+  border-color: var(--color-border---color-border-error, #de3412);
+}
+
 @media screen and (max-width: 767px) {
   .custom-select .select-label {
     font-size: var(--body-medium-mo, 1.6rem);
@@ -691,6 +696,20 @@ select.sm {
 .group-check.square input[type='radio']:checked + label::after {
   background: url('/assets/images/common/icon_radio_check_checked.svg')
     no-repeat center / cover;
+}
+
+/* error 상태 */
+.group-check.square.error label {
+  border-color: var(--color-border---color-border-error, #e41913);
+}
+
+/* checked 상태가 error보다 우선 */
+.group-check.square.error input[type='radio']:checked + label {
+  border-color: #150f96;
+  color: var(--color-text-state-selected, #150f96);
+  background-color: #f0f5ff;
+  box-shadow: 0 3px 3px 0
+    var(--color-shadow---color-shadow-selected, rgba(21, 15, 150, 0.2));
 }
 
 /* 
