@@ -314,14 +314,6 @@ input[type='password'].readonly {
   color: var(--color-text---color-text-state-disabled, #9aa5b3);
 }
 
-input[type='text'].error,
-input[type='number'].error,
-input[type='tel'].error,
-input[type='email'].error,
-input[type='password'].error {
-  border: 1px solid var(--color-border---color-border-error, #e41913);
-}
-
 .focused > input[type='text'] {
   border: 1px solid var(--color-border-focus, #150f96);
 }
@@ -330,11 +322,17 @@ input[type='password'].error {
   outline: none;
 }
 
+.form-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+  margin-bottom: 1.2rem;
+}
 .form-tit {
   font-size: var(--body-small-pc, 1.6rem);
   font-weight: 400;
   line-height: 1.5;
-  margin-bottom: 1.2rem;
 }
 .form-tit .essential {
   display: inline-block;
@@ -354,6 +352,16 @@ input[type='password'].error {
   background-size: contain;
 }
 
+/* ========== input error ===============*/
+
+input[type='text'].error,
+input[type='number'].error,
+input[type='tel'].error,
+input[type='email'].error,
+input[type='password'].error {
+  border: 1px solid var(--color-border---color-border-error, #e41913);
+}
+
 /* form message */
 .msg-box {
   position: relative;
@@ -361,7 +369,6 @@ input[type='password'].error {
   line-height: 1.4;
   text-align: left;
   padding-left: 2rem;
-  margin-top: 0.8rem;
   color: #a0a0a0;
 }
 
@@ -377,21 +384,8 @@ input[type='password'].error {
     center / contain;
 }
 
-.msg-box.info {
-  color: #096ab3;
-}
-
 .msg-box.error {
   color: #de3412;
-}
-
-.msg-box.success {
-  color: #228738;
-}
-
-.msg-box.success::before {
-  background: url('/assets/images/common/icon_success.svg') no-repeat center /
-    contain;
 }
 
 /* .form-input */
@@ -421,6 +415,35 @@ input[type='password'].error {
 
 .form-list + .form-list {
   margin-top: 2.4rem;
+}
+
+/* .form-clear 폼 입력시 삭제버튼  */
+/* ===============================
+focus → .is-focus 추가 → clear 버튼 보임
+blur → .is-focus 제거 → clear 버튼 사라짐
+clear 버튼 클릭 → input value 초기화 
+=============================== */
+
+.form-clear input {
+  width: 100%;
+  padding-right: 40px;
+}
+.form-clear .btn-clear {
+  display: none;
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  width: 20px;
+  height: 20px;
+  transform: translateY(-50%);
+  border: 0;
+  background: url('/assets/images/common/icon_input_clear.svg') no-repeat
+    center / 100% auto;
+  cursor: pointer;
+}
+
+.form-clear.is-focus .btn-clear {
+  display: block;
 }
 
 @media screen and (max-width: 767px) {
@@ -1038,7 +1061,7 @@ body.modal-open {
   }
 
   .modal--default .modal-body .modal-body-wrap {
-    padding: 0 0.8rem;
+    padding: 0 1.2rem;
   }
   .modal--compact .modal-content {
     margin: 0;

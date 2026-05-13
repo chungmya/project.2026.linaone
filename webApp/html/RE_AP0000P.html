@@ -53,20 +53,32 @@
               <div class="modal-body">
                 <div class="modal-body-wrap">
                   <div class="form-list">
-                    <p class="form-tit"><strong class="essential">이름</strong></p>
-                    <div class="form-input">
+                    <div class="form-top">
+                      <p class="form-tit"><strong class="essential">이름</strong></p>
+                    </div>
+                    <!-- 포커스 상태 is-focus -->
+                    <div class="form-input form-clear">
                       <input type="text" placeholder="이름 입력 " />
+                      <button type="button" class="btn-clear" aria-label="입력 내용 삭제"></button>
                     </div>
                   </div>
-                  <div class="form-list">
-                    <p class="form-tit"><strong class="essential">연락처</strong></p>
+
+                  <!-- 필수 입력 미기재시 .error 추가 -->
+                  <div class="form-list error">
+                    <div class="form-top">
+                      <p class="form-tit"><strong class="essential">연락처</strong></p>
+                      <p class="msg-box error">필수 항목입니다.</p>
+                    </div>
+
                     <div class="form-input form-hp">
                       <input type="text" placeholder="‘-’ 없이 입력" inputmode="numeric"
-                        oninput="this.value=this.value.replace(/[^0-9]/g,'')" maxlength="11" />
+                        oninput="this.value=this.value.replace(/[^0-9]/g,'')" maxlength="11" class="error" />
                     </div>
                   </div>
                   <div class="form-list">
-                    <p class="form-tit"><strong class="essential">성별</strong></p>
+                    <div class="form-top">
+                      <p class="form-tit"><strong class="essential">성별</strong></p>
+                    </div>
                     <div class="form-input">
                       <div class="group-check square">
                         <input type="radio" name="opt" id="opt01">
@@ -79,7 +91,9 @@
                     </div>
                   </div>
                   <div class="form-list">
-                    <p class="form-tit"><strong class="essential">연령대</strong></p>
+                    <div class="form-top">
+                      <p class="form-tit"><strong class="essential">연령대</strong></p>
+                    </div>
                     <div class="form-input select-box custom-select">
                       <button type="button" class="select-label">선택</button>
                       <ul class="select-options">
@@ -92,7 +106,9 @@
                     </div>
                   </div>
                   <div class="form-list">
-                    <p class="form-tit"><strong class="essential">희망 근무 지역</strong></p>
+                    <div class="form-top">
+                      <p class="form-tit"><strong class="essential">희망 근무 지역</strong></p>
+                    </div>
                     <div class="form-input form-area select-box">
                       <div class="custom-select sm">
                         <button type="button" class="select-label">시/도</button>
@@ -112,9 +128,12 @@
                   </div>
 
                   <div class="form-list">
-                    <p class="form-tit"><strong>추천인 이름</strong></p>
-                    <div class="form-input">
+                    <div class="form-top">
+                      <p class="form-tit"><strong>추천인 이름</strong></p>
+                    </div>
+                    <div class="form-input form-clear">
                       <input type="text" placeholder="이름 입력 " />
+                      <button type="button" class="btn-clear" aria-label="입력 내용 삭제"></button>
                     </div>
                   </div>
                   <div class="terms-wrap">
