@@ -1,16 +1,20 @@
 /* components styles */
+
+/*
+ * button
+ * --------------------------------------
+ */
+/* button속성*/
 button {
   overflow: visible;
-  border: 0 none;
+  border: 0;
   border-radius: 0;
   background-color: transparent;
   cursor: pointer;
   vertical-align: middle;
   text-transform: none;
-  -webkit-appearance: button;
-  -moz-appearance: button;
-  appearance: button;
-  display: flex;
+
+  display: inline-flex;
   align-items: center;
 }
 
@@ -20,41 +24,25 @@ button:focus {
 }
 
 button:focus-visible {
-  outline: 1px dotted #474747;
-  outline-offset: 1px;
+  outline: 1px dotted #150f96;
+  outline-offset: 2px;
 }
 
-/*
- * button
- * --------------------------------------
- */
 .btn {
-  /* min-width: 8rem; */
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-box-align: center;
-  -ms-flex-align: center;
+  display: inline-flex;
   align-items: center;
-  -webkit-box-pack: center;
-  -ms-flex-pack: center;
   justify-content: center;
-  -webkit-box-orient: horizontal;
-  -webkit-box-direction: normal;
-  -ms-flex-direction: row;
-  flex-direction: row;
-  width: auto;
-  gap: 0rem;
-  font-weight: var(--font-weight-extrabold);
+  min-width: 9.6rem;
+  height: 6.4rem;
+  padding: 0 2.8rem;
+  font-size: 1.8rem;
+  font-weight: 700;
+  line-height: 1.5;
   color: #fff;
-  letter-spacing: 0;
   text-align: center;
-  border-radius: 1.2rem;
-  -webkit-box-sizing: border-box;
-  box-sizing: border-box;
   white-space: nowrap;
-  display: inline-block;
-  line-height: 150%;
+  border-radius: 1.2rem;
+  box-sizing: border-box;
 }
 
 /* ======  length  ====== */
@@ -644,8 +632,8 @@ select.sm {
 }
 
 .group-check input:focus-visible + label {
-  outline: 2px solid #256ef4;
-  outline-offset: 2px;
+  outline: 1px dotted #150f96;
+  border-radius: 1.22rem;
 }
 
 /* 사각형 체크박스 */
@@ -898,10 +886,10 @@ body.modal-open {
   margin: 2% auto;
 
   /* 0513 */
-  position: absolute;
+  /* position: absolute;
   left: 50%;
   top: 50%;
-  transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%); */
 }
 .modal--full .modal-header {
   height: 8.8rem;
@@ -1185,7 +1173,12 @@ body.modal-open {
   /* ---.modal--full--- */
   .modal--full .modal-wrap {
     height: auto;
-    margin: 0 auto;
+    /* margin: 0 auto; */
+
+    /* position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%); */
   }
 }
 
@@ -1267,6 +1260,13 @@ Modal 약관 동의, 성향 테스트 결과, 성향 테스트 content 관련 �
 .terms-check-all .chk input[type='checkbox']:checked + label > span {
   color: #150f96;
 }
+
+.chk input[type='checkbox']:focus-visible + label {
+  outline: 1px solid #474747;
+  outline-offset: 1px;
+  border-radius: 0.1rem;
+}
+
 .terms-check-head {
   display: flex;
   align-items: center;
@@ -2245,4 +2245,31 @@ tab
   border: 1px solid #eee;
   border-radius: var(--radius);
   padding: 14px;
+}
+
+/* 0513 */
+@media screen and (min-width: 768px) and (max-width: 1199px) {
+  .modal--full .modal-wrap {
+    width: 100%;
+    max-width: none;
+    min-height: 100dvh;
+    height: auto;
+    margin: 0;
+    padding: 2.5rem;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .modal--full .modal-dialog {
+    width: 100%;
+    max-width: 60rem;
+    height: auto;
+  }
+
+  .modal--full .modal-content {
+    height: auto;
+    max-height: calc(100dvh - 5rem);
+  }
 }

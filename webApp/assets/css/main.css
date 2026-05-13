@@ -313,7 +313,7 @@
   .hero__inner {
     border-radius: 4rem;
     min-height: 44rem;
-    min-width: 34.4rem;
+    /* min-width: 34.4rem; */
     height: clamp(44rem, 122vw, 50rem);
 
     display: flex;
