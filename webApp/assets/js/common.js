@@ -296,12 +296,21 @@ function initInputClear() {
       }, 100);
     });
 
+    clearBtn.addEventListener('mousedown', (e) => {
+      e.preventDefault();
+    });
+
     clearBtn.addEventListener('click', () => {
       input.value = '';
       input.focus();
+
+      // 다시 입력 가능하도록 포커스 상태 유지
+      wrap.classList.add('is-focus');
     });
   });
 }
+
+initInputClear();
 
 // *** select completed ***
 function selectComplete() {
