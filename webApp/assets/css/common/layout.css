@@ -185,7 +185,7 @@
   transform: translateY(2rem);
   transition:
     opacity 0.2s ease,
-    transform 0.2s ease;
+    transform 0.2s ease;in-width
 }
 
 .section-head--with-floating.is-visible {
@@ -282,7 +282,7 @@
 
   .cta-pill {
     width: calc(100vw - 3.2rem);
-    min-width: 32.8rem;
+    /* min-width: 32.8rem; */
     height: 19.4rem;
     border-radius: 4rem;
     box-shadow: 0 1rem 2rem 0 rgba(0, 0, 0, 0.13);
