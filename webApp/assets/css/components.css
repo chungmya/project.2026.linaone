@@ -29,7 +29,7 @@ button:focus-visible {
  * --------------------------------------
  */
 .btn {
-  min-width: 8rem;
+  /* min-width: 8rem; */
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
@@ -795,7 +795,7 @@ body.modal-open {
 }
 
 .modal-content {
-  /* position: relative; */
+  position: relative;
   background: #fff;
   overflow: hidden;
   border-radius: 2.4rem;
@@ -804,11 +804,11 @@ body.modal-open {
   max-height: 100%;
 }
 
-.modal--compact .modal-content,
+/* .modal--compact .modal-content,
 .modal--default .modal-content,
 .modal--sm .modal-content {
   position: relative;
-}
+} */
 
 /* ---- 모달헤더 ---- */
 .modal-header {
@@ -896,6 +896,12 @@ body.modal-open {
   max-width: 60rem;
   height: calc(100dvh - 5rem);
   margin: 2% auto;
+
+  /* 0513 */
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
 }
 .modal--full .modal-header {
   height: 8.8rem;
@@ -1175,6 +1181,14 @@ body.modal-open {
   }
 }
 
+@media screen and (min-width: 768px) and (max-width: 1199px) {
+  /* ---.modal--full--- */
+  .modal--full .modal-wrap {
+    height: auto;
+    margin: 0 auto;
+  }
+}
+
 /* 화면 높이가 부족할 때만 full도 내부 스크롤 허용 */
 @media (max-height: 850px) {
   .modal--full .modal-body,
@@ -1222,6 +1236,7 @@ Modal 약관 동의, 성향 테스트 결과, 성향 테스트 content 관련 �
   border-radius: 1.2rem;
   background: #f1f5f9;
   margin-bottom: 1.6rem;
+  position: relative;
 }
 .terms-check-all .chk label {
   padding-left: 4rem;

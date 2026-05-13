@@ -474,6 +474,8 @@ function initTermsAgreement() {
 
 // modal 바닥 페이지 스크롤 막기
 function toggleModal(modal, isOpen) {
+  if (!modal) return false;
+
   if (isOpen) {
     document.body.classList.add('modal-open');
     document.documentElement.classList.add('modal-open');
@@ -533,6 +535,8 @@ function initScrollMotion() {
 인터뷰 영상
 =======================================================================================*/
 function playVideo(button) {
+  if (!button) return false;
+
   const media = button.closest('.story-media');
   const player = media.querySelector('.story-player');
   const url = media.dataset.videoUrl;

@@ -27,9 +27,9 @@
 }
 
 @media screen and (max-width: 767px) {
-  #wrap {
+  /* #wrap {
     min-width: 36rem;
-  }
+  } */
   #main {
     min-height: calc(100vh - 6.4rem);
     margin-top: 6.4rem;
@@ -432,7 +432,7 @@
 /* 모바일 */
 @media screen and (max-width: 767px) {
   #contents {
-    min-width: 36rem;
+    /* min-width: 36rem; */
     width: 100%;
     overflow: hidden;
   }

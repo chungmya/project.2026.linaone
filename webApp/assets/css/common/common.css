@@ -230,6 +230,18 @@ a:focus {
   }
 }
 
+/* 갤럭스 폴더 폰 */
+@media (min-width: 280px) and (max-width: 359px) {
+  .pc-only {
+    display: block;
+  }
+  .mo-only {
+    display: none;
+  }
+  html {
+    font-size: 50%;
+  }
+}
 /* =========================================================
 TYPOGRAPHY
 ========================================================= */
