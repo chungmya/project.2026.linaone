@@ -1,9 +1,8 @@
 /* components styles */
 
-/*
+/* =====================================================================
  * button
- * --------------------------------------
- */
+ ============================================================================*/
 /* button속성*/
 button {
   overflow: visible;
@@ -16,16 +15,6 @@ button {
 
   display: inline-flex;
   align-items: center;
-}
-
-/* 키보드 포커스일 때만 표시 */
-button:focus {
-  outline: none;
-}
-
-button:focus-visible {
-  outline: 1px dotted #150f96;
-  outline-offset: 2px;
 }
 
 .btn {
@@ -45,49 +34,99 @@ button:focus-visible {
   box-sizing: border-box;
 }
 
-/* ======  length  ====== */
+/* ======  btn layout  ====== */
 .btn-area {
   display: flex;
   justify-content: center;
 }
-.btn-area.multiple {
-  display: flex;
-  justify-content: center;
+
+/* 나란히 두개 배치 */
+.multiple {
   gap: 0.8rem;
-}
-
-.btn {
-  min-width: 9.6rem;
-  height: 6.4rem;
-  font-size: 1.8rem;
-  padding: 0 2.8rem;
-}
-
-.btn-single {
-  flex: 1 1 auto;
-  max-width: 58.5rem;
+  max-width: 100rem;
+  margin: 0 auto;
   width: 100%;
-  height: 6.4rem;
-  font-size: 1.8rem;
-  font-weight: 700;
-  padding: 0 2.4rem;
-  line-height: 1.5;
 }
 
+.btn-single,
 .btn-multi {
   flex: 1 1 auto;
-  min-width: 23.6rem;
   width: 100%;
   height: 6.4rem;
+  padding: 0 2.4rem;
   font-size: 1.8rem;
   font-weight: 700;
-  padding: 0 2.4rem;
+}
+.btn-single {
+  max-width: 58.5rem;
+}
+
+/* ======  btn colors  ====== */
+/* == primary == */
+.btn,
+.btn.primary {
+  background-color: var(--color-btn-primary, #150f96);
+}
+
+/* hover */
+.btn:hover,
+.btn.hover,
+.btn.primary:hover,
+.btn.primary.hover {
+  background-color: var(--color-btn-primary-hover, #100b7e);
+}
+
+/* active, pressed */
+.btn:active,
+.btn.active,
+.btn.primary:active,
+.btn.primary.active {
+  background-color: var(--color-btn-primary-active, #0a0755);
+}
+
+/* -- secondary -- */
+.btn.secondary {
+  background-color: #fff;
+  color: var(--color-text-body, #1f2732);
+  border: 1px solid var(--color-btn-secondary-border, #64748e);
+}
+
+.btn.secondary:hover,
+.btn.secondary.hover {
+  background-color: var(--color-btn-secondary-hover, #f8fafc);
+}
+
+.btn.secondary:active,
+.btn.secondary.active {
+  background-color: var(--color-btn-secondary-active, #f1f5f9);
+}
+
+/* disabled 공통 */
+.btn:disabled,
+.btn.disabled,
+.btn.primary:disabled,
+.btn.primary.disabled,
+.btn.secondary:disabled,
+.btn.secondary.disabled {
+  background-color: var(--color-btn-disabled, #e2e8f0);
+  color: var(--color-text-state-disabled, #9aa5b3);
+  pointer-events: none;
+}
+
+/* focus 키보드 포커스일 때만 표시 */
+button:focus {
+  outline: none;
+}
+button:focus-visible {
+  outline: 1px dotted #150f96;
+  outline-offset: 2px;
 }
 
 @media screen and (max-width: 767px) {
-  /* length */
+  /* ======  btn layout  ====== */
   .btn {
-    width: 8rem;
+    min-width: 8rem;
+    width: auto;
     height: 5.6rem;
     font-size: 1.6rem;
     padding: 0 1.6rem;
@@ -95,167 +134,35 @@ button:focus-visible {
   .btn-single {
     min-width: 10rem;
     width: 100%;
-    height: 5.6rem;
-    font-size: 1.6rem;
   }
 
   .btn-multi {
     width: 100%;
-    min-width: 0;
-    height: 5.4rem;
-    font-size: 1.6rem;
-    padding: 0 1.64rem;
   }
 }
 
-/* ====== colors ======= */
-/* primary */
-.btn,
-.btn.primary {
-  background-color: var(--color-surface-secondary, #150f96);
-}
-
-.btn:hover,
-.btn.hover,
-.btn.primary:hover,
-.btn.primary.hover {
-  background-color: #100b7e;
-}
-.btn:active,
-.btn.active,
-.btn.primary:active,
-.btn.primary.active {
-  background-color: #0a0755;
-}
-
-.btn:disabled,
-.btn.primary:disabled {
-  background-color: #e2e8f0;
-  color: #9aa5b3;
-  border: none;
-}
-
-/* secondary */
-.btn.secondary {
-  background-color: #fff;
-  color: var(--color-text-body, #1f2732);
-  border: 1px solid #64748e;
-}
-
-.btn.secondary:hover,
-.btn.secondary.hover {
-  background-color: #f8fafc;
-}
-
-.btn.secondary:active,
-.btn.secondary.active {
-  background-color: #f1f5f9;
-}
-
-.btn.secondary:disabled {
-  background-color: #e2e8f0;
-  color: var(--color-text-state-disabled);
-}
-
-/* ===================================
- radio 
- =====================================*/
-.rdo {
-  display: flex;
-  align-items: center;
-  position: relative;
-}
-
-.rdo input[type='radio'] {
-  position: absolute;
-  opacity: 0;
-  width: 0;
-  height: 0;
-}
-.rdo label {
-  position: relative;
-  padding-left: 2.4rem;
-  cursor: pointer;
-  line-height: 1.6rem;
-  user-select: none;
-}
-
-.rdo label::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 1.6rem;
-  height: 1.6rem;
-  border: 1px solid #cdd1d5;
-  border-radius: 50%;
-  background: #fff;
-}
-
-.rdo label::after {
-  content: '';
-  position: absolute;
-  left: 0.4rem;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 0.8rem;
-  height: 0.8rem;
-  border-radius: 50%;
-  background: var(--color-surface-secondary, #150f96);
-  opacity: 0;
-}
-
-.rdo input[type='radio']:checked + label::before {
-  border-color: var(--color-surface-secondary, #150f96);
-}
-
-.rdo input[type='radio']:checked + label::after {
-  opacity: 1;
-}
-
-/* focus */
-.rdo input[type='radio']:focus-visible + label::before {
-  outline: 1px dotted var(--color-surface-secondary, #474747);
-  outline-offset: 2px;
-}
-
-/* disabled */
-.rdo input[type='radio']:disabled + label {
-  cursor: not-allowed;
-  color: var(--color-text---color-text-state-disabled, #9aa5b3);
-}
-
-.rdo input[type='radio']:disabled + label::before {
-  background: var(--color-surface---color-surface-form-disabled, #e2e8f0);
-  border-color: var(--color-surface---color-surface-form-disabled, #e2e8f0);
-}
-
-.rdo input[type='radio']:disabled:checked + label::after {
-  background: var(--color-surface---color-surface-form-disabled, #9aa5b3);
-  opacity: 1;
-}
-
-/* ===================================
- input, form group
- =====================================*/
+/* =============================================================================
+form group 신청하기 폼
+ =====================================================================================*/
+/* 
+******* input *******
+*/
 input[type='text'],
 input[type='number'],
 input[type='tel'],
 input[type='email'],
 input[type='password'] {
   width: 100%;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--color-border-default, #e2e8f0);
   border-radius: 1.2rem;
   background: #fff;
   padding: 1.6rem;
   height: 5.9rem;
+  font-family: var(--font-family-base);
   font-size: var(--body-medium-pc, 1.8rem);
+  font-weight: 700;
+  line-height: 1.4;
   color: var(--color-text-body, #1f2732);
-}
-
-input.sm {
-  max-width: 12rem;
 }
 
 input[type='text']::placeholder,
@@ -263,11 +170,8 @@ input[type='number']::placeholder,
 input[type='tel']::placeholder,
 input[type='email']::placeholder,
 input[type='password']::placeholder {
-  color: #9aa5b3;
-  font-size: var(--body-medium-pc, 1.8rem);
+  color: var(--color-text-state-disabled, #9aa5b3);
   font-weight: 400;
-  font-family: var(--font-family-base);
-  line-height: 1.4;
 }
 
 input[type='text']:disabled,
@@ -275,8 +179,8 @@ input[type='number']:disabled,
 input[type='tel']:disabled,
 input[type='email']:disabled,
 input[type='password']:disabled {
-  background-color: #e2e8f0;
-  color: #9aa5b3;
+  background-color: var(--color-surface-form-disabled, #e2e8f0);
+  color: var(--color-text-state-disabled, #9aa5b3);
 }
 
 input[type='text']:focus-visible,
@@ -298,18 +202,48 @@ input[type='number'].readonly,
 input[type='tel'].readonly,
 input[type='email'].readonly,
 input[type='password'].readonly {
-  background: var(--color-surface---color-surface-form-disabled, #e2e8f0);
-  color: var(--color-text---color-text-state-disabled, #9aa5b3);
+  background: var(--color-surface-form-disabled, #e2e8f0);
+  color: var(--color-text-state-disabled, #9aa5b3);
 }
 
-.focused > input[type='text'] {
-  border: 1px solid var(--color-border-focus, #150f96);
+input[type='text'].error,
+input[type='number'].error,
+input[type='tel'].error,
+input[type='email'].error,
+input[type='password'].error {
+  border: 1px solid var(--color-border-error, #e41913);
 }
 
-.focused > input[type='text']:focus-visible {
-  outline: none;
+/* form message */
+.msg-box {
+  position: relative;
+  font-size: 1.4rem;
+  line-height: 1.4;
+  text-align: left;
+  padding-left: 2rem;
+  color: var(--color-text-body, #1f2732);
 }
 
+.msg-box::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  width: 1.6rem;
+  height: 1.6rem;
+  background: url('/assets/images/common/icon_input_error.svg') no-repeat
+    center / contain;
+}
+.msg-box.error {
+  color: var(--color-text-danger, #e41913);
+}
+
+input.sm {
+  max-width: 12rem;
+}
+
+/* form top */
 .form-top {
   display: flex;
   align-items: center;
@@ -340,42 +274,6 @@ input[type='password'].readonly {
   background-size: contain;
 }
 
-/* ========== input error ===============*/
-
-input[type='text'].error,
-input[type='number'].error,
-input[type='tel'].error,
-input[type='email'].error,
-input[type='password'].error {
-  border: 1px solid var(--color-border---color-border-error, #e41913);
-}
-
-/* form message */
-.msg-box {
-  position: relative;
-  font-size: 1.4rem;
-  line-height: 1.4;
-  text-align: left;
-  padding-left: 2rem;
-  color: #a0a0a0;
-}
-
-.msg-box::before {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 0;
-  transform: translateY(-50%);
-  width: 1.6rem;
-  height: 1.6rem;
-  background: url('/assets/images/common/icon_input_error.svg') no-repeat
-    center / contain;
-}
-
-.msg-box.error {
-  color: #de3412;
-}
-
 /* .form-input */
 .form-input {
   position: relative;
@@ -384,12 +282,6 @@ input[type='password'].error {
   align-items: center;
   gap: 0.8rem;
   font-weight: 700;
-}
-.form-email {
-  display: flex;
-  gap: 0.8rem;
-  justify-content: flex-start;
-  width: 100%;
 }
 
 .form-input.form-area,
@@ -460,112 +352,67 @@ clear 버튼 클릭 → input value 초기화
 /* =========================================================
    form.select .custom-select
 ========================================================= */
-
-.select-box select {
-  width: 100%;
-  height: 5.9rem;
-  color: var(--color-text-state-disabled, #9aa5b3);
-  border: 1px solid #e2e8f0;
-  border-radius: 1.2rem;
-  background: #fff;
-  padding: 1.6rem;
-  appearance: none;
-  -webkit-appearance: none;
-  -moz-appearance: none;
-  background-image: url('/assets/images/common/icon_select_arrow.svg');
-  background-repeat: no-repeat;
-  background-position: right 1.2rem center;
-  background-size: 2.4rem;
-}
-
-/* focus */
-.select-box select:focus-visible {
-  border-color: var(--color-border-focus, #150f96);
-  color: var(--color-text-body, #1f2732);
-}
-
-/* disabled */
-.select-box select:disabled {
-  background-color: #e6e8ea;
-  color: var(--color-text-state-disabled, #9aa5b3);
-  cursor: not-allowed;
-  pointer-events: none;
-}
-
-.select-box option:checked {
-  color: var(--color-text-body, #150f96);
-  font-weight: var(--font-weight-extrabold, 700);
-}
-
-.select-box select.is-selected {
-  color: var(--color-text-body, #1f2732);
-  font-weight: var(--font-weight-extrabold, 700);
-}
-
-/* error */
-.select-box select.error {
-  border: 1px solid #de3412;
-}
-
-select.sm {
-  width: 12rem;
-}
 /* 커스텀 셀렉트 컨테이너 */
 .custom-select {
   position: relative;
   width: 100%;
 }
 
-/* 버튼 스타일 (기본 select와 동일하게) */
+/* 지역 선택처럼 2개 이상 나란히 들어가는 경우 */
+.form-area .custom-select {
+  flex: 1;
+}
+
 .custom-select .select-label {
   width: 100%;
   height: 5.9rem;
+  padding: 1.6rem;
   text-align: left;
   color: var(--color-text-state-disabled, #9aa5b3);
   border: 1px solid #e2e8f0;
   border-radius: 1.2rem;
-  background: #fff;
-  padding: 1.6rem;
-  cursor: pointer;
+  background-color: #fff;
   background-image: url('/assets/images/common/icon_select_arrow.svg');
   background-repeat: no-repeat;
   background-position: right 1.2rem center;
   background-size: 2rem;
   font-weight: 400;
+  cursor: pointer;
 }
 
-/* ★ 핵심: 선택되었을 때의 스타일 */
 .custom-select .select-label.is-selected {
-  color: var(--color-text-body, #1f2732); /* 원하는 텍스트 색상 */
-  font-weight: var(--font-weight-extrabold, 700); /* 굵기 조절 가능 */
+  color: var(--color-text-body, #1f2732);
+  font-weight: var(--font-weight-extrabold, 700);
 }
 
-/* 옵션 목록 (기본 숨김) */
+.custom-select.active .select-label {
+  border-color: var(--color-border-focus, #150f96);
+}
+
 .custom-select .select-options {
   display: none;
   position: absolute;
   top: 6.5rem;
   left: 0;
+  z-index: 10;
   width: 100%;
+  padding: 0.8rem 0;
+  list-style: none;
   background: #fff;
   border: 1px solid #e2e8f0;
   border-radius: 1.2rem;
-  z-index: 10;
-  padding: 0.8rem 0;
-  list-style: none;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
 }
 
-/* 활성화 상태 */
 .custom-select.active .select-options {
   display: block;
 }
 
 .custom-select .select-options li {
   padding: 1.2rem 1.6rem;
-  cursor: pointer;
   font-size: 1.6rem;
   font-weight: 400;
+  cursor: pointer;
 }
 
 .custom-select .select-options li:hover {
@@ -573,33 +420,30 @@ select.sm {
   color: #150f96;
 }
 
-/* sm 사이즈 대응 */
-.custom-select.sm {
-  flex: 1;
-}
-
-/* error 상태 */
 .custom-select.error .select-label {
-  border-color: var(--color-border---color-border-error, #de3412);
+  border-color: var(--color-border-error, #e41913);
 }
 
 @media screen and (max-width: 767px) {
   .custom-select .select-label {
-    font-size: var(--body-medium-mo, 1.6rem);
     height: 5.6rem;
-  }
-  .custom-select .select-label.is-selected {
     font-size: var(--body-medium-mo, 1.6rem);
   }
 }
 
 /* =========================================================
-   사각형 체크박스 .square
+   사각형 체크박스 
 ========================================================= */
 /* group-check */
+.group-check {
+  position: relative;
+}
+
 .group-check input[type='radio'] {
   position: absolute;
   opacity: 0;
+  width: 1px;
+  height: 1px;
 }
 
 .group-check label {
@@ -608,105 +452,71 @@ select.sm {
   justify-content: center;
   height: 3.6rem;
   padding: 0 1.6rem;
-
   border: 1px solid #e2e8f0;
   border-radius: 2rem;
-
   background: #fff;
   color: #1e2124;
-
-  font-size: 1.4rem;
-
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.group-check label:hover {
-  background: #f4f5f6;
-}
-
-.group-check input:checked + label {
-  background: #256ef4;
-  border-color: #256ef4;
-  color: #fff;
-}
-
-.group-check input:focus-visible + label {
-  outline: 1px dotted #150f96;
-  border-radius: 1.22rem;
-}
-
-/* 사각형 체크박스 */
-.group-check.square input[type='radio'] {
-  position: absolute;
-  opacity: 0;
-  width: 0;
-}
-
-.group-check.square {
-  flex: 1;
-}
-
-.group-check.square label {
-  font-size: var(--body-medium-pc, 1.8rem);
-  font-weight: 400;
-  color: var(--color-text-body, #1f2732);
   cursor: pointer;
   transition:
     border-color 0.2s,
-    color 0.2s;
+    background-color 0.2s,
+    color 0.2s,
+    box-shadow 0.2s;
+}
+
+.group-check label:hover {
+  background-color: #f4f5f6;
+}
+
+.group-check {
+  flex: 1;
+}
+
+.group-check label {
   display: flex;
   justify-content: space-between;
   width: 100%;
   height: 5.9rem;
   border-radius: 1.2rem;
+  color: var(--color-text-body, #1f2732);
+  font-size: var(--body-medium-pc, 1.8rem);
+  font-weight: 400;
 }
 
-.group-check.square label::after {
+.group-check label::after {
   content: '';
-  display: inline-block;
-  background: url('/assets/images/common/icon_radio_check_defalute.svg')
-    no-repeat center / cover;
   width: 2.4rem;
   height: 2.4rem;
-  transition: border-color 0.2s;
+  background: url('/assets/images/common/icon_radio_check_defalute.svg')
+    no-repeat center / cover;
+}
+
+.group-check.error label {
+  border-color: var(--color-border-error, #e41913);
 }
 
 /* checked */
-.group-check.square input[type='radio']:checked + label {
-  border: 1px solid #150f96;
-  color: var(--color-text-state-selected, #150f96);
-  font-weight: var(--font-weight-extrabold);
+.group-check input[type='radio']:checked + label {
+  border-color: var(--color-border-focus, #150f96);
   background-color: #f0f5ff;
-  box-shadow: 0 3px 3px 0
-    var(--color-shadow---color-shadow-selected, rgba(21, 15, 150, 0.2));
-}
-.group-check.square input[type='radio']:checked + label::after {
-  background: url('/assets/images/common/icon_radio_check_checked.svg')
-    no-repeat center / cover;
-}
-
-/* error 상태 */
-.group-check.square.error label {
-  border-color: var(--color-border---color-border-error, #e41913);
-}
-
-/* checked 상태가 error보다 우선 */
-.group-check.square.error input[type='radio']:checked + label {
-  border-color: #150f96;
   color: var(--color-text-state-selected, #150f96);
-  background-color: #f0f5ff;
-  box-shadow: 0 3px 3px 0
-    var(--color-shadow---color-shadow-selected, rgba(21, 15, 150, 0.2));
+  font-weight: var(--font-weight-extrabold, 700);
+  box-shadow: 0 3px 3px 0 var(--color-shadow-selected, rgba(21, 15, 150, 0.2));
 }
 
-/* 
-모바일 ~ 767px 
-*/
+.group-check input[type='radio']:checked + label::after {
+  background-image: url('/assets/images/common/icon_radio_check_checked.svg');
+}
+
+.group-check input[type='radio']:focus-visible + label {
+  outline: 1px dotted var(--color-border-focus, #150f96);
+  outline-offset: 2px;
+}
+
 @media screen and (max-width: 767px) {
-  .group-check.square label {
-    font-size: var(--body-medium-mo, 1.6rem);
+  .group-check label {
     height: 5.6rem;
+    font-size: var(--body-medium-mo, 1.6rem);
   }
 }
 
@@ -718,7 +528,7 @@ Modal
 성향 테스트 모달창 ==>.modal--compact : 추가 타입 / body가 58.6rem보다 작아도 되는 타입 / 모바일에서는 동일하게 풀 모달 
 
 
-텍스트 + 버튼 모달 => modal--sm
+개인정보처리방침_모달 => modal--sm (단순 텍스트 + 버튼 레이아웃 형태)
 ========================================================= */
 
 /* 바닥 페이지 스크롤 막기 */
@@ -734,11 +544,9 @@ body.modal-open {
   -webkit-overflow-scrolling: touch;
 }
 
-/* 바디 내부 높이 제한 */
 .modal--default .modal-body,
 .modal--full .modal-body,
 .modal--full-scroll .modal-body {
-  /* height: 100%; 0507 */
   height: auto;
 }
 
@@ -1872,7 +1680,32 @@ Modal 약관 동의, 성향 테스트 결과, 성향 테스트 content 관련 �
   }
 }
 
-/*  */
+/* 0513 */
+@media screen and (min-width: 768px) and (max-width: 1199px) {
+  .modal--full .modal-wrap {
+    width: 100%;
+    max-width: none;
+    min-height: 100dvh;
+    height: auto;
+    margin: 0;
+    padding: 2.5rem;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .modal--full .modal-dialog {
+    width: 100%;
+    max-width: 60rem;
+    height: auto;
+  }
+
+  .modal--full .modal-content {
+    height: auto;
+    max-height: calc(100dvh - 5rem);
+  }
+}
 
 /* =========================================================
 Accordion
@@ -1880,30 +1713,30 @@ Accordion
 .cust-accordion {
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: center;
   gap: 1.2rem;
 }
+
 .cust-accordion .accordion-item {
   max-width: 122rem;
   width: 100%;
   padding: 4.2rem 4rem;
   background: #fff;
   border-radius: 4rem;
-  transition: all 0.3s ease;
+  transition: height 0.3s ease;
 }
 .cust-accordion .accordion-item.open .accordion-collapse {
   max-height: 500px;
 }
 
 /* 질문 영역 */
-.cust-accordion .accordion-item .accordion-header {
+.cust-accordion .accordion-header {
   background: #fff;
   padding: 0;
   margin: 0;
 }
 
-.cust-accordion .accordion-item .accordion-header .accordion-button {
+.cust-accordion .accordion-button {
   font-family: var(--font-family-point);
   font-size: var(--font-size-h4-pc, 2.6rem);
   color: #000;
@@ -1915,37 +1748,37 @@ Accordion
   padding: 0;
   margin: 0;
 }
-
-.cust-accordion
-  .accordion-item
-  .accordion-header
-  .accordion-button
-  .question-txt,
-.cust-accordion .accordion-item .accordion-header .accordion-button .question {
+/* 텍스트 위아래 맞추기 */
+.cust-accordion .question-txt,
+.cust-accordion .question {
   text-box-edge: cap alphabetic;
   text-box-trim: trim-both;
 }
-.cust-accordion .accordion-item .accordion-header .accordion-button .question {
-  margin-right: 1.2rem;
-}
-
-/* 질문 열렸을때랑, hover */
-.cust-accordion .accordion-item.open .accordion-header .accordion-button,
-.cust-accordion .accordion-item .accordion-header:hover .accordion-button {
-  color: #150f96;
-}
 
 /* 포커스 */
-.cust-accordion
-  .accordion-item
-  .accordion-header
-  .accordion-button:focus-visible {
+.cust-accordion .accordion-button:focus-visible {
   outline: 1px dotted #474747;
   border-radius: 0.1rem;
 }
 
+/* 질문 열렸을때랑, hover */
+.cust-accordion .accordion-item.open .accordion-button,
+.cust-accordion .accordion-header:hover .accordion-button {
+  color: #150f96;
+}
+
+.cust-accordion .question {
+  margin-right: 1.2rem;
+}
+
 /* 답변 */
-.cust-accordion .accordion-item .accordion-collapse .accordion-body {
+.cust-accordion .accordion-collapse {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+
+.cust-accordion .accordion-collapse .accordion-body {
   padding-top: 2rem;
   font-size: 2rem;
   line-height: 1.5;
@@ -1953,41 +1786,23 @@ Accordion
   letter-spacing: -0.4px;
 }
 
-.cust-accordion .accordion-item .accordion-collapse {
-  max-height: 0;
-  overflow: hidden;
-  transition: max-height 0.3s ease;
+/* 아코디언 버튼 */
+.cust-accordion .accordion-button::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: 3.2rem;
+  height: 3.2rem;
+  transform: translateY(-50%);
+  background: url('/assets/images/common/icon_plus--navy.svg') no-repeat
+    center / contain;
+
+  transition: transform 0.3s ease;
 }
 
-/* 아코디언 버튼 */
-.cust-accordion .accordion-item .accordion-header .accordion-button::after {
-  content: '';
-  position: absolute;
-  background-image: url('/assets/images/common/icon_plus--navy.svg');
-  background-repeat: no-repeat;
-  background-size: contain;
-  width: 3.2rem;
-  height: 3.2rem;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
-}
-/* 아코디언 버튼--열렸을때 */
-.cust-accordion
-  .accordion-item.open
-  .accordion-header
-  .accordion-button::after {
-  content: '';
-  position: absolute;
-  background-image: url('/assets/images/common/icon_close--navy.svg');
-  background-repeat: no-repeat;
-  background-size: contain;
-  width: 3.2rem;
-  height: 3.2rem;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%), rotate(45deg);
-  transition: transform 0.3s cubic-bezier(0.02, 0.815, 0.555, 1.005);
+.cust-accordion .accordion-item.open .accordion-button::after {
+  transform: translateY(-50%) rotate(45deg);
 }
 
 /* 
@@ -2004,46 +1819,33 @@ Accordion
     border-radius: 2.4rem;
   }
 
-  .cust-accordion .accordion-item .accordion-header .accordion-button {
+  .cust-accordion .accordion-button {
     font-size: var(--font-size-h4-mo, 1.8rem);
     padding-right: 4rem;
     align-items: flex-start;
   }
-  .cust-accordion
-    .accordion-item
-    .accordion-header
-    .accordion-button
-    .question {
+  .cust-accordion .accordion-button .question {
     margin-right: 0.8rem;
   }
 
-  .cust-accordion
-    .accordion-item
-    .accordion-header
-    .accordion-button
-    .question-txt,
-  .cust-accordion
-    .accordion-item
-    .accordion-header
-    .accordion-button
-    .question {
+  .cust-accordion .question-txt,
+  .cust-accordion .question {
     text-box-trim: none;
   }
 
-  .cust-accordion .accordion-item .accordion-collapse .accordion-body {
+  .cust-accordion .accordion-collapse .accordion-body {
     padding-top: 1.2rem;
     font-size: 1.7rem;
   }
 
-  .cust-accordion .accordion-item .accordion-header .accordion-button::after,
-  .cust-accordion
-    .accordion-item.open
-    .accordion-header
-    .accordion-button::after {
+  .cust-accordion .accordion-button::after {
     width: 2rem;
     height: 2rem;
     top: 0;
     transform: translateY(0);
+  }
+  .cust-accordion .accordion-item.open .accordion-button::after {
+    transform: translateY(0) rotate(45deg);
   }
 }
 
@@ -2073,203 +1875,5 @@ Accordion
     .accordion-button::after {
     width: 2.8rem;
     height: 2.8rem;
-  }
-}
-
-/* =========================================================
-tab
-========================================================= */
-.cust-tab {
-  display: block;
-}
-.tab-panel[hidden],
-.subtab-panel[hidden] {
-  display: none !important;
-}
-/* .tab-panel {
-  display: none;
-}
-.subtab-panel {
-  display: none;
-}
-.is-active {
-  display: block;
-} */
-
-/* 메인탭 */
-.tab__main {
-  margin-bottom: 2rem;
-}
-
-.tab-nav {
-  display: flex;
-  flex-wrap: wrap;
-}
-
-.tab-nav li {
-  display: flex;
-  align-items: flex-start;
-  justify-content: flex-start;
-}
-
-.tab__main .tab-btn {
-  min-width: 15rem;
-  height: 4.4rem;
-  border: 1px solid #212122;
-  background-color: #212122;
-  /* border-radius: 0.5rem 0.5rem 0 0; */
-  color: #fff;
-  padding: 0.8rem 1.5rem;
-  font-size: 1.5rem;
-  font-weight: 700;
-}
-.tab__main .tab-btn:hover {
-  background: #383838;
-}
-.tab__main li.is-active .tab-btn {
-  background-color: #fff;
-  border-color: #fff 1px solid;
-  color: #212122;
-}
-
-/* 탭2 */
-.tab-nav.pill {
-  margin-bottom: 2rem;
-}
-
-.tab-pill {
-  height: 3.8rem;
-  padding: 0 1.6rem;
-  border: 1px solid #cdd1d5;
-  border-radius: 999px;
-  background-color: #fff;
-  color: #1e2124;
-  font-size: 1.4rem;
-}
-
-.tab-nav.pill li.is-active .tab-pill {
-  background-color: #212122;
-  border-color: #212122;
-  color: #fff;
-}
-
-.tab-pill:hover {
-  background: #f4f5f6;
-}
-
-@media screen and (max-width: 767px) {
-  .tab__main .tab-btn {
-    min-width: auto;
-    height: 4rem;
-    padding: 0 1.4rem;
-    font-size: 1.4rem;
-  }
-
-  .tab-pill {
-    height: 3.4rem;
-    padding: 0 1.2rem;
-    font-size: 1.3rem;
-  }
-
-  .layout-card {
-    padding: 1.6rem;
-  }
-
-  .card-tit {
-    font-size: 1.6rem;
-  }
-
-  .card-txt {
-    font-size: 1.4rem;
-  }
-}
-/* prettier-ignore */
-.test { padding: 1rem 2rem 3rem 4rem; margin: 0 auto; }
-
-/* =========================================================
-   modal, popup
-========================================================= */
-
-@media (min-width: 768px) {
-  .modal__panel {
-    padding: 24px;
-  }
-}
-
-/* tab page components.css */
-.tabs__list {
-  display: flex;
-  gap: 8px;
-  overflow-x: auto;
-}
-
-.tabs__btn {
-  white-space: nowrap;
-  padding: 10px 12px;
-  border: 1px solid #ddd;
-  border-radius: 999px;
-}
-
-.tabs__btn.is-active {
-  border-color: #000;
-}
-
-.tabs__panel {
-  display: none;
-  padding-top: 16px;
-}
-
-.tabs__panel.is-active {
-  display: block;
-}
-
-/* list page components.css */
-.filterbar {
-  display: grid;
-  gap: 12px;
-}
-
-@media (min-width: 768px) {
-  .filterbar {
-    grid-template-columns: 1fr auto;
-    align-items: end;
-  }
-}
-
-.list {
-  display: grid;
-  gap: 12px;
-}
-
-.list-item {
-  border: 1px solid #eee;
-  border-radius: var(--radius);
-  padding: 14px;
-}
-
-/* 0513 */
-@media screen and (min-width: 768px) and (max-width: 1199px) {
-  .modal--full .modal-wrap {
-    width: 100%;
-    max-width: none;
-    min-height: 100dvh;
-    height: auto;
-    margin: 0;
-    padding: 2.5rem;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .modal--full .modal-dialog {
-    width: 100%;
-    max-width: 60rem;
-    height: auto;
-  }
-
-  .modal--full .modal-content {
-    height: auto;
-    max-height: calc(100dvh - 5rem);
   }
 }

@@ -15,9 +15,12 @@
 
   /* surface */
   --color-surface-card-white: #e3ecff;
+  --color-surface-form-disabled: #e2e8f0;
 
   /* border */
   --color-border-focus: #150f96;
+  --color-border-default: #e2e8f0;
+  --color-border-error: #e41913;
 
   /* Text Colors*/
   --color-text-white: #ffffff;
@@ -32,6 +35,18 @@
   --color-text-success: #00a155;
   --color-text-danger: #e41913;
   --color-icon-point: #ff0198;
+
+  /* Button Colors */
+  --color-btn-primary: #150f96;
+  --color-btn-primary-hover: #100b7e;
+  --color-btn-primary-active: #0a0755;
+
+  --color-btn-secondary: #fff;
+  --color-btn-secondary-border: #64748e;
+  --color-btn-secondary-hover: #f8fafc;
+  --color-btn-secondary-active: #f1f5f9;
+
+  --color-btn-: #e2e8f0;
 
   /* font */
   --font-family-base:
