@@ -815,7 +815,6 @@ body.modal-open {
   line-height: 1.5;
   letter-spacing: -0.03em;
   color: #1f2937;
-  word-break: break-all;
 }
 
 .modal--sm .modal-footer {
@@ -1103,7 +1102,6 @@ Modal 약관 동의, 성향 테스트 결과, 성향 테스트 content 관련 �
   font-size: var(--body-small-pc, 1.6rem);
   line-height: 1.5;
   cursor: pointer;
-  word-break: keep-all;
   color: var(--color-text-body, #1f2732);
 }
 
@@ -1198,7 +1196,6 @@ Modal 약관 동의, 성향 테스트 결과, 성향 테스트 content 관련 �
   border: 1px solid #e2e8f0;
   vertical-align: middle;
   line-height: 1.5;
-  word-break: keep-all;
 }
 
 .terms-table th {
@@ -1215,7 +1212,6 @@ Modal 약관 동의, 성향 테스트 결과, 성향 테스트 content 관련 �
 
 .terms-text {
   margin: 0;
-  word-break: keep-all;
 }
 
 .apply-btn {
@@ -1366,7 +1362,6 @@ Modal 약관 동의, 성향 테스트 결과, 성향 테스트 content 관련 �
   font-weight: 400;
   pointer-events: none;
   white-space: normal;
-  word-break: break-all;
   text-align: left;
 }
 .icon-check {

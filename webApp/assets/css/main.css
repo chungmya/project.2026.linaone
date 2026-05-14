@@ -720,7 +720,6 @@
 .section--income__area {
   border-radius: 8rem;
   width: 100%;
-  margin: 0 auto;
   overflow: hidden;
   position: relative;
 }
@@ -1133,8 +1132,8 @@
   }
 
   .section-inner {
-    padding-top: 8rem;
-    margin: 0 1.2rem;
+    padding: 8rem 1.2rem 0 1.2rem;
+    max-width: 50rem;
   }
   .section-inner .foot-note {
     margin-top: 1.6rem;
@@ -1206,8 +1205,7 @@
 
   /* ========= 데코 이미지 ========= */
   .income-deco-inner {
-    max-width: 41.4rem;
-    min-width: 34.4rem;
+    max-width: 52rem;
     width: 100%;
     height: 53rem;
   }
@@ -1227,7 +1225,7 @@
     width: 22rem;
     height: 22rem;
     bottom: -14rem;
-    right: -23vw;
+    right: -17%;
   }
 
   /* 막대 하단 검은 실선 */
@@ -1289,7 +1287,6 @@
   font-size: var(--body-medium-pc, 1.8rem);
   line-height: 1.5;
   color: var(--color-text-body, #1f2732);
-  word-break: keep-all;
 }
 
 .benefit-card__media {
