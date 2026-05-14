@@ -539,36 +539,12 @@ body.modal-open {
   height: 100%;
   -webkit-overflow-scrolling: none;
 }
-.modal--full .modal-body {
-  touch-action: pan-y;
-  -webkit-overflow-scrolling: touch;
-}
-
-.modal--default .modal-body,
-.modal--full .modal-body,
-.modal--full-scroll .modal-body {
-  height: auto;
-}
-
-/* 바디 내부 높이 제한 없음 */
-.modal--compact .modal-body,
-.modal--default .modal-body {
-  min-height: 0;
-}
-
-/* ====== 공통 ======= */
+/* =========== 공통 =========== */
 .modal {
   display: none;
   position: fixed;
   inset: 0;
   z-index: 9999;
-}
-
-/* 모달 타이틀 포커스 검은 실선 삭제 */
-.modal .modal-title[tabindex='-1']:focus,
-.modal .modal-title[tabindex='-1']:focus-visible {
-  outline: none;
-  box-shadow: none;
 }
 
 .modal.is-open {
@@ -592,36 +568,43 @@ body.modal-open {
 
 .modal-content {
   position: relative;
-  background: #fff;
-  overflow: hidden;
-  border-radius: 2.4rem;
   display: flex;
   flex-direction: column;
   max-height: 100%;
+  overflow: hidden;
+  background: #fff;
+  border-radius: 2.4rem;
 }
 
-/* .modal--compact .modal-content,
-.modal--default .modal-content,
-.modal--sm .modal-content {
-  position: relative;
-} */
+/* 모달 타이틀 포커스 검은 실선 삭제 */
+.modal .modal-title[tabindex='-1']:focus,
+.modal .modal-title[tabindex='-1']:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
 
-/* ---- 모달헤더 ---- */
+/* ---- modal header ---- */
 .modal-header {
   flex: 0 0 auto;
   padding: 2.65rem 2.4rem 2.65rem 3.2rem;
 }
 .modal-header .modal-title {
   font-family: var(--font-family-point);
-  font-size: var(--font-size-h5-pc);
+  font-size: var(--font-size-h4-pc, 2.6rem);
 }
 
-/* ---- 모달바디 ---- */
+/* ---- modal footer ---- */
+.modal-footer {
+  flex: 0 0 auto;
+  padding: 3.2rem 3.2rem 4rem 3.2rem;
+}
+
+/* ---- modal body ---- */
 .modal-body {
   flex: 1 1 auto;
   min-height: 0;
   width: 100%;
-  font-size: var(--body-medium-pc);
+  font-size: var(--body-medium-pc, 1.8rem);
   color: var(--color-text-bolder, #131416);
 }
 .modal-body .modal-body-wrap {
@@ -629,19 +612,24 @@ body.modal-open {
   height: 100%;
   padding: 0 3.2rem;
 }
+
+.modal--full .modal-body {
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
+}
+
 .modal .modal-close,
 .modal-full .modal-close {
   position: absolute;
   width: 3.2rem;
   height: 3.2rem;
+  right: 2.4rem;
+  top: 2.65rem;
   padding: 0;
   background: transparent;
   border: none;
   cursor: pointer;
-  right: 2.4rem;
-  top: 2.65rem;
 }
-
 .modal-close::after {
   content: '';
   position: absolute;
@@ -653,16 +641,6 @@ body.modal-open {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-}
-.modal--default .modal-close {
-  top: 1.45rem;
-  right: 2.4rem;
-}
-
-/* ---- 모달푸터 ---- */
-.modal-footer {
-  flex: 0 0 auto;
-  padding: 3.2rem 3.2rem 4rem 3.2rem;
 }
 
 /* ---.modal--default--- */
@@ -686,40 +664,39 @@ body.modal-open {
   overflow: hidden;
 }
 
-/* ---.modal--full--- */
-.modal--full .modal-wrap {
+.modal--default .modal-close {
+  top: 1.45rem;
+  right: 2.4rem;
+}
+
+/* ---.modal--full / .modal--full-scroll --- */
+.modal--full .modal-wrap,
+.modal--full-scroll .modal-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 2.5rem 0;
+  margin: 0;
+}
+
+.modal--full .modal-dialog,
+.modal--full-scroll .modal-dialog {
   width: 100%;
   max-width: 60rem;
   height: calc(100dvh - 5rem);
-  margin: 2% auto;
-
-  /* 0513 */
-  /* position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%); */
 }
-.modal--full .modal-header {
+
+.modal--full .modal-header,
+.modal--full-scroll .modal-header,
+.modal--compact .modal-header {
   height: 8.8rem;
 }
+
+/* 평소에는 스크롤 없음 넘치면 스크롤 */
 .modal--full .modal-body {
   overflow: hidden;
-}
-
-/* --- .modal--full-scroll --- */
-.modal--full-scroll .modal-wrap {
-  width: 100%;
-  max-width: 60rem;
-  height: calc(100dvh - 5rem);
-  margin: 2.5rem auto;
-}
-
-.modal--full-scroll .modal-content {
-  height: auto;
-}
-
-.modal--full-scroll .modal-header {
-  height: 8.8rem;
 }
 
 .modal--full-scroll .modal-body {
@@ -730,20 +707,17 @@ body.modal-open {
 
 /*--- .modal--compact ---*/
 .modal--compact .modal-wrap {
-  position: relative;
-  max-width: 60rem;
-  width: 100%;
-  height: 100%;
-  z-index: 1;
-  margin: 0 auto;
-
   display: flex;
   align-items: center;
   justify-content: center;
+  height: 100%;
+  margin: 0 auto;
 }
 
 .modal--compact .modal-dialog {
   height: auto;
+  width: 100%;
+  max-width: 60rem;
 }
 .modal--compact .modal-header {
   height: 8.8rem;
@@ -764,21 +738,18 @@ body.modal-open {
 }
 
 .modal--sm .modal-wrap {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  height: 100%;
-  padding: 2rem;
-
   display: flex;
   align-items: center;
   justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 2rem;
   margin: 0;
 }
 
 .modal--sm .modal-dialog {
-  width: 48rem;
-  max-width: 100%;
+  max-width: 48rem;
+  width: 100%;
   height: auto;
 }
 
@@ -796,8 +767,6 @@ body.modal-open {
 
 .modal--sm .modal-body {
   flex: 0 0 auto;
-  font-size: 1.8rem;
-  color: #1f2937;
 }
 
 .modal--sm .modal-body .modal-body-wrap {
@@ -805,16 +774,11 @@ body.modal-open {
   padding: 0;
 }
 
-.modal--sm .modlal-content {
-  margin: 0;
-}
-
 .modal--sm .modal-text {
   margin: 0;
-  font-size: 1.8rem;
   line-height: 1.5;
   letter-spacing: -0.03em;
-  color: #1f2937;
+  color: var(--color-text-body, #1f2937);
 }
 
 .modal--sm .modal-footer {
@@ -829,8 +793,12 @@ body.modal-open {
 .modal--sm .modal-close {
   top: 2rem;
   right: 1.6rem;
-  width: 3.2rem;
-  height: 3.2rem;
+}
+
+/* 이벤트 팝업 */
+.event-modal-content {
+  border-radius: 1.2rem;
+  overflow: hidden;
 }
 
 /*---- 반응형 ----*/
@@ -839,27 +807,29 @@ body.modal-open {
     border-radius: 1.6rem;
   }
 
-  /* 풀 모달 */
-  .modal--full .modal-wrap,
-  .modal--full-scroll .modal-wrap,
-  .modal--compact .modal-wrap {
-    width: 100%;
-    max-width: 100%;
-    height: 100dvh;
-    margin: 0;
-  }
-
   .modal--default .modal-wrap {
     margin: 0;
     padding: 0 4%;
   }
 
-  .modal--full .modal-content,
-  .modal--full-scroll .modal-content,
-  .modal--compact .modal-content {
+  .modal--full .modal-dialog,
+  .modal--full-scroll .modal-dialog,
+  .modal--compact .modal-dialog {
     height: 100dvh;
-    border-radius: 0;
+    max-width: none;
   }
+
+  /* 모달헤더 */
+  .modal-header {
+    padding: 2rem 2rem 1.6rem 2rem;
+  }
+  .modal-header .modal-title {
+    font-size: var(--font-size-h4-mo, 1.8rem);
+  }
+  .modal-body {
+    font-size: var(--body-medium-mo, 1.6rem);
+  }
+
   .modal--full .modal-header,
   .modal--full-scroll .modal-header,
   .modal--compact .modal-header {
@@ -869,9 +839,11 @@ body.modal-open {
     height: 4.8rem;
   }
 
-  /* 평소에는 스크롤 없음 넘치면 스크롤 */
-  .modal--full .modal-body {
-    overflow: hidden;
+  .modal--full .modal-content,
+  .modal--full-scroll .modal-content,
+  .modal--compact .modal-content {
+    height: 100dvh;
+    border-radius: 0;
   }
 
   .modal--full-scroll .modal-body,
@@ -891,24 +863,6 @@ body.modal-open {
   }
   .modal--compact .modal-content {
     margin: 0;
-  }
-  .modal__panel {
-    padding: 24px;
-  }
-  .modal-wrap {
-    max-width: 720px;
-    margin: 10vh auto 0;
-  }
-
-  /* 모달헤더 */
-  .modal-header {
-    padding: 2rem 2rem 1.6rem 2rem;
-  }
-  .modal-header {
-    height: 4.8rem;
-  }
-  .modal-header .modal-title {
-    font-size: var(--font-size-h4-mo, 1.8rem);
   }
 
   /* 닫기 버튼 */
@@ -938,19 +892,9 @@ body.modal-open {
     padding: 1.2rem;
   }
 
-  /* ..modal--compact */
-  .modal--compact .modal-wrap {
-    display: block;
-  }
-
   /*--- .modal--sm : 개인정보처리방침 게이트 팝업 ---*/
   .modal--sm .modal-wrap {
     padding: 2rem;
-  }
-
-  .modal--sm .modal-dialog {
-    width: 33.6rem;
-    max-width: 100%;
   }
 
   .modal--sm .modal-content {
@@ -958,7 +902,6 @@ body.modal-open {
   }
 
   .modal--sm .modal-text {
-    font-size: 1.6rem;
     line-height: 1.55;
     padding: 0 0.4rem;
   }
@@ -966,26 +909,23 @@ body.modal-open {
   .modal--sm .modal-footer {
     margin-top: 1.2rem;
   }
-
-  .modal--sm .btn-single {
-    height: 5.6rem;
-  }
-
   .modal--sm .modal-close {
-    top: 0.8rem;
+    width: 2.4rem;
+    height: 2.4rem;
+    top: 1.2rem;
   }
 }
 
 @media screen and (min-width: 768px) and (max-width: 1199px) {
-  /* ---.modal--full--- */
-  .modal--full .modal-wrap {
+  .modal--full .modal-dialog {
+    width: 100%;
+    max-width: 60rem;
     height: auto;
-    /* margin: 0 auto; */
+  }
 
-    /* position: absolute;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%); */
+  .modal--full .modal-content {
+    height: auto;
+    max-height: calc(100dvh - 5rem);
   }
 }
 
@@ -1003,7 +943,7 @@ body.modal-open {
   }
 
   .modal--default .modal-body {
-    min-height: 0;
+    /* min-height: 0; */
     overflow-y: auto;
     overflow-x: hidden;
     -webkit-overflow-scrolling: touch;
@@ -1013,7 +953,6 @@ body.modal-open {
 Modal 약관 동의, 성향 테스트 결과, 성향 테스트 content 관련 스타일
 ========================================================= */
 /* ---- 약관 동의 ---- */
-
 .terms-wrap {
   width: 100%;
   margin-top: 4rem;
@@ -1054,7 +993,7 @@ Modal 약관 동의, 성향 테스트 결과, 성향 테스트 content 관련 �
   top: 50%;
   width: 2.8rem;
   height: 2.8rem;
-  background-image: url('/assets/images/common/icon_chk-all_defalut.svg');
+  background-image: url('/assets/images/common/icon_chk-all_default.svg');
   background-repeat: no-repeat;
   background-position: 0% 50%;
   background-size: contain;
@@ -1088,12 +1027,6 @@ Modal 약관 동의, 성향 테스트 결과, 성향 테스트 content 관련 �
   flex: 1;
 }
 
-.chk input {
-  position: absolute;
-  opacity: 0;
-  pointer-events: none;
-}
-
 .chk label {
   position: relative;
   display: inline-flex;
@@ -1112,7 +1045,7 @@ Modal 약관 동의, 성향 테스트 결과, 성향 테스트 content 관련 �
   top: 0;
   width: 2.4rem;
   height: 2.4rem;
-  background-image: url('/assets/images/common/icon_chk_defalut.svg');
+  background-image: url('/assets/images/common/icon_chk_default.svg');
   background-repeat: no-repeat;
   background-position: 0% 0%;
   background-size: contain;
@@ -1160,12 +1093,12 @@ Modal 약관 동의, 성향 테스트 결과, 성향 테스트 content 관련 �
   color: #45556c;
 }
 .terms-accordion-body:focus {
-  outline: 1px dotted #474747;
-  outline-offset: 1px;
+  outline: none;
 }
 
-.terms-accordion-body:focus:not(:focus-visible) {
+.terms-accordion-body:focus-visible {
   outline: 1px dotted #474747;
+  outline-offset: 1px;
 }
 
 .terms-table {
@@ -1274,23 +1207,11 @@ Modal 약관 동의, 성향 테스트 결과, 성향 테스트 content 관련 �
   width: 100%;
   display: inline-block;
   overflow: hidden;
-  background-size: 12.5% 100%;
 }
 /* 완료되었거나 현재 단계인 경우 색상 채우기 */
 .test-progress__step.is-complete,
 .test-progress__step.is-current {
   background-color: #150f96; /* 진행 중인 색상 */
-}
-.test-progress__value {
-  position: absolute;
-  top: 0;
-  left: 0;
-  height: 0.4rem;
-  border-radius: 999px;
-  background-color: var(--color-surface-secondary, #150f96);
-  min-width: 3.2rem;
-  max-width: 100%;
-  transition: width 0.4s ease;
 }
 
 .test-progress__count {
@@ -1401,7 +1322,6 @@ Modal 약관 동의, 성향 테스트 결과, 성향 테스트 content 관련 �
   position: relative;
   width: 100%;
   min-height: 100%;
-  height: auto;
 
   background-image: linear-gradient(
     180deg,
@@ -1519,12 +1439,6 @@ Modal 약관 동의, 성향 테스트 결과, 성향 테스트 content 관련 �
   margin-top: 0.8rem;
 }
 
-/* 이벤트 팝업 */
-.event-modlal-content {
-  border-radius: 1.2rem;
-  overflow: hidden;
-}
-
 /* 
 모바일 ~ 767px 
 */
@@ -1561,15 +1475,6 @@ Modal 약관 동의, 성향 테스트 결과, 성향 테스트 content 관련 �
     height: 2rem;
     top: 0.2rem;
   }
-  .terms-toggle {
-    width: 2rem;
-    height: 2rem;
-  }
-
-  .terms-toggle .icon-arrow {
-    width: 2rem;
-    height: 2rem;
-  }
 
   .terms-accordion-body {
     font-size: 1.3rem;
@@ -1586,10 +1491,6 @@ Modal 약관 동의, 성향 테스트 결과, 성향 테스트 content 관련 �
   .terms-table th,
   .terms-table td {
     padding: 1rem;
-  }
-
-  .terms-table th {
-    width: 9.6rem;
   }
 
   .terms-table strong {
@@ -1667,38 +1568,6 @@ Modal 약관 동의, 성향 테스트 결과, 성향 테스트 content 관련 �
   .test-result__desc {
     font-size: 1.6rem;
     padding: 0;
-  }
-
-  /* 이벤트 팝업 */
-  .event-modlal-content {
-    border-radius: 1rem;
-  }
-}
-
-/* 0513 */
-@media screen and (min-width: 768px) and (max-width: 1199px) {
-  .modal--full .modal-wrap {
-    width: 100%;
-    max-width: none;
-    min-height: 100dvh;
-    height: auto;
-    margin: 0;
-    padding: 2.5rem;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .modal--full .modal-dialog {
-    width: 100%;
-    max-width: 60rem;
-    height: auto;
-  }
-
-  .modal--full .modal-content {
-    height: auto;
-    max-height: calc(100dvh - 5rem);
   }
 }
 
