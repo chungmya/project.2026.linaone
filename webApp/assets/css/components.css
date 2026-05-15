@@ -414,7 +414,11 @@ clear 버튼 클릭 → input value 초기화
   font-weight: 400;
   cursor: pointer;
 }
-
+.custom-select .select-options li:focus-visible {
+  outline: 1px dotted #150f96;
+  outline-offset: -0.5rem;
+  border-radius: 0.1rem;
+}
 .custom-select .select-options li:hover {
   background-color: #f8fafc;
   color: #150f96;
@@ -1008,7 +1012,7 @@ Modal 약관 동의, 성향 테스트 결과, 성향 테스트 content 관련 �
 }
 
 .chk input[type='checkbox']:focus-visible + label {
-  outline: 1px solid #474747;
+  outline: 1px dotted #150f96;
   outline-offset: 1px;
   border-radius: 0.1rem;
 }
@@ -1036,6 +1040,11 @@ Modal 약관 동의, 성향 테스트 결과, 성향 테스트 content 관련 �
   line-height: 1.5;
   cursor: pointer;
   color: var(--color-text-body, #1f2732);
+}
+.chk label:focus-visible {
+  outline: 1px dotted #150f96;
+  outline-offset: 1px;
+  border-radius: 0.1rem;
 }
 
 .chk label::before {
