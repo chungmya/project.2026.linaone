@@ -19,11 +19,6 @@
   #wrap {
     max-width: 100%;
   }
-
-  #main {
-    min-height: calc(100vh - 12rem);
-    margin-top: 12rem;
-  }
 }
 
 @media screen and (max-width: 767px) {
@@ -388,6 +383,10 @@
 /* =========================================================
 .section 01 .section--support
 ========================================================= */
+.reward-summary-wrap {
+  position: relative;
+}
+
 .reward-summary {
   display: flex;
   justify-content: center;
@@ -395,10 +394,6 @@
   gap: 2rem;
   position: relative;
   margin-bottom: 5.6rem;
-}
-
-.reward-summary-wrap {
-  position: relative;
 }
 
 /* 원형 카드 아이템 */
@@ -501,10 +496,6 @@
   .reward-summary__desc {
     font-size: 3.2rem;
   }
-  .reward-summary__item + .reward-summary__item::before {
-    width: 8rem;
-    height: 8rem;
-  }
 }
 
 /* 모바일 */
@@ -586,7 +577,7 @@
 }
 
 /* ===== 내부 레이아웃 ===== */
-.section-inner {
+.section--income .section-inner {
   max-width: 130rem;
   margin: 0 auto;
   position: relative;
@@ -867,7 +858,7 @@
 
 /* ===== 태블릿 (768px ~ 1199px) ===== */
 @media (min-width: 768px) and (max-width: 1199px) {
-  .section-inner {
+  .section--income .section-inner {
     max-width: 93rem;
   }
 
@@ -925,7 +916,7 @@
     flex: 1 1 0;
     min-width: 0;
   }
-  .income-chart__bar img {
+  .income-chart__bar-img {
     max-width: 12.8rem;
     width: 100%;
     height: auto;
@@ -968,7 +959,7 @@
     border: 1px solid transparent;
   }
 
-  .section-inner {
+  .section--income .section-inner {
     padding: 8rem 1.2rem 0 1.2rem;
     max-width: 50rem;
   }
@@ -1007,7 +998,7 @@
   }
 
   /* 막대 그래프 이미지 */
-  .income-chart__bar img {
+  .income-chart__bar-img {
     max-width: 6.2rem;
     width: 100%;
   }
@@ -1130,14 +1121,15 @@
   position: absolute;
   top: 4.8rem;
   right: 4.8rem;
-  width: 12rem;
   z-index: 1;
+
+  max-width: 12.8rem;
+  height: 12.8rem;
 }
 
 .benefit-card__media img {
   width: 100%;
-  max-width: 12.8rem;
-  height: 12.8rem;
+  height: 100%;
   object-fit: contain;
 }
 
@@ -1159,7 +1151,7 @@
 */
 @media screen and (max-width: 767px) {
   .benefit-list {
-    grid-template-columns: repeat(1, minmax(0, 1fr));
+    grid-template-columns: 1fr;
     gap: 0.8rem;
     min-width: 32rem;
     max-width: 40rem;
