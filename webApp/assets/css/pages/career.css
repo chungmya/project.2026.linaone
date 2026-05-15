@@ -169,6 +169,11 @@ main.css랑 공통, 위치 다르면 부모클래스 추가 modifier
   gap: 3.2rem;
   margin: 0 auto;
 }
+.character__btn:focus-visible {
+  outline: 2px dotted #fff;
+  border-radius: 10rem;
+  outline-offset: -0.4rem;
+}
 .character-cta__text {
   font-family: var(--font-family-point);
   color: var(--color-text-white, #fff);

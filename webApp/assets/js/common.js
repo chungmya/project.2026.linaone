@@ -259,6 +259,24 @@ function initMobileMenu() {
     mobileMenuPanel.addEventListener('transitionend', handleTransitionEnd);
   };
 
+  // breakpoint 변경 시 즉시 초기화
+  const resetMenu = () => {
+    mobileMenu.classList.remove('is-open', 'is-closing');
+    mobileMenu.setAttribute('aria-hidden', 'true');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+    isAnimating = false;
+  };
+
+  const pcMediaQuery = window.matchMedia('(min-width: 767px)');
+
+  const handleBreakpointChange = (e) => {
+    if (e.matches) {
+      resetMenu();
+    }
+  };
+  pcMediaQuery.addEventListener('change', handleBreakpointChange);
+
   menuBtn.addEventListener('click', openMenu);
 
   if (mobileMenuClose) {
