@@ -20,6 +20,7 @@ function getScrollY() {
 
 // ****modal****
 (function () {
+  //모달 상태를
   let lastFocusedEl = null;
   let openedId = null;
   let removeFocusTrap = null;
@@ -32,6 +33,7 @@ function getScrollY() {
     return wrapEl?.closest('[data-modal]') || wrapEl?.closest('.modal');
   }
 
+  //모달 열었을때 바닥 페이지 스크롤 막기
   function lockScroll() {
     document.body.style.overflow = 'hidden';
   }
@@ -40,6 +42,7 @@ function getScrollY() {
     document.body.style.overflow = '';
   }
 
+  // 포커스 가능한 요소들 구하기
   function getFocusableElements(container) {
     const selectors = [
       'a[href]',
@@ -92,6 +95,7 @@ function getScrollY() {
     };
   }
 
+  //모달창 열기
   function open({ id } = {}) {
     const wrap = getWrap(id);
     if (!wrap) {
@@ -119,7 +123,7 @@ function getScrollY() {
     // wrap 자체도 포커스 받을 수 있게
     wrap.setAttribute('tabindex', '-1');
 
-    // 포커스 트랩 시작
+    // 포커스 트랩 시작 모달창 내부에서 Tab키로 포커스 이동이 순환되도록
     removeFocusTrap = setFocusTrap(wrap);
 
     const title = wrap.querySelector('.modal-title');
@@ -135,7 +139,9 @@ function getScrollY() {
       title ||
       wrap;
 
-    lockScroll();
+    requestAnimationFrame(() => {
+      focusTarget.focus();
+    });
   }
 
   function close({ id } = {}) {
@@ -304,73 +310,159 @@ function initInputClear() {
 
     if (!input || !clearBtn) return;
 
-    input.addEventListener('focus', () => {
+    // form-clear 내부로 포커스가 들어오면 버튼 보이기
+    wrap.addEventListener('focusin', () => {
       wrap.classList.add('is-focus');
     });
 
-    input.addEventListener('blur', () => {
+    // form-clear 밖으로 포커스가 완전히 나갔을 때만 버튼 숨기기
+    wrap.addEventListener('focusout', () => {
       setTimeout(() => {
-        wrap.classList.remove('is-focus');
-      }, 100);
-    });
-
-    clearBtn.addEventListener('mousedown', (e) => {
-      e.preventDefault();
+        if (!wrap.contains(document.activeElement)) {
+          wrap.classList.remove('is-focus');
+        }
+      }, 0);
     });
 
     clearBtn.addEventListener('click', () => {
       input.value = '';
       input.focus();
 
-      // 다시 입력 가능하도록 포커스 상태 유지
       wrap.classList.add('is-focus');
+
+      // input 이벤트를 쓰는 검증/상태 스크립트가 있다면 같이 갱신
+      input.dispatchEvent(new Event('input', { bubbles: true }));
     });
   });
 }
-
-initInputClear();
 
 // *** select completed ***
 function selectComplete() {
   const selects = document.querySelectorAll('.custom-select');
 
   selects.forEach((sel) => {
-    // sel(매개변수)과 내부 변수명을 통일해야 합니다.
     const label = sel.querySelector('.select-label');
     const options = sel.querySelectorAll('.select-options li');
 
-    // 1. 라벨 클릭 시 목록 토글
+    // 처음에는 옵션 li가 Tab으로 잡히지 않게
+    options.forEach((option) => {
+      option.setAttribute('tabindex', '-1');
+    });
+
+    // 셀렉트 열기
+    function openSelect() {
+      sel.classList.add('active');
+
+      options.forEach((option) => {
+        option.setAttribute('tabindex', '0');
+      });
+    }
+
+    // 셀렉트 닫기
+    function closeSelect() {
+      sel.classList.remove('active');
+
+      options.forEach((option) => {
+        option.setAttribute('tabindex', '-1');
+      });
+    }
+
+    //탭키로 옵션 영역 벗어나면 옵션 닫기
+    sel.addEventListener('focusout', (e) => {
+      const nextFocus = e.relatedTarget;
+
+      if (!sel.contains(nextFocus)) {
+        closeSelect();
+      }
+    });
+
+    // 옵션 선택
+    function selectOption(option) {
+      const selectedValue = option.dataset.value || option.innerText;
+
+      label.textContent = selectedValue;
+      label.classList.add('is-selected');
+
+      closeSelect();
+
+      // 선택 후 다시 버튼으로 포커스 이동
+      label.focus();
+    }
+
+    // 버튼 클릭 시 열기 / 닫기
     label.addEventListener('click', (e) => {
-      // 클릭 시 이벤트 전파 방지 (window 클릭 이벤트와 충돌 방지)
       e.stopPropagation();
+
+      const isOpen = sel.classList.contains('active');
 
       // 열려 있는 다른 셀렉트 박스들은 닫기
       selects.forEach((other) => {
-        if (other !== sel) other.classList.remove('active');
+        if (other !== sel) {
+          other.classList.remove('active');
+
+          other.querySelectorAll('.select-options li').forEach((option) => {
+            option.setAttribute('tabindex', '-1');
+          });
+        }
       });
 
-      sel.classList.toggle('active');
+      if (isOpen) {
+        closeSelect();
+      } else {
+        openSelect();
+      }
     });
 
-    // 2. 옵션 선택 시
+    // 버튼에서 Enter / Space 눌렀을 때 열기
+    label.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+
+      e.preventDefault();
+
+      const isOpen = sel.classList.contains('active');
+
+      if (isOpen) {
+        closeSelect();
+      } else {
+        openSelect();
+        options[0]?.focus();
+      }
+    });
+
+    // 옵션 선택 시
     options.forEach((option) => {
-      option.addEventListener('click', () => {
-        const selectedValue = option.innerText; // 또는 option.dataset.value
+      option.addEventListener('click', (e) => {
+        e.stopPropagation();
+        selectOption(option);
+      });
 
-        // 텍스트 교체 및 is-selected 클래스 추가
-        label.textContent = selectedValue;
-        label.classList.add('is-selected');
+      // li에서 Enter / Space로 선택
+      option.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          selectOption(option);
+        }
 
-        // 목록 닫기
-        sel.classList.remove('active');
+        // ESC 누르면 닫고 버튼으로 복귀
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          closeSelect();
+          label.focus();
+        }
       });
     });
   });
 
-  // 3. 외부 클릭 시 목록 닫기 (함수 내부나 외부에 한 번만 선언)
+  // 외부 클릭 시 목록 닫기
   window.addEventListener('click', (e) => {
     if (!e.target.closest('.custom-select')) {
-      selects.forEach((s) => s.classList.remove('active'));
+      selects.forEach((sel) => {
+        sel.classList.remove('active');
+
+        sel.querySelectorAll('.select-options li').forEach((option) => {
+          option.setAttribute('tabindex', '-1');
+        });
+      });
     }
   });
 }
@@ -439,14 +531,19 @@ function initTermsAgreement() {
   );
   const applyBtn = termsWrap.querySelector('.apply-btn');
   const toggleButtons = termsWrap.querySelectorAll('.terms-toggle');
+  const checkLabels = termsWrap.querySelectorAll('.chk label');
 
+  // 전체 동의 상태 업데이트
   function updateAllCheckState() {
+    if (!allCheck) return;
+
     const checkedCount = checks.filter((check) => check.checked).length;
 
     allCheck.checked = checkedCount === checks.length;
     allCheck.indeterminate = checkedCount > 0 && checkedCount < checks.length;
   }
 
+  // 신청 버튼 활성화 업데이트
   function updateApplyButton() {
     const isRequiredChecked = requiredChecks.every((check) => check.checked);
 
@@ -460,29 +557,68 @@ function initTermsAgreement() {
     updateApplyButton();
   }
 
-  allCheck.addEventListener('change', () => {
-    checks.forEach((check) => {
-      check.checked = allCheck.checked;
+  // 전체 동의
+  if (allCheck) {
+    allCheck.addEventListener('change', () => {
+      checks.forEach((check) => {
+        check.checked = allCheck.checked;
+      });
+
+      allCheck.indeterminate = false;
+      updateApplyButton();
     });
+  }
 
-    allCheck.indeterminate = false;
-    updateApplyButton();
-  });
-
+  // 개별 체크박스 상태 변경
   checks.forEach((check) => {
     check.addEventListener('change', updateState);
   });
 
+  // label에 포커스 후 Enter 눌렀을 때 체크/해제
+  checkLabels.forEach((label) => {
+    const inputId = label.getAttribute('for');
+    const input = inputId ? document.getElementById(inputId) : null;
+
+    if (!input) return;
+
+    // label도 Tab 포커스 가능하게
+    label.setAttribute('tabindex', '0');
+
+    label.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter') return;
+
+      e.preventDefault();
+
+      input.checked = !input.checked;
+
+      // 기존 change 이벤트가 실행되도록 강제 발생
+      input.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+  });
+
+  // 약관 토글 펼치기 / 닫기
   toggleButtons.forEach((button) => {
     button.addEventListener('click', () => {
       const panelId = button.getAttribute('aria-controls');
-      const panel = document.getElementById(panelId);
+      const panel = panelId ? document.getElementById(panelId) : null;
       const isExpanded = button.getAttribute('aria-expanded') === 'true';
 
-      button.setAttribute('aria-expanded', String(!isExpanded));
+      if (!panel) return;
 
-      if (panel) {
-        panel.hidden = isExpanded;
+      button.setAttribute('aria-expanded', String(!isExpanded));
+      panel.hidden = isExpanded;
+
+      // 열릴 때만 아코디언 내용으로 포커스 이동
+      if (!isExpanded) {
+        const body = panel.querySelector('.terms-accordion-body');
+
+        if (body) {
+          body.setAttribute('tabindex', '-1');
+
+          requestAnimationFrame(() => {
+            body.focus();
+          });
+        }
       }
     });
   });
