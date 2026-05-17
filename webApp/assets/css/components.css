@@ -232,8 +232,8 @@ input[type='password'].error {
   transform: translateY(-50%);
   width: 1.6rem;
   height: 1.6rem;
-  background: url('/assets/images/common/icon_input_error.svg') no-repeat
-    center / contain;
+  background: url('/assets/images/common/icon_input_error.svg') no-repeat center /
+    contain;
 }
 .msg-box.error {
   color: var(--color-text-danger, #e41913);
@@ -317,8 +317,8 @@ clear 버튼 클릭 → input value 초기화
   height: 20px;
   transform: translateY(-50%);
   border: 0;
-  background: url('/assets/images/common/icon_input_clear.svg') no-repeat
-    center / 100% auto;
+  background: url('/assets/images/common/icon_input_clear.svg') no-repeat center /
+    100% auto;
   cursor: pointer;
 }
 
@@ -461,10 +461,7 @@ clear 버튼 클릭 → input value 초기화
   background: #fff;
   color: #1e2124;
   cursor: pointer;
-  transition:
-    border-color 0.2s,
-    background-color 0.2s,
-    color 0.2s,
+  transition: border-color 0.2s, background-color 0.2s, color 0.2s,
     box-shadow 0.2s;
 }
 
@@ -1081,8 +1078,8 @@ Modal 약관 동의, 성향 테스트 결과, 성향 테스트 content 관련 �
   display: block;
   width: 2rem;
   height: 2rem;
-  background: url('/assets/images/common/icon_term-toggle.svg') no-repeat
-    center / contain;
+  background: url('/assets/images/common/icon_term-toggle.svg') no-repeat center /
+    contain;
   transform: rotate(180deg);
   transition: transform 0.25s ease;
 }
@@ -1374,14 +1371,11 @@ Modal 약관 동의, 성향 테스트 결과, 성향 테스트 content 관련 �
 .frame-result__top {
   position: absolute;
   inset: 0;
-  background-image:
-    url('/assets/images/common/border_leftTop.svg'),
+  background-image: url('/assets/images/common/border_leftTop.svg'),
     url('/assets/images/common/border_rightTop.svg');
   background-repeat: no-repeat;
   background-size: contain;
-  background-position:
-    0% 0%,
-    100% 0%;
+  background-position: 0% 0%, 100% 0%;
   pointer-events: none;
   user-select: none;
 }
@@ -1394,14 +1388,11 @@ Modal 약관 동의, 성향 테스트 결과, 성향 테스트 content 관련 �
 
 .frame-result__bottom {
   position: absolute;
-  background-image:
-    url('/assets/images/common/border_leftBottom.svg'),
+  background-image: url('/assets/images/common/border_leftBottom.svg'),
     url('/assets/images/common/border_rightBottom.svg');
   background-repeat: no-repeat;
   background-size: contain;
-  background-position:
-    0% 100%,
-    100% 100%;
+  background-position: 0% 100%, 100% 100%;
   pointer-events: none;
   user-select: none;
   bottom: 0;
@@ -1607,6 +1598,8 @@ Accordion
   background: #fff;
   padding: 0;
   margin: 0;
+
+  display: block;
 }
 
 .cust-accordion .accordion-button {
@@ -1621,6 +1614,25 @@ Accordion
   padding: 0;
   margin: 0;
 }
+
+/* ★ 클릭 영역 확장 */
+.cust-accordion .accordion-button::before {
+  content: '';
+  position: absolute;
+  top: -2rem;
+  bottom: -2rem;
+  left: -2rem;
+  right: -1rem;
+  z-index: 1;
+}
+
+.cust-accordion .question,
+.cust-accordion .question-txt,
+.cust-accordion .accordion-button::after {
+  position: relative;
+  z-index: 2;
+}
+
 /* 텍스트 위아래 맞추기 */
 .cust-accordion .question-txt,
 .cust-accordion .question {
@@ -1668,8 +1680,8 @@ Accordion
   width: 3.2rem;
   height: 3.2rem;
   transform: translateY(-50%);
-  background: url('/assets/images/common/icon_plus--navy.svg') no-repeat
-    center / contain;
+  background: url('/assets/images/common/icon_plus--navy.svg') no-repeat center /
+    contain;
 
   transition: transform 0.3s ease;
 }
@@ -1697,6 +1709,13 @@ Accordion
     padding-right: 4rem;
     align-items: flex-start;
   }
+
+  .cust-accordion .accordion-button::before {
+    top: -1rem;
+    bottom: -1rem;
+    left: -1rem;
+  }
+
   .cust-accordion .accordion-button .question {
     margin-right: 0.8rem;
   }
