@@ -145,17 +145,13 @@
   pointer-events: none;
   white-space: nowrap;
   overflow: hidden;
-  transition:
-    opacity 0.2s ease,
-    visibility 0s linear 0.2s;
+  transition: opacity 0.2s ease, visibility 0s linear 0.2s;
 }
 
 .floating-cta--typeB.is-reduced .cta-pill__inner--small {
   opacity: 1;
   pointer-events: auto;
-  transition:
-    opacity 0.22s ease 0.16s,
-    visibility 0s linear 0s;
+  transition: opacity 0.22s ease 0.16s, visibility 0s linear 0s;
 }
 
 .cta-pill__inner--small .floating-cta__text {
@@ -517,9 +513,7 @@ header
   pointer-events: auto;
   visibility: visible;
   opacity: 1;
-  transition:
-    opacity 0.3s ease,
-    visibility 0s linear 0s;
+  transition: opacity 0.3s ease, visibility 0s linear 0s;
 }
 
 .mobile-menu.is-open .mobile-menu__dim {
@@ -699,8 +693,8 @@ footer
 #footer .notice li span {
   margin-right: 1.2rem;
 }
-#footer .notice .number p,
-#footer .notice .fax p {
+#footer .notice .number,
+#footer .notice .fax {
   font-family: var(--font-family-point);
   color: var(--color-text-white, #fff);
   font-size: var(--font-size-h5-pc, 2.4rem);
@@ -710,21 +704,21 @@ footer
 /* .footer-middle  */
 .footer-middle {
   padding-top: 3.2rem;
+  margin-bottom: 1.6rem;
 }
-#footer .list_priv {
+#footer .footer-policy {
   display: flex;
   justify-content: flex-start;
   flex-wrap: wrap;
-  margin-bottom: 1.6rem;
 }
-#footer .list_priv a {
+#footer .footer-policy a {
   font-size: var(--body-medium-pc, 1.8rem);
   cursor: pointer;
   position: relative;
   font-weight: var(--font-weight-extrabold);
   color: var(--color-text-inverse, #fff);
 }
-#footer .list_priv a::before {
+#footer .footer-policy a::before {
   content: '';
   width: 1px;
   height: 60%;
@@ -734,11 +728,11 @@ footer
   right: -1rem;
   transform: translateY(-50%);
 }
-#footer .list_priv a:last-child:before {
+#footer .footer-policy a:last-child:before {
   content: none;
 }
 
-#footer .list_priv a:focus-visible {
+#footer .footer-policy a:focus-visible {
   outline: 1px dotted #fff;
   border-radius: 0.1rem;
   outline-offset: 1px;
@@ -751,26 +745,32 @@ footer
 }
 .list_corp {
   flex: 1 1 auto;
-}
-#footer .list_corp ul {
-  display: flex;
-  justify-content: flex-start;
-  flex-wrap: wrap;
-  gap: 1.6rem;
-}
-#footer .list_corp li {
+
   font-size: var(--body-small-pc, 1.6rem);
   line-height: 1.6;
   position: relative;
   letter-spacing: -0.32px;
   color: var(--color-text-state-disabled);
 }
-#footer .list_corp li b {
+.list_corp .address {
+  margin-bottom: 0.4rem;
+}
+
+.list_corp dl {
+  display: flex;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 1.6rem;
+}
+.list_corp dl div {
+  display: inline-flex;
+}
+
+.list_corp dl dt {
   margin-right: 0.8rem;
+  font-weight: 700;
 }
-#footer .list_corp li:last-child:before {
-  content: none;
-}
+
 .copyright {
   margin-top: 2.4rem;
   color: var(--color-text-caption, #45556c);
@@ -783,7 +783,7 @@ footer
  */
 @media (min-width: 768px) and (max-width: 1199px) {
   #footer .footer-inner {
-    padding: 8rem;
+    padding: 8rem 5rem;
   }
 }
 
@@ -815,42 +815,33 @@ footer
     gap: 0.8rem;
   }
 
-  #footer .notice .number p,
-  #footer .notice .fax p {
+  #footer .notice .number,
+  #footer .notice .fax {
     font-size: var(--font-size-h5-mo, 1.8rem);
   }
 
   /* .footer-middle  */
   .footer-middle {
     padding-top: 2.4rem;
+    margin-bottom: 1.6rem;
   }
 
-  #footer .list_priv {
-    margin-bottom: 1.6rem;
+  #footer .footer-policy {
     line-height: 1.8;
   }
 
-  #footer .list_priv a {
+  #footer .footer-policy a {
     font-size: var(--body-medium-mo, 1.6rem);
   }
 
-  #footer .list_priv a::before {
-    right: -0.6rem;
-  }
-
-  #footer .list_corp ul {
-    gap: 0.4rem 0.8rem;
-    margin-bottom: 0.4rem;
-  }
-  #footer .list_corp ul:last-child {
-    margin-bottom: 0;
-  }
-  #footer .list_corp li {
+  /* .footer-bottom */
+  .list_corp {
     font-size: var(--body-small-mo, 1.4rem);
     letter-spacing: -0.28px;
   }
-
-  /* footer bottom */
+  .list_corp dl {
+    gap: 0.4rem 1.2rem;
+  }
   #footer .copyright {
     margin-top: 2.4rem;
     font-size: 1.2rem;

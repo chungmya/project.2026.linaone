@@ -49,11 +49,11 @@
   --color-btn-: #e2e8f0;
 
   /* font */
-  --font-family-base:
-    'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  --font-family-base: 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR',
+    sans-serif;
 
-  --font-family-point:
-    'Jalnan2', 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  --font-family-point: 'Jalnan2', 'Pretendard', 'Apple SD Gothic Neo',
+    'Noto Sans KR', sans-serif;
 
   /* 잘난체 padding-top 추가 적용  */
   --padding-top-20: 0.2rem;
@@ -173,9 +173,11 @@ li {
   list-style: none;
 }
 
-a {
+a,
+address {
   text-decoration: none;
   color: inherit;
+  font-style: normal;
 }
 
 a:hover,
@@ -263,8 +265,7 @@ TYPOGRAPHY
 /* Pretendard Regular */
 @font-face {
   font-family: 'Pretendard';
-  src:
-    url('/assets/fonts/Pretendard/woff2/Pretendard-Regular.woff2')
+  src: url('/assets/fonts/Pretendard/woff2/Pretendard-Regular.woff2')
       format('woff2'),
     url('/assets/fonts/Pretendard/woff/Pretendard-Regular.woff') format('woff');
   font-weight: 400;
@@ -274,8 +275,7 @@ TYPOGRAPHY
 
 @font-face {
   font-family: 'Pretendard';
-  src:
-    url('/assets/fonts/Pretendard/woff2/Pretendard-Medium.woff2')
+  src: url('/assets/fonts/Pretendard/woff2/Pretendard-Medium.woff2')
       format('woff2'),
     url('/assets/fonts/Pretendard/woff/Pretendard-Medium.woff') format('woff');
   font-weight: 500;
@@ -285,8 +285,8 @@ TYPOGRAPHY
 
 @font-face {
   font-family: 'Pretendard';
-  src:
-    url('/assets/fonts/Pretendard/woff2/Pretendard-Bold.woff2') format('woff2'),
+  src: url('/assets/fonts/Pretendard/woff2/Pretendard-Bold.woff2')
+      format('woff2'),
     url('/assets/fonts/Pretendard/woff/Pretendard-Bold.woff') format('woff');
   font-weight: 700;
   font-style: normal;
@@ -295,8 +295,7 @@ TYPOGRAPHY
 
 @font-face {
   font-family: 'Pretendard';
-  src:
-    url('/assets/fonts/Pretendard/woff2/Pretendard-ExtraBold.woff2')
+  src: url('/assets/fonts/Pretendard/woff2/Pretendard-ExtraBold.woff2')
       format('woff2'),
     url('/assets/fonts/Pretendard/woff/Pretendard-ExtraBold.woff')
       format('woff');
@@ -324,9 +323,9 @@ b {
 em, i { font-style: normal; }
 
 /* pc */
-p {
+/* p {
   font-size: var(--p-pc);
-}
+} */
 
 /* 밑줄 스타일 */
 .highlighter-blue,
@@ -361,10 +360,6 @@ p {
 
 /* 모바일 */
 @media screen and (max-width: 767px) {
-  p {
-    font-size: var(--p-mo);
-  }
-
   .highlighter-blue::after {
     bottom: -0.08em;
     height: 1.6rem;
@@ -454,8 +449,7 @@ td {
 .motion-item {
   opacity: 0;
   will-change: transform, opacity;
-  transition:
-    opacity var(--motion-duration) var(--motion-ease),
+  transition: opacity var(--motion-duration) var(--motion-ease),
     transform var(--motion-duration) var(--motion-ease);
 }
 
