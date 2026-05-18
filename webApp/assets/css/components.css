@@ -413,18 +413,19 @@ clear 버튼 클릭 → input value 초기화
   display: block;
 }
 
-.custom-select .select-options li {
+.custom-select .select-options li button {
+  width: 100%;
   padding: 1.2rem 1.6rem;
   font-size: 1.6rem;
   font-weight: 400;
   cursor: pointer;
 }
-.custom-select .select-options li:focus-visible {
+.custom-select .select-options li button:focus-visible {
   outline: 1px dotted #150f96;
   outline-offset: -0.5rem;
   border-radius: 0.1rem;
 }
-.custom-select .select-options li:hover {
+.custom-select .select-options li button:hover {
   background-color: #f8fafc;
   color: #150f96;
 }

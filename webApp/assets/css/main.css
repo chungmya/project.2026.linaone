@@ -644,7 +644,9 @@
 }
 
 /* 막대 하단 검은 실선 */
-.income-chart__baseline {
+.income-chart__bars::after {
+  content: '';
+  display: block;
   width: 100%;
   height: 0.2rem;
   background: #000;
@@ -929,8 +931,8 @@
   }
 
   /* 막대 하단 검은 실선 */
-  .income-chart__baseline {
-    bottom: 14%;
+  .income-chart__bars::after {
+    bottom: 13%;
   }
 }
 
@@ -1057,7 +1059,7 @@
   }
 
   /* 막대 하단 검은 실선 */
-  .income-chart__baseline {
+  .income-chart__bars::after {
     bottom: 19%;
   }
 }

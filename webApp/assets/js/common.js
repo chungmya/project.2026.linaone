@@ -319,45 +319,23 @@ function selectComplete() {
 
   selects.forEach((sel) => {
     const label = sel.querySelector('.select-label');
-    const options = sel.querySelectorAll('.select-options li');
-
-    // 처음에는 옵션 li가 Tab으로 잡히지 않게
-    options.forEach((option) => {
-      option.setAttribute('tabindex', '-1');
-    });
+    const options = sel.querySelectorAll('.select-options button');
 
     // 셀렉트 열기
     function openSelect() {
       sel.classList.add('active');
-
-      options.forEach((option) => {
-        option.setAttribute('tabindex', '0');
-      });
     }
 
     // 셀렉트 닫기
     function closeSelect() {
       sel.classList.remove('active');
-
-      options.forEach((option) => {
-        option.setAttribute('tabindex', '-1');
-      });
     }
-
-    //탭키로 옵션 영역 벗어나면 옵션 닫기
-    sel.addEventListener('focusout', (e) => {
-      const nextFocus = e.relatedTarget;
-
-      if (!sel.contains(nextFocus)) {
-        closeSelect();
-      }
-    });
 
     // 옵션 선택
     function selectOption(option) {
-      const selectedValue = option.dataset.value || option.innerText;
+      const value = option.dataset.value || option.textContent;
 
-      label.textContent = selectedValue;
+      label.textContent = value;
       label.classList.add('is-selected');
 
       closeSelect();
@@ -366,80 +344,83 @@ function selectComplete() {
       label.focus();
     }
 
-    // 버튼 클릭 시 열기 / 닫기
+    // 포커스 빠지면 닫기
+    sel.addEventListener('focusout', (e) => {
+      if (!sel.contains(e.relatedTarget)) {
+        closeSelect();
+      }
+    });
+
+    // 클릭 (열기/닫기)
     label.addEventListener('click', (e) => {
       e.stopPropagation();
 
       const isOpen = sel.classList.contains('active');
 
-      // 열려 있는 다른 셀렉트 박스들은 닫기
       selects.forEach((other) => {
-        if (other !== sel) {
-          other.classList.remove('active');
-
-          other.querySelectorAll('.select-options li').forEach((option) => {
-            option.setAttribute('tabindex', '-1');
-          });
-        }
+        if (other !== sel) other.classList.remove('active');
       });
 
-      if (isOpen) {
-        closeSelect();
-      } else {
-        openSelect();
-      }
+      isOpen ? closeSelect() : openSelect();
     });
 
-    // 버튼에서 Enter / Space 눌렀을 때 열기
+    // label 키보드
     label.addEventListener('keydown', (e) => {
-      if (e.key !== 'Enter' && e.key !== ' ') return;
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openSelect();
+        options[0]?.focus();
+      }
 
-      e.preventDefault();
-
-      const isOpen = sel.classList.contains('active');
-
-      if (isOpen) {
-        closeSelect();
-      } else {
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
         openSelect();
         options[0]?.focus();
       }
     });
 
-    // 옵션 선택 시
-    options.forEach((option) => {
+    // 옵션 이벤트
+    options.forEach((option, idx) => {
       option.addEventListener('click', (e) => {
         e.stopPropagation();
         selectOption(option);
       });
 
-      // li에서 Enter / Space로 선택
       option.addEventListener('keydown', (e) => {
+        // 선택
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
           selectOption(option);
         }
 
-        // ESC 누르면 닫고 버튼으로 복귀
+        // 닫기
         if (e.key === 'Escape') {
           e.preventDefault();
           closeSelect();
           label.focus();
         }
+
+        // ↓ 다음
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          options[idx + 1]?.focus();
+        }
+
+        // ↑ 이전
+        if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          options[idx - 1]?.focus();
+        }
       });
     });
   });
 
-  // 외부 클릭 시 목록 닫기
+  // 외부 클릭 닫기
   window.addEventListener('click', (e) => {
     if (!e.target.closest('.custom-select')) {
-      selects.forEach((sel) => {
-        sel.classList.remove('active');
-
-        sel.querySelectorAll('.select-options li').forEach((option) => {
-          option.setAttribute('tabindex', '-1');
-        });
-      });
+      document
+        .querySelectorAll('.custom-select')
+        .forEach((sel) => sel.classList.remove('active'));
     }
   });
 }
