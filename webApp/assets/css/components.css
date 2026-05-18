@@ -1608,6 +1608,28 @@ Accordion
 }
 
 /* 질문 영역 */
+.cust-accordion .accordion-header-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding-right: 4rem;
+}
+
+.cust-accordion .accordion-header-text {
+  font-family: var(--font-family-point);
+  font-size: var(--font-size-h4-pc, 2.6rem);
+
+  color: #000;
+  text-align: left;
+  line-height: 1.36;
+
+  padding: 0;
+  margin: 0;
+
+  pointer-events: none;
+  z-index: 2;
+}
+
 .cust-accordion .accordion-header {
   background: #fff;
   padding: 0;
@@ -1617,34 +1639,45 @@ Accordion
 }
 
 .cust-accordion .accordion-button {
-  font-family: var(--font-family-point);
-  font-size: var(--font-size-h4-pc, 2.6rem);
-  color: #000;
-  width: 100%;
-  text-align: left;
-  position: relative;
-  cursor: pointer;
-  line-height: 1.36;
-  padding: 0;
-  margin: 0;
-}
-
-/* ★ 클릭 영역 확장 */
-.cust-accordion .accordion-button::before {
-  content: '';
   position: absolute;
-  top: -2rem;
-  bottom: -2rem;
-  left: -2rem;
-  right: -1rem;
+  background: transparent;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: none;
+  cursor: pointer;
   z-index: 1;
 }
 
-.cust-accordion .question,
-.cust-accordion .question-txt,
+/* 아코디언 버튼 */
 .cust-accordion .accordion-button::after {
-  position: relative;
-  z-index: 2;
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: 3.2rem;
+  height: 3.2rem;
+  transform: translateY(-50%);
+  background: url('/assets/images/common/icon_plus--navy.svg') no-repeat
+    center / contain;
+
+  transition: transform 0.3s ease;
+  z-index: 3;
+}
+
+/* 클릭 영역 */
+.cust-accordion .accordion-button::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: 100%;
+  max-width: 122rem;
+  height: 10rem;
+  transform: translateY(-50%);
+  background: transparent;
 }
 
 /* 텍스트 위아래 맞추기 */
@@ -1661,8 +1694,8 @@ Accordion
 }
 
 /* 질문 열렸을때랑, hover */
-.cust-accordion .accordion-item.open .accordion-button,
-.cust-accordion .accordion-header:hover .accordion-button {
+.accordion-header-wrap:hover .accordion-header-text,
+.accordion-item.open .accordion-header-text {
   color: #150f96;
 }
 
@@ -1685,21 +1718,6 @@ Accordion
   letter-spacing: -0.4px;
 }
 
-/* 아코디언 버튼 */
-.cust-accordion .accordion-button::after {
-  content: '';
-  position: absolute;
-  top: 50%;
-  right: 0;
-  width: 3.2rem;
-  height: 3.2rem;
-  transform: translateY(-50%);
-  background: url('/assets/images/common/icon_plus--navy.svg') no-repeat
-    center / contain;
-
-  transition: transform 0.3s ease;
-}
-
 .cust-accordion .accordion-item.open .accordion-button::after {
   transform: translateY(-50%) rotate(45deg);
 }
@@ -1718,10 +1736,12 @@ Accordion
     border-radius: 2.4rem;
   }
 
-  .cust-accordion .accordion-button {
-    font-size: var(--font-size-h4-mo, 1.8rem);
-    padding-right: 4rem;
+  .cust-accordion .accordion-header-text {
+    display: flex;
+    justify-content: flex-start;
     align-items: flex-start;
+
+    font-size: var(--font-size-h4-mo, 1.8rem);
   }
 
   .cust-accordion .accordion-button::before {
