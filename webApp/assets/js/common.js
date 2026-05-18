@@ -11,6 +11,7 @@ document.addEventListener('DOMContentLoaded', function () {
   initScrollMotion();
   toggleModal();
   playVideo();
+  updateA11yText();
 });
 
 // 현재 스크롤 위치 구하기
@@ -194,30 +195,6 @@ function getScrollY() {
   window.POPUP = window.POPUP || {};
   window.POPUP.modal = { open, close };
 })();
-
-// ****accordion***
-function initAccordion() {
-  const buttons = document.querySelectorAll('.accordion-button');
-  buttons.forEach((btn) => {
-    btn.addEventListener('click', function () {
-      const item = this.closest('.accordion-item');
-      const body = item.querySelector('.accordion-collapse');
-      const isOpen = item.classList.contains('open');
-
-      // 다른 아코디언 닫기
-      document.querySelectorAll('.accordion-item').forEach((el) => {
-        el.classList.remove('open');
-        const collapse = el.querySelector('.accordion-collapse');
-        if (collapse) collapse.style.maxHeight = null;
-      });
-
-      if (!isOpen) {
-        item.classList.add('open');
-        body.style.maxHeight = body.scrollHeight + 'px';
-      }
-    });
-  });
-}
 
 // ****mobile-menu****
 function initMobileMenu() {
@@ -519,6 +496,58 @@ function initFloatingCta() {
   window.addEventListener('resize', onScrollOrResize);
 }
 
+// ****accordion***
+function initAccordion() {
+  const buttons = document.querySelectorAll('.accordion-button');
+
+  buttons.forEach((btn) => {
+    const item = btn.closest('.accordion-item');
+    const panelId = btn.getAttribute('aria-controls');
+    const panel = panelId ? document.getElementById(panelId) : null;
+
+    // 초기 상태 세팅
+    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-label', '내용 펼치기');
+    if (panel) panel.hidden = true;
+
+    btn.addEventListener('click', () => {
+      const isOpen = btn.getAttribute('aria-expanded') === 'true';
+
+      // 전체 닫기
+      buttons.forEach((otherBtn) => {
+        const otherItem = otherBtn.closest('.accordion-item');
+        const otherPanelId = otherBtn.getAttribute('aria-controls');
+        const otherPanel = otherPanelId
+          ? document.getElementById(otherPanelId)
+          : null;
+
+        otherItem.classList.remove('open');
+
+        if (otherPanel) {
+          otherPanel.style.maxHeight = null;
+          otherPanel.hidden = true;
+        }
+
+        otherBtn.setAttribute('aria-expanded', 'false');
+        otherBtn.setAttribute('aria-label', '내용 펼치기');
+      });
+
+      // 현재 것 열기
+      if (!isOpen) {
+        item.classList.add('open');
+
+        if (panel) {
+          panel.hidden = false;
+          panel.style.maxHeight = panel.scrollHeight + 'px';
+        }
+
+        btn.setAttribute('aria-expanded', 'true');
+        btn.setAttribute('aria-label', '내용 닫기');
+      }
+    });
+  });
+}
+
 // ****initTermsAccordion 약관 동의****
 function initTermsAgreement() {
   const termsWrap = document.querySelector('.terms-wrap');
@@ -588,7 +617,6 @@ function initTermsAgreement() {
       if (e.key !== 'Enter') return;
 
       e.preventDefault();
-
       input.checked = !input.checked;
 
       // 기존 change 이벤트가 실행되도록 강제 발생
@@ -598,23 +626,30 @@ function initTermsAgreement() {
 
   // 약관 토글 펼치기 / 닫기
   toggleButtons.forEach((button) => {
+    const panelId = button.getAttribute('aria-controls');
+    const panel = panelId ? document.getElementById(panelId) : null;
+
+    if (!panel) return;
+
+    // 👉 초기 상태
+    button.setAttribute('aria-expanded', 'false');
+    button.setAttribute('aria-label', '내용 펼치기');
+    panel.hidden = true;
+
     button.addEventListener('click', () => {
-      const panelId = button.getAttribute('aria-controls');
-      const panel = panelId ? document.getElementById(panelId) : null;
-      const isExpanded = button.getAttribute('aria-expanded') === 'true';
+      const isOpen = button.getAttribute('aria-expanded') === 'true';
+      const next = !isOpen;
 
-      if (!panel) return;
+      // 👉 상태 변경
+      button.setAttribute('aria-expanded', String(next));
+      button.setAttribute('aria-label', next ? '내용 닫기' : '내용 펼치기');
+      panel.hidden = !next;
 
-      button.setAttribute('aria-expanded', String(!isExpanded));
-      panel.hidden = isExpanded;
-
-      // 열릴 때만 아코디언 내용으로 포커스 이동
-      if (!isExpanded) {
+      // 👉 열릴 때 포커스 이동
+      if (next) {
         const body = panel.querySelector('.terms-accordion-body');
 
         if (body) {
-          body.setAttribute('tabindex', '-1');
-
           requestAnimationFrame(() => {
             body.focus();
           });

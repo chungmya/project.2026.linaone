@@ -232,8 +232,8 @@ input[type='password'].error {
   transform: translateY(-50%);
   width: 1.6rem;
   height: 1.6rem;
-  background: url('/assets/images/common/icon_input_error.svg') no-repeat center /
-    contain;
+  background: url('/assets/images/common/icon_input_error.svg') no-repeat
+    center / contain;
 }
 .msg-box.error {
   color: var(--color-text-danger, #e41913);
@@ -259,19 +259,24 @@ input.sm {
 .form-tit .essential {
   display: inline-block;
   position: relative;
-  padding-right: 0.4rem;
+  vertical-align: middle;
+
+  width: 0.8rem;
+  height: 0.8rem;
 }
 .form-tit .essential::after {
   content: '';
   position: absolute;
-  top: 0.4rem;
-  right: -0.4rem;
-  width: 0.8rem;
-  height: 0.8rem;
-  transform: translateX(0.4rem);
+
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' viewBox='0 0 8 8' fill='none'%3E%3Cpath d='M4.40722 8H3.09278L3.20876 4.95332L0.657217 6.58477L0 5.42506L2.66753 4.00983L0 2.57494L0.657217 1.41523L3.20876 3.04668L3.09278 0H4.40722L4.29124 3.04668L6.84278 1.41523L7.5 2.57494L4.8518 4.00983L7.5 5.42506L6.84278 6.58477L4.29124 4.95332L4.40722 8Z' fill='%23FF0198'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-size: contain;
+
+  width: 0.8rem;
+  height: 0.8rem;
+
+  top: 0;
+  transform: translateY(-50%);
 }
 
 /* .form-input */
@@ -317,8 +322,8 @@ clear 버튼 클릭 → input value 초기화
   height: 20px;
   transform: translateY(-50%);
   border: 0;
-  background: url('/assets/images/common/icon_input_clear.svg') no-repeat center /
-    100% auto;
+  background: url('/assets/images/common/icon_input_clear.svg') no-repeat
+    center / 100% auto;
   cursor: pointer;
 }
 
@@ -461,7 +466,10 @@ clear 버튼 클릭 → input value 초기화
   background: #fff;
   color: #1e2124;
   cursor: pointer;
-  transition: border-color 0.2s, background-color 0.2s, color 0.2s,
+  transition:
+    border-color 0.2s,
+    background-color 0.2s,
+    color 0.2s,
     box-shadow 0.2s;
 }
 
@@ -1078,8 +1086,8 @@ Modal 약관 동의, 성향 테스트 결과, 성향 테스트 content 관련 �
   display: block;
   width: 2rem;
   height: 2rem;
-  background: url('/assets/images/common/icon_term-toggle.svg') no-repeat center /
-    contain;
+  background: url('/assets/images/common/icon_term-toggle.svg') no-repeat
+    center / contain;
   transform: rotate(180deg);
   transition: transform 0.25s ease;
 }
@@ -1371,11 +1379,14 @@ Modal 약관 동의, 성향 테스트 결과, 성향 테스트 content 관련 �
 .frame-result__top {
   position: absolute;
   inset: 0;
-  background-image: url('/assets/images/common/border_leftTop.svg'),
+  background-image:
+    url('/assets/images/common/border_leftTop.svg'),
     url('/assets/images/common/border_rightTop.svg');
   background-repeat: no-repeat;
   background-size: contain;
-  background-position: 0% 0%, 100% 0%;
+  background-position:
+    0% 0%,
+    100% 0%;
   pointer-events: none;
   user-select: none;
 }
@@ -1388,11 +1399,14 @@ Modal 약관 동의, 성향 테스트 결과, 성향 테스트 content 관련 �
 
 .frame-result__bottom {
   position: absolute;
-  background-image: url('/assets/images/common/border_leftBottom.svg'),
+  background-image:
+    url('/assets/images/common/border_leftBottom.svg'),
     url('/assets/images/common/border_rightBottom.svg');
   background-repeat: no-repeat;
   background-size: contain;
-  background-position: 0% 100%, 100% 100%;
+  background-position:
+    0% 100%,
+    100% 100%;
   pointer-events: none;
   user-select: none;
   bottom: 0;
@@ -1680,8 +1694,8 @@ Accordion
   width: 3.2rem;
   height: 3.2rem;
   transform: translateY(-50%);
-  background: url('/assets/images/common/icon_plus--navy.svg') no-repeat center /
-    contain;
+  background: url('/assets/images/common/icon_plus--navy.svg') no-repeat
+    center / contain;
 
   transition: transform 0.3s ease;
 }
