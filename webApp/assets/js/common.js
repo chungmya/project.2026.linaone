@@ -695,10 +695,13 @@ function playVideo(button) {
   const player = media.querySelector('.story-player');
   const url = media.dataset.videoUrl;
 
+  // 영상 제목. 없을 경우 기본값 지정
+  const videoTitle = media.dataset.videoTitle || '유튜브 인터뷰 영상';
+
   player.innerHTML = `
       <iframe
         src="${url}${url.includes('?') ? '&' : '?'}autoplay=1&mute=1&rel=0"
-        title="유튜브 영상 플레이어"
+        title="${videoTitle}"
         frameborder="0"
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
         allowfullscreen>
@@ -707,4 +710,5 @@ function playVideo(button) {
 
   button.style.display = 'none';
   player.hidden = false;
+  player.querySelector('iframe').focus();
 }

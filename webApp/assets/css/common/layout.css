@@ -145,13 +145,17 @@
   pointer-events: none;
   white-space: nowrap;
   overflow: hidden;
-  transition: opacity 0.2s ease, visibility 0s linear 0.2s;
+  transition:
+    opacity 0.2s ease,
+    visibility 0s linear 0.2s;
 }
 
 .floating-cta--typeB.is-reduced .cta-pill__inner--small {
   opacity: 1;
   pointer-events: auto;
-  transition: opacity 0.22s ease 0.16s, visibility 0s linear 0s;
+  transition:
+    opacity 0.22s ease 0.16s,
+    visibility 0s linear 0s;
 }
 
 .cta-pill__inner--small .floating-cta__text {
@@ -513,7 +517,9 @@ header
   pointer-events: auto;
   visibility: visible;
   opacity: 1;
-  transition: opacity 0.3s ease, visibility 0s linear 0s;
+  transition:
+    opacity 0.3s ease,
+    visibility 0s linear 0s;
 }
 
 .mobile-menu.is-open .mobile-menu__dim {
@@ -663,7 +669,7 @@ footer
   width: 100%;
 }
 
-#footer .footer-inner {
+.footer-inner {
   margin: 0 auto;
   font-size: var(--body-small-pc, 1.6rem);
   padding: 8rem 11.2rem 8rem 11.2rem;
@@ -672,14 +678,14 @@ footer
 }
 
 /* .footer-top  */
-#footer .footer-top {
+.footer-top {
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
   padding-bottom: 3.2rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
-#footer .footer-logo {
+.footer-logo {
   background: url(/assets/images/common/footer_logo.png) no-repeat center left /
     contain;
   width: 30.5rem;
@@ -700,25 +706,31 @@ footer
   font-size: var(--font-size-h5-pc, 2.4rem);
   line-height: 1.5;
 }
+#footer .notice .number a:focus-visible,
+#footer .notice .fax a:focus-visible {
+  outline: 1px dotted #fff;
+  border-radius: 0.1rem;
+  outline-offset: 1px;
+}
 
 /* .footer-middle  */
 .footer-middle {
   padding-top: 3.2rem;
   margin-bottom: 1.6rem;
 }
-#footer .footer-policy {
+.footer-policy {
   display: flex;
   justify-content: flex-start;
   flex-wrap: wrap;
 }
-#footer .footer-policy a {
+.footer-policy a {
   font-size: var(--body-medium-pc, 1.8rem);
   cursor: pointer;
   position: relative;
   font-weight: var(--font-weight-extrabold);
   color: var(--color-text-inverse, #fff);
 }
-#footer .footer-policy a::before {
+.footer-policy a::before {
   content: '';
   width: 1px;
   height: 60%;
@@ -728,11 +740,11 @@ footer
   right: -1rem;
   transform: translateY(-50%);
 }
-#footer .footer-policy a:last-child:before {
+.footer-policy a:last-child:before {
   content: none;
 }
 
-#footer .footer-policy a:focus-visible {
+.footer-policy a:focus-visible {
   outline: 1px dotted #fff;
   border-radius: 0.1rem;
   outline-offset: 1px;
