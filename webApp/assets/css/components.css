@@ -1603,6 +1603,7 @@ Accordion
   border-radius: 4rem;
   transition: height 0.3s ease;
 }
+/* 열렸을때, 답변 영역 높이 */
 .cust-accordion .accordion-item.open .accordion-collapse {
   max-height: 500px;
 }
@@ -1630,12 +1631,8 @@ Accordion
   z-index: 2;
 }
 
-.cust-accordion .accordion-header {
-  background: #fff;
-  padding: 0;
-  margin: 0;
-
-  display: block;
+.cust-accordion .question {
+  margin-right: 1.2rem;
 }
 
 .cust-accordion .accordion-button {
@@ -1667,7 +1664,7 @@ Accordion
   z-index: 3;
 }
 
-/* 클릭 영역 */
+/* 클릭 영역 넓게 잡기 */
 .cust-accordion .accordion-button::before {
   content: '';
   position: absolute;
@@ -1699,10 +1696,6 @@ Accordion
   color: #150f96;
 }
 
-.cust-accordion .question {
-  margin-right: 1.2rem;
-}
-
 /* 답변 */
 .cust-accordion .accordion-collapse {
   max-height: 0;
@@ -1718,6 +1711,7 @@ Accordion
   letter-spacing: -0.4px;
 }
 
+/* + 버튼 회전 */
 .cust-accordion .accordion-item.open .accordion-button::after {
   transform: translateY(-50%) rotate(45deg);
 }
@@ -1744,13 +1738,12 @@ Accordion
     font-size: var(--font-size-h4-mo, 1.8rem);
   }
 
+  /* 클릭 영역 넓게 잡기*/
   .cust-accordion .accordion-button::before {
-    top: -1rem;
-    bottom: -1rem;
-    left: -1rem;
+    height: 58rem;
   }
 
-  .cust-accordion .accordion-button .question {
+  .cust-accordion .question {
     margin-right: 0.8rem;
   }
 
@@ -1772,34 +1765,5 @@ Accordion
   }
   .cust-accordion .accordion-item.open .accordion-button::after {
     transform: translateY(0) rotate(45deg);
-  }
-}
-
-/*
-   태블릿 768px ~ 1199px
- */
-@media (min-width: 768px) and (max-width: 1199px) {
-  .cust-accordion .accordion-item {
-    padding: 3.2rem;
-    border-radius: 3rem;
-  }
-
-  .cust-accordion .accordion-item .accordion-header .accordion-button {
-    font-size: var(--font-size-h4-tb, 2.2rem);
-    padding-right: 4.4rem; /* 아이콘 영역 확보 */
-  }
-
-  .cust-accordion .accordion-item .accordion-collapse .accordion-body {
-    padding-top: 1.4rem;
-    font-size: 1.8rem;
-  }
-
-  .cust-accordion .accordion-item .accordion-header .accordion-button::after,
-  .cust-accordion
-    .accordion-item.open
-    .accordion-header
-    .accordion-button::after {
-    width: 2.8rem;
-    height: 2.8rem;
   }
 }
