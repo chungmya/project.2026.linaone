@@ -30,20 +30,10 @@
   실제 페이지 HTML 작업 영역 (워크리스트 포함)
 
 - `webApp/includes/`  
-  공통 헤더 / 푸터 / 모달 / head include
-
-- `webApp/guide/`  
-  퍼블 가이드 페이지 (컴포넌트, 타이포그래피 등)
+  공통 head / footer / header(nav)
 
 - `webApp/assets/`  
   CSS / JS / Images / Fonts 등 정적 리소스
-
-- 버튼
-- 폼
-- 탭
-- 모달
-- 리스트
-- 배너 등 공통 UI 컴포넌트
 
 ---
 
@@ -53,4 +43,10 @@
 
 ```bash
 npm install
+npm run dev
 ```
+
+## 미리보기 URL
+
+아래 형식으로 페이지 확인 가능합니다.
+http://netive.synology.me:8092/html/화면ID.html

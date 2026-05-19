@@ -55,9 +55,15 @@ function getScrollY() {
     function onKeydown(e) {
       if (e.key !== 'Tab') return;
 
+      // 포커스 가능한 요소가 없으면 wrap에 머무르게
+      if (!container.contains(document.activeElement)) {
+        e.preventDefault();
+        getFocusableElements(container)[0]?.focus() || container.focus();
+        return;
+      }
+
       const focusableEls = getFocusableElements(container);
 
-      // 포커스 가능한 요소가 없으면 wrap에 머무르게
       if (!focusableEls.length) {
         e.preventDefault();
         container.focus();
@@ -86,6 +92,25 @@ function getScrollY() {
     return function cleanup() {
       container.removeEventListener('keydown', onKeydown);
     };
+  }
+
+  // 스크롤 잠금
+  function lockScroll() {
+    const scrollY = window.scrollY;
+    document.body.style.position = 'fixed';
+    document.body.style.top = `-${scrollY}px`;
+    document.body.style.width = '100%';
+    document.body.dataset.scrollY = scrollY;
+  }
+
+  // 스크롤 해제
+  function unlockScroll() {
+    const scrollY = document.body.dataset.scrollY || 0;
+    document.body.style.position = '';
+    document.body.style.top = '';
+    document.body.style.width = '';
+    window.scrollTo(0, parseInt(scrollY));
+    delete document.body.dataset.scrollY;
   }
 
   //모달창 열기

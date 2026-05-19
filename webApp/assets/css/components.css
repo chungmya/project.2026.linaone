@@ -3,6 +3,16 @@
 /* =====================================================================
  * button
  ============================================================================*/
+/* 모바일 브라우저 터치 자동으로 넣는 효과 없앰 */
+a,
+button,
+input,
+textarea,
+select,
+label {
+  -webkit-tap-highlight-color: transparent;
+}
+
 /* button속성*/
 button {
   overflow: visible;
@@ -1276,6 +1286,7 @@ Modal 약관 동의, 성향 테스트 결과, 성향 테스트 content 관련 �
   overflow: hidden;
   clip: rect(0 0 0 0);
 }
+
 .option-btn {
   cursor: pointer;
   display: flex;
@@ -1292,6 +1303,7 @@ Modal 약관 동의, 성향 테스트 결과, 성향 테스트 content 관련 �
   transition: all 0.2s ease;
   gap: 1rem;
 }
+
 .option-text {
   font-size: var(--body-medium-pc, 1.8rem);
   line-height: 1.4;
@@ -1324,6 +1336,14 @@ Modal 약관 동의, 성향 테스트 결과, 성향 테스트 content 관련 �
 }
 .radio-input:checked + .option-btn .icon-check::after {
   background-image: url('/assets/images/common/icon_radio_check_checked.svg');
+}
+
+/* 포커스 */
+.radio-input:focus-visible + .option-btn {
+  outline: none;
+  box-shadow:
+    0 0 0 2px #150f96,
+    0 3px 3px rgba(21, 15, 150, 0.16);
 }
 
 /* Hover 효과 */
@@ -1744,7 +1764,7 @@ Accordion
 
   /* 클릭 영역 넓게 잡기*/
   .cust-accordion .accordion-button::before {
-    height: 58rem;
+    height: 5.8rem;
   }
 
   .cust-accordion .question {

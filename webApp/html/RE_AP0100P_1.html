@@ -13,15 +13,9 @@
 
   <!--@include-->
   <script type="text/javascript" src="/includes/head.js"></script>
-  <!-- <script>
-    document.addEventListener('DOMContentLoaded', function () {
-      POPUP.modal.open({ id: 'eventModal' })
-    });
-  </script> -->
 </head>
 
 <body>
-  <!-- <a href="#contents" class="skip-nav">본문 바로가기</a> -->
   <div class="wrap" id="wrap">
     <header id="header">
       <!-- @include -->
@@ -44,7 +38,7 @@
       </div>
 
       <!-- modal--default  eventModal -->
-      <div class="modal modal--default" data-modal>
+      <div class="modal modal--default" data-modal="eventModal">
         <div class="modal-dim" data-modal-dim></div>
         <div class="modal-wrap" id="eventModal" role="dialog" aria-modal="true" aria-labelledby="eventModal_title"
           aria-describedby="eventModal_desc">
@@ -82,7 +76,7 @@
       </div>
 
       <!-- modal--default noticeModal -->
-      <div class="modal modal--default" data-modal>
+      <div class="modal modal--default" data-modal="noticeModal">
         <div class="modal-dim" data-modal-dim></div>
         <div class="modal-wrap" id="noticeModal" role="dialog" aria-modal="true" aria-labelledby="noticeModal_title"
           aria-describedby="noticeModal_desc">
@@ -120,9 +114,7 @@
       </div>
 
     </main>
-    <!-- <footer id="footer" class="footer">
-      <script type="text/javascript" src="/includes/footer.js"></script>
-    </footer> -->
+
   </div>
   <script src="/assets/js/common.js"></script>
 </body>

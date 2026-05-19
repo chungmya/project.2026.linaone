@@ -43,6 +43,9 @@ main.css랑 공통, 위치 다르면 부모클래스 추가 modifier
     margin: 0 auto;
   }
 
+  .bg-objects--sub01 .hero__obj--hash {
+    top: -3.2rem;
+  }
   .bg-objects--sub01 .hero__obj--chain {
     top: 50%;
   }
@@ -816,24 +819,4 @@ main.css랑 공통, 위치 다르면 부모클래스 추가 modifier
   .section--experience {
     padding: 0 2rem !important;
   }
-  /*
-  .process--timeline {
-    max-width: 80rem;
-  }
-  .tl-row--card .tl-side--left {
-    padding-right: 2.4rem;
-  }
-  .tl-row--card .tl-side--right {
-    padding-left: 2.4rem;
-  }
-  .tl-step__btn {
-    min-width: 26rem;
-  }
-
-  .tl-step.final-step::before {
-    left: 53%;
-  }
-  .tl-step.final-step::after {
-    right: 15%;
-  } */
 }
