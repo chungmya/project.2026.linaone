@@ -1,0 +1,79 @@
+{
+  "extends": ["stylelint-config-recess-order", "stylelint-config-prettier"],
+  "plugins": ["stylelint-order", "stylelint-scss"],
+  "rules": {
+    "order/properties-order": [
+      [
+        {
+          "groupName": "Positioning",
+          "properties": [
+            "position",
+            "top",
+            "right",
+            "bottom",
+            "left",
+            "z-index"
+          ]
+        },
+        {
+          "groupName": "Display & Layout",
+          "properties": [
+            "display",
+            "flex",
+            "flex-direction",
+            "flex-wrap",
+            "justify-content",
+            "align-items",
+            "gap",
+            "grid",
+            "grid-template-columns"
+          ]
+        },
+        {
+          "groupName": "Box Model",
+          "properties": [
+            "width",
+            "min-width",
+            "max-width",
+            "height",
+            "min-height",
+            "max-height",
+            "margin",
+            "padding",
+            "overflow"
+          ]
+        },
+        {
+          "groupName": "Border",
+          "properties": ["border", "border-radius"]
+        },
+        {
+          "groupName": "Background",
+          "properties": ["background", "background-color"]
+        },
+        {
+          "groupName": "Typography",
+          "properties": [
+            "font",
+            "font-size",
+            "font-weight",
+            "line-height",
+            "color",
+            "text-align"
+          ]
+        },
+        {
+          "groupName": "Interaction",
+          "properties": ["cursor", "pointer-events"]
+        },
+        {
+          "groupName": "Animation",
+          "properties": ["transition", "animation"]
+        }
+      ],
+      {
+        "unspecified": "bottomAlphabetical"
+      }
+    ]
+  }
+}

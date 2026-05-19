@@ -7,11 +7,17 @@
     "build": "vite build",
     "preview": "vite preview",
     "share": "http-server webApp -p 4173 -a 0.0.0.0",
-    "lint": "eslint \"webApp/**/*.{js,html}\"",
-    "format": "prettier --write \"webApp/**/*.{js,css,html}\""
+    "lint:css": "stylelint \"webApp/**/*.{css,scss}\"",
+    "fix:css": "stylelint \"webApp/**/*.{css,scss}\" --fix",
+    "format": "prettier --write \"webApp/**/*.{js,css,scss,html}\""
   },
   "devDependencies": {
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-prettier": "^5.5.5",
     "http-server": "^14.1.1",
+    "stylelint": "^17.11.1",
+    "stylelint-config-recess-order": "^7.7.0",
+    "stylelint-order": "^8.1.1",
     "vite": "^7.3.1",
     "vite-plugin-full-reload": "^1.2.0"
   }

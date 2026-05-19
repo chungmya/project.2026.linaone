@@ -1,27 +1,28 @@
 // common JS
-
 document.addEventListener('DOMContentLoaded', function () {
   console.log('common loaded');
-  initAccordion();
   initMobileMenu();
   initInputClear();
-  initFloatingCta();
-  initTermsAgreement();
-  selectComplete();
-  initScrollMotion();
-  toggleModal();
-  playVideo();
-  updateA11yText();
+  initAccordion(); //FAQ 아코디언
+  initTermsAgreement(); //약관 동의 아코디언
+  initSelectCustom(); //커스텀 셀렉트 박스
+  initModalScroll(); // 모달 바닥페이지 스크롤 막기
+  initScrollMotion(); //스크롤 애니메이션
+  initVideoPlayer(); //인터뷰 영상
 });
 
-// 현재 스크롤 위치 구하기
+/* ===============================
+ 현재 스크롤 위치 구하기
+=============================== */
 function getScrollY() {
   return window.scrollY || document.documentElement.scrollTop;
 }
 
-// ****modal****
+/* ===============================
+  modal
+=============================== */
 (function () {
-  //모달 상태를
+  //모달 상태
   let lastFocusedEl = null;
   let openedId = null;
   let removeFocusTrap = null;
@@ -30,17 +31,8 @@ function getScrollY() {
     return document.getElementById(id);
   }
 
-  function getModalRoot(wrapEl) {
-    return wrapEl?.closest('[data-modal]') || wrapEl?.closest('.modal');
-  }
-
-  //모달 열었을때 바닥 페이지 스크롤 막기
-  function lockScroll() {
-    document.body.style.overflow = 'hidden';
-  }
-
-  function unlockScroll() {
-    document.body.style.overflow = '';
+  function getModalRoot(wrap) {
+    return wrap && (wrap.closest('[data-modal]') || wrap.closest('.modal'));
   }
 
   // 포커스 가능한 요소들 구하기
@@ -97,20 +89,13 @@ function getScrollY() {
   }
 
   //모달창 열기
-  function open({ id } = {}) {
+  function open(options) {
+    const id = options && options.id;
     const wrap = getWrap(id);
-    if (!wrap) {
-      console.warn('[POPUP.modal.open] modal id not found:', id);
-      return;
-    }
+    const modal = getModalRoot(wrap);
 
-    const modalRoot = getModalRoot(wrap);
-    if (!modalRoot) {
-      console.warn('[POPUP.modal.open] .modal root not found for:', id);
-      return;
-    }
+    if (!wrap || !modal) return;
 
-    // 다른 모달 열려 있으면 닫기
     if (openedId && openedId !== id) {
       close({ id: openedId });
     }
@@ -118,53 +103,38 @@ function getScrollY() {
     openedId = id;
     lastFocusedEl = document.activeElement;
 
-    modalRoot.classList.add('is-open');
-    modalRoot.style.display = 'block';
+    modal.classList.add('is-open');
+    modal.style.display = 'block';
+    lockScroll();
 
-    // wrap 자체도 포커스 받을 수 있게
     wrap.setAttribute('tabindex', '-1');
-
-    // 포커스 트랩 시작 모달창 내부에서 Tab키로 포커스 이동이 순환되도록
     removeFocusTrap = setFocusTrap(wrap);
 
     const title = wrap.querySelector('.modal-title');
-
-    if (title) {
-      title.setAttribute('tabindex', '-1');
-    }
-
     const focusTarget =
-      wrap.querySelector(
-        'input:not([disabled]), select:not([disabled]), textarea:not([disabled])'
-      ) ||
-      title ||
-      wrap;
+      wrap.querySelector('input, select, textarea') || title || wrap;
 
-    requestAnimationFrame(() => {
+    requestAnimationFrame(function () {
       focusTarget.focus();
     });
   }
 
-  function close({ id } = {}) {
+  function close(options) {
+    const id = options && options.id;
     const wrap = getWrap(id);
-    if (!wrap) return;
+    const modal = getModalRoot(wrap);
 
-    const modalRoot = getModalRoot(wrap);
-    if (!modalRoot) return;
+    if (!wrap || !modal) return;
 
-    modalRoot.classList.remove('is-open');
-    modalRoot.style.display = 'none';
+    modal.classList.remove('is-open');
+    modal.style.display = 'none';
 
-    if (removeFocusTrap) {
-      removeFocusTrap();
-      removeFocusTrap = null;
-    }
+    removeFocusTrap && removeFocusTrap();
+    removeFocusTrap = null;
 
     unlockScroll();
 
-    if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
-      lastFocusedEl.focus();
-    }
+    lastFocusedEl && lastFocusedEl.focus && lastFocusedEl.focus();
 
     lastFocusedEl = null;
     openedId = null;
@@ -193,10 +163,12 @@ function getScrollY() {
   });
 
   window.POPUP = window.POPUP || {};
-  window.POPUP.modal = { open, close };
+  window.POPUP.modal = { open: open, close: close };
 })();
 
-// ****mobile-menu****
+/* ===============================
+  mobile menu
+=============================== */
 function initMobileMenu() {
   const menuBtn = document.querySelector('.m_btn_menu');
   const mobileMenu = document.querySelector('.mobile-menu');
@@ -218,7 +190,7 @@ function initMobileMenu() {
     document.body.style.overflow = 'hidden';
   };
 
-  const closeMenu = () => {
+  function closeMenu() {
     if (isAnimating || !mobileMenu.classList.contains('is-open')) return;
 
     isAnimating = true;
@@ -240,16 +212,16 @@ function initMobileMenu() {
     };
 
     mobileMenuPanel.addEventListener('transitionend', handleTransitionEnd);
-  };
+  }
 
   // breakpoint 변경 시 즉시 초기화
-  const resetMenu = () => {
+  function resetMenu() {
     mobileMenu.classList.remove('is-open', 'is-closing');
     mobileMenu.setAttribute('aria-hidden', 'true');
     menuBtn.setAttribute('aria-expanded', 'false');
     document.body.style.overflow = '';
     isAnimating = false;
-  };
+  }
 
   const pcMediaQuery = window.matchMedia('(min-width: 767px)');
 
@@ -270,54 +242,54 @@ function initMobileMenu() {
     mobileMenuDim.addEventListener('click', closeMenu);
   }
 
-  document.addEventListener('keydown', (e) => {
+  document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && mobileMenu.classList.contains('is-open')) {
       closeMenu();
     }
   });
 }
 
-// ****input clear btn****
+/* ===============================
+  input clear btn
+=============================== */
 function initInputClear() {
   const clearInputs = document.querySelectorAll('.form-input.form-clear');
 
-  clearInputs.forEach((wrap) => {
+  clearInputs.forEach(function (wrap) {
     const input = wrap.querySelector('input');
     const clearBtn = wrap.querySelector('.btn-clear');
 
     if (!input || !clearBtn) return;
 
     // form-clear 내부로 포커스가 들어오면 버튼 보이기
-    wrap.addEventListener('focusin', () => {
+    wrap.addEventListener('focusin', function () {
       wrap.classList.add('is-focus');
     });
 
     // form-clear 밖으로 포커스가 완전히 나갔을 때만 버튼 숨기기
-    wrap.addEventListener('focusout', () => {
-      setTimeout(() => {
-        if (!wrap.contains(document.activeElement)) {
+    wrap.addEventListener('focusout', function () {
+      setTimeout(function () {
+        !wrap.contains(document.activeElement) &&
           wrap.classList.remove('is-focus');
-        }
       }, 0);
     });
 
-    clearBtn.addEventListener('click', () => {
+    clearBtn.addEventListener('click', function () {
       input.value = '';
       input.focus();
-
       wrap.classList.add('is-focus');
-
-      // input 이벤트를 쓰는 검증/상태 스크립트가 있다면 같이 갱신
-      input.dispatchEvent(new Event('input', { bubbles: true }));
+      input.dispatchEvent(new Event('input', { bubbles: true })); // input 이벤트를 쓰는 검증/상태 스크립트가 있다면 같이 갱신
     });
   });
 }
 
-// *** select completed ***
-function selectComplete() {
+/* ===============================
+  custom selectbox
+=============================== */
+function initSelectCustom() {
   const selects = document.querySelectorAll('.custom-select');
 
-  selects.forEach((sel) => {
+  selects.forEach(function (sel) {
     const label = sel.querySelector('.select-label');
     const options = sel.querySelectorAll('.select-options button');
 
@@ -333,155 +305,81 @@ function selectComplete() {
 
     // 옵션 선택
     function selectOption(option) {
-      const value = option.dataset.value || option.textContent;
-
-      label.textContent = value;
+      label.textContent = option.dataset.value || option.textContent;
       label.classList.add('is-selected');
-
       closeSelect();
-
-      // 선택 후 다시 버튼으로 포커스 이동
-      label.focus();
+      label.focus(); // 선택 후 다시 버튼으로 포커스 이동
     }
 
     // 포커스 빠지면 닫기
-    sel.addEventListener('focusout', (e) => {
-      if (!sel.contains(e.relatedTarget)) {
-        closeSelect();
-      }
+    sel.addEventListener('focusout', function (e) {
+      !sel.contains(e.relatedTarget) && closeSelect();
     });
 
-    // 클릭 (열기/닫기)
-    label.addEventListener('click', (e) => {
+    label.addEventListener('click', function (e) {
       e.stopPropagation();
 
-      const isOpen = sel.classList.contains('active');
-
-      selects.forEach((other) => {
-        if (other !== sel) other.classList.remove('active');
+      // 다른 셀렉트 닫기
+      selects.forEach(function (other) {
+        other !== sel && other.classList.remove('active');
       });
 
-      isOpen ? closeSelect() : openSelect();
+      sel.classList.contains('active') ? closeSelect() : openSelect();
     });
 
     // label 키보드
-    label.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
+    label.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowDown') {
         e.preventDefault();
         openSelect();
-        options[0]?.focus();
-      }
-
-      if (e.key === 'ArrowDown') {
-        e.preventDefault();
-        openSelect();
-        options[0]?.focus();
+        options[0] && options[0].focus();
       }
     });
 
     // 옵션 이벤트
-    options.forEach((option, idx) => {
-      option.addEventListener('click', (e) => {
+    options.forEach(function (option, idx) {
+      option.addEventListener('click', function (e) {
         e.stopPropagation();
         selectOption(option);
       });
 
-      option.addEventListener('keydown', (e) => {
-        // 선택
+      option.addEventListener('keydown', function (e) {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
           selectOption(option);
-        }
-
-        // 닫기
-        if (e.key === 'Escape') {
+        } else if (e.key === 'Escape') {
           e.preventDefault();
           closeSelect();
           label.focus();
-        }
-
-        // ↓ 다음
-        if (e.key === 'ArrowDown') {
+        } else if (e.key === 'ArrowDown') {
+          // ↓ 다음
           e.preventDefault();
-          options[idx + 1]?.focus();
-        }
-
-        // ↑ 이전
-        if (e.key === 'ArrowUp') {
+          options[idx + 1] && options[idx + 1].focus();
+        } else if (e.key === 'ArrowUp') {
+          // ↑ 이전
           e.preventDefault();
-          options[idx - 1]?.focus();
+          options[idx - 1] && options[idx - 1].focus();
         }
       });
     });
   });
 
-  // 외부 클릭 닫기
-  window.addEventListener('click', (e) => {
-    if (!e.target.closest('.custom-select')) {
-      document
-        .querySelectorAll('.custom-select')
-        .forEach((sel) => sel.classList.remove('active'));
-    }
+  // 외부 클릭되면, 닫기
+  window.addEventListener('click', function (e) {
+    !e.target.closest('.custom-select') &&
+      document.querySelectorAll('.custom-select').forEach(function (sel) {
+        sel.classList.remove('active');
+      });
   });
 }
 
-// ****floating cta ****
-function initFloatingCta() {
-  const hero = document.querySelector('.hero');
-  const floating = document.getElementById('floating-cta');
-
-  if (!hero || !floating) return;
-
-  const defaultBottom = window.innerWidth <= 767 ? 30 : 50;
-
-  function updateFloatingCta() {
-    const heroRect = hero.getBoundingClientRect();
-    const heroHeight = heroRect.height;
-    const heroBottom = heroRect.bottom;
-
-    const isHalfHidden = heroBottom < heroHeight * 0.3; // 30% 지점 → floating 표시
-    const isReduced = heroBottom < heroHeight * 0.2; // 80% 지점 (100% - 20% = 0.2) → 버튼 축소
-
-    /* 1. hero 30% 안에 있으면 숨김 */
-    if (!isHalfHidden) {
-      floating.classList.remove('is-active', 'is-reduce');
-      floating.style.bottom = `${defaultBottom}px`;
-      return;
-    }
-
-    /* 2. hero 30% 지났으면 표시 */
-    floating.classList.add('is-active');
-
-    /* 3. hero 80% 지났으면 버튼 축소 */
-    if (isReduced) {
-      floating.classList.add('is-reduce');
-    } else {
-      floating.classList.remove('is-reduce');
-    }
-  }
-
-  let ticking = false;
-
-  function onScrollOrResize() {
-    if (!ticking) {
-      window.requestAnimationFrame(() => {
-        updateFloatingCta();
-        ticking = false;
-      });
-      ticking = true;
-    }
-  }
-
-  updateFloatingCta();
-  window.addEventListener('scroll', onScrollOrResize, { passive: true });
-  window.addEventListener('resize', onScrollOrResize);
-}
-
-// ****accordion***
+/* ===============================
+FAQ accordion
+=============================== */
 function initAccordion() {
   const buttons = document.querySelectorAll('.accordion-button');
 
-  buttons.forEach((btn) => {
+  buttons.forEach(function (btn) {
     const item = btn.closest('.accordion-item');
     const panelId = btn.getAttribute('aria-controls');
     const panel = panelId ? document.getElementById(panelId) : null;
@@ -489,56 +387,55 @@ function initAccordion() {
     // 초기 상태 세팅
     btn.setAttribute('aria-expanded', 'false');
     btn.setAttribute('aria-label', '내용 펼치기');
-    if (panel) panel.hidden = true;
+    panel && (panel.hidden = true);
 
-    btn.addEventListener('click', () => {
+    btn.addEventListener('click', function () {
       const isOpen = btn.getAttribute('aria-expanded') === 'true';
 
       // 전체 닫기
-      buttons.forEach((otherBtn) => {
-        const otherItem = otherBtn.closest('.accordion-item');
+      buttons.forEach(function (otherBtn) {
         const otherPanelId = otherBtn.getAttribute('aria-controls');
         const otherPanel = otherPanelId
           ? document.getElementById(otherPanelId)
           : null;
 
-        otherItem.classList.remove('open');
+        otherBtn.closest('.accordion-item').classList.remove('open');
+        otherBtn.setAttribute('aria-expanded', 'false');
+        otherBtn.setAttribute('aria-label', '내용 펼치기');
 
         if (otherPanel) {
           otherPanel.style.maxHeight = null;
           otherPanel.hidden = true;
         }
-
-        otherBtn.setAttribute('aria-expanded', 'false');
-        otherBtn.setAttribute('aria-label', '내용 펼치기');
       });
 
-      // 현재 것 열기
+      // 현재 열기
       if (!isOpen) {
         item.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+        btn.setAttribute('aria-label', '내용 닫기');
 
         if (panel) {
           panel.hidden = false;
           panel.style.maxHeight = panel.scrollHeight + 'px';
         }
-
-        btn.setAttribute('aria-expanded', 'true');
-        btn.setAttribute('aria-label', '내용 닫기');
       }
     });
   });
 }
 
-// ****initTermsAccordion 약관 동의****
+/* ===============================
+  약관 동의 아코디언
+=============================== */
 function initTermsAgreement() {
   const termsWrap = document.querySelector('.terms-wrap');
   if (!termsWrap) return;
 
   const allCheck = termsWrap.querySelector('.js-terms-all');
   const checks = Array.from(termsWrap.querySelectorAll('.js-terms-check'));
-  const requiredChecks = checks.filter(
-    (check) => check.dataset.required === 'true'
-  );
+  const requiredChecks = checks.filter(function (check) {
+    return check.dataset.required === 'true';
+  });
   const applyBtn = termsWrap.querySelector('.apply-btn');
   const toggleButtons = termsWrap.querySelectorAll('.terms-toggle');
   const checkLabels = termsWrap.querySelectorAll('.chk label');
@@ -546,20 +443,19 @@ function initTermsAgreement() {
   // 전체 동의 상태 업데이트
   function updateAllCheckState() {
     if (!allCheck) return;
-
-    const checkedCount = checks.filter((check) => check.checked).length;
-
+    const checkedCount = checks.filter(function (check) {
+      return check.checked;
+    }).length;
     allCheck.checked = checkedCount === checks.length;
     allCheck.indeterminate = checkedCount > 0 && checkedCount < checks.length;
   }
 
   // 신청 버튼 활성화 업데이트
   function updateApplyButton() {
-    const isRequiredChecked = requiredChecks.every((check) => check.checked);
-
-    if (applyBtn) {
-      applyBtn.disabled = !isRequiredChecked;
-    }
+    const isRequiredChecked = requiredChecks.every(function (check) {
+      return check.checked;
+    });
+    applyBtn && (applyBtn.disabled = !isRequiredChecked);
   }
 
   function updateState() {
@@ -569,72 +465,62 @@ function initTermsAgreement() {
 
   // 전체 동의
   if (allCheck) {
-    allCheck.addEventListener('change', () => {
-      checks.forEach((check) => {
+    allCheck.addEventListener('change', function () {
+      checks.forEach(function (check) {
         check.checked = allCheck.checked;
       });
-
       allCheck.indeterminate = false;
       updateApplyButton();
     });
   }
 
   // 개별 체크박스 상태 변경
-  checks.forEach((check) => {
+  checks.forEach(function (check) {
     check.addEventListener('change', updateState);
   });
 
   // label에 포커스 후 Enter 눌렀을 때 체크/해제
-  checkLabels.forEach((label) => {
+  checkLabels.forEach(function (label) {
     const inputId = label.getAttribute('for');
     const input = inputId ? document.getElementById(inputId) : null;
-
     if (!input) return;
 
-    // label도 Tab 포커스 가능하게
     label.setAttribute('tabindex', '0');
-
-    label.addEventListener('keydown', (e) => {
+    label.addEventListener('keydown', function (e) {
       if (e.key !== 'Enter') return;
-
       e.preventDefault();
       input.checked = !input.checked;
-
-      // 기존 change 이벤트가 실행되도록 강제 발생
       input.dispatchEvent(new Event('change', { bubbles: true }));
     });
   });
 
   // 약관 토글 펼치기 / 닫기
-  toggleButtons.forEach((button) => {
+  toggleButtons.forEach(function (button) {
     const panelId = button.getAttribute('aria-controls');
     const panel = panelId ? document.getElementById(panelId) : null;
-
     if (!panel) return;
 
-    // 👉 초기 상태
+    // 초기 상태
     button.setAttribute('aria-expanded', 'false');
     button.setAttribute('aria-label', '내용 펼치기');
     panel.hidden = true;
 
-    button.addEventListener('click', () => {
+    button.addEventListener('click', function () {
       const isOpen = button.getAttribute('aria-expanded') === 'true';
       const next = !isOpen;
 
-      // 👉 상태 변경
+      //상태 변경
       button.setAttribute('aria-expanded', String(next));
       button.setAttribute('aria-label', next ? '내용 닫기' : '내용 펼치기');
       panel.hidden = !next;
 
-      // 👉 열릴 때 포커스 이동
+      //열릴 때 포커스 이동
       if (next) {
         const body = panel.querySelector('.terms-accordion-body');
-
-        if (body) {
-          requestAnimationFrame(() => {
+        body &&
+          requestAnimationFrame(function () {
             body.focus();
           });
-        }
       }
     });
   });
@@ -642,8 +528,10 @@ function initTermsAgreement() {
   updateState();
 }
 
-// modal 바닥 페이지 스크롤 막기
-function toggleModal(modal, isOpen) {
+/* ===============================
+  modal 바닥 페이지 스크롤 막기
+=============================== */
+function initModalScroll(modal, isOpen) {
   if (!modal) return false;
 
   if (isOpen) {
@@ -657,9 +545,9 @@ function toggleModal(modal, isOpen) {
   }
 }
 
-/* ========================================================================================
-섹션 스크롤 애니메이션
-=========================================================================================== */
+/* ===============================
+  섹션 스크롤 애니메이션
+=============================== */
 function initScrollMotion() {
   const motionEls = document.querySelectorAll('.motion');
   const motionGroups = document.querySelectorAll('.motion-group.stagger');
@@ -672,27 +560,27 @@ function initScrollMotion() {
     threshold: 0.15,
   };
 
-  const observer = new IntersectionObserver((entries, obs) => {
-    entries.forEach((entry) => {
+  const observer = new IntersectionObserver(function (entries, obs) {
+    entries.forEach(function (entry) {
       if (!entry.isIntersecting) return;
-
       entry.target.classList.add('is-show');
       obs.unobserve(entry.target);
     });
   }, observerOptions);
 
-  motionEls.forEach((el) => {
+  motionEls.forEach(function (el) {
     observer.observe(el);
   });
 
-  motionGroups.forEach((group) => {
+  motionGroups.forEach(function (group) {
     const items = group.querySelectorAll('.motion-item');
 
-    const groupObserver = new IntersectionObserver((entries, obs) => {
-      entries.forEach((entry) => {
+    const groupObserver = new IntersectionObserver(function (entries, obs) {
+      entries.forEach(function (entry) {
         if (!entry.isIntersecting) return;
-
-        items.forEach((item) => item.classList.add('is-show'));
+        items.forEach(function (item) {
+          item.classList.add('is-show');
+        });
         obs.unobserve(entry.target);
       });
     }, observerOptions);
@@ -701,18 +589,16 @@ function initScrollMotion() {
   });
 }
 
-/* ======================================================================================
-인터뷰 영상
-=======================================================================================*/
-function playVideo(button) {
+/* ===============================
+  인터뷰 영상
+=============================== */
+function initVideoPlayer(button) {
   if (!button) return false;
 
   const media = button.closest('.story-media');
   const player = media.querySelector('.story-player');
   const url = media.dataset.videoUrl;
-
-  // 영상 제목. 없을 경우 기본값 지정
-  const videoTitle = media.dataset.videoTitle || '유튜브 인터뷰 영상';
+  const videoTitle = media.dataset.videoTitle || '유튜브 인터뷰 영상'; // 영상 제목. 없을 경우 기본값 지정
 
   player.innerHTML = `
       <iframe

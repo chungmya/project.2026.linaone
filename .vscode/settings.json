@@ -1,12 +1,24 @@
 {
   "CodeGPT.apiKey": "CodeGPT Plus Beta",
+
   "editor.formatOnSave": true,
   "editor.defaultFormatter": "esbenp.prettier-vscode",
+
   "files.exclude": {
     "node_modules": true
   },
+
   "eslint.validate": ["javascript", "html"],
+
+  // CSS / SCSS 모두 prettier 적용
   "[css]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[scss]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+
+  "editor.codeActionsOnSave": {
+    "source.fixAll.stylelint": true
   }
 }
