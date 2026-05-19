@@ -1339,12 +1339,12 @@ Modal 약관 동의, 성향 테스트 결과, 성향 테스트 content 관련 �
 }
 
 /* 포커스 */
-.radio-input:focus-visible + .option-btn {
+/* .radio-input:focus-visible + .option-btn {
   outline: none;
   box-shadow:
     0 0 0 2px #150f96,
     0 3px 3px rgba(21, 15, 150, 0.16);
-}
+} */
 
 /* Hover 효과 */
 .option-btn:hover {
