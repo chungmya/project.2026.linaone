@@ -13,10 +13,6 @@
                 <span>Tel.</span>
                 <a href="tel:15660865">1566-0865</a>
               </li>
-              <li class="fax">
-                <span>Fax.</span>
-                <span>02-6363-9099</span>
-              </li>
             </ul>
           </address>
         </div>

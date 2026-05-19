@@ -693,15 +693,13 @@ footer
 #footer .notice li span {
   margin-right: 1.2rem;
 }
-#footer .notice .number,
-#footer .notice .fax {
+#footer .notice .number {
   font-family: var(--font-family-point);
   color: var(--color-text-white, #fff);
   font-size: var(--font-size-h5-pc, 2.4rem);
   line-height: 1.5;
 }
-#footer .notice .number a:focus-visible,
-#footer .notice .fax a:focus-visible {
+#footer .notice .number a:focus-visible {
   outline: 1px dotted #fff;
   border-radius: 0.1rem;
   outline-offset: 1px;
