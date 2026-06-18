@@ -414,6 +414,17 @@ function initAccordion() {
     btn.setAttribute('aria-label', '내용 펼치기');
     panel && (panel.hidden = true);
 
+    // uat반영이후
+    // 0618 패널 크기 변화 감지 → 열려있을 때만 maxHeight 재계산
+    if (panel) {
+      const ro = new ResizeObserver(function () {
+        if (btn.getAttribute('aria-expanded') === 'true') {
+          panel.style.maxHeight = panel.scrollHeight + 'px';
+        }
+      });
+      ro.observe(panel);
+    }
+
     btn.addEventListener('click', function () {
       const isOpen = btn.getAttribute('aria-expanded') === 'true';
 
